@@ -1275,7 +1275,12 @@
           "name",
           "team_ids",
           "participant_roles",
-          "source_refs"
+          "source_refs",
+          "batting_hand",
+          "bowling_style",
+          "bowling_style_code",
+          "bowling_arm",
+          "bowling_type"
         ],
         "properties": {
           "player_id": {
@@ -1326,6 +1331,36 @@
               "type": "string"
             },
             "minItems": 1
+          },
+          "batting_hand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bowling_style": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bowling_style_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bowling_arm": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bowling_type": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

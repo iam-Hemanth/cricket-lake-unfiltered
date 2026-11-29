@@ -19,6 +19,7 @@ This dataset expands beyond core international and franchise competitions to enc
   - Pitch map pitch line & length (`pitch_line`, `pitch_length`)
   - Shot classification (`shot_type`, `shot_control`)
   - Player identity keyed by the ESPN id (`espn_id`)
+  - Player traits from the scorecard player objects: batting hand, bowling style (code and long label), bowling arm and pace/spin type
 - **Stage Metadata**:
   - `meta.match_stage` / `match_number` / `match_group` / raw `match_title`, derived from ESPN match titles and `finalType` (`Final`, `Semi Final`, `Qualifier 1`, `Eliminator`, `Play-off`, `Super Eights`, group labels).
 

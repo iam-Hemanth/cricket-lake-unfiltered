@@ -1,0 +1,66 @@
+{
+ "match_id": "1550709",
+ "players": [
+  {
+   "id": 65101,
+   "objectId": 512191,
+   "name": "Fakhar Zaman",
+   "longName": "Fakhar Zaman",
+   "battingStyles": [
+    "lhb"
+   ],
+   "longBattingStyles": [
+    "left-hand bat"
+   ],
+   "bowlingStyles": [
+    "sla"
+   ],
+   "longBowlingStyles": [
+    "slow left-arm orthodox"
+   ],
+   "playingRoles": [
+    "opening batter"
+   ]
+  },
+  {
+   "id": 71619,
+   "objectId": 647785,
+   "name": "Sahibzada Farhan",
+   "longName": "Sahibzada Farhan",
+   "battingStyles": [
+    "rhb"
+   ],
+   "longBattingStyles": [
+    "right-hand bat"
+   ],
+   "bowlingStyles": [],
+   "longBowlingStyles": [],
+   "playingRoles": [
+    "middle-order batter"
+   ]
+  },
+  {
+   "id": 115828,
+   "objectId": 1398125,
+   "name": "Hasan Nawaz",
+   "longName": "Hasan Nawaz",
+   "battingStyles": [
+    "rhb"
+   ],
+   "longBattingStyles": [
+    "right-hand bat"
+   ],
+   "bowlingStyles": [
+    "rm",
+    "ob"
+   ],
+   "longBowlingStyles": [
+    "right-arm medium",
+    "right-arm offbreak"
+   ],
+   "playingRoles": [
+    "top-order batter"
+   ]
+  }
+ ]
+}

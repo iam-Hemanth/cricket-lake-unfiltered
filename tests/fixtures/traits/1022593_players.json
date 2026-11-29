@@ -1,0 +1,26 @@
+{
+ "match_id": "1022593",
+ "players": [
+  {
+   "id": 49752,
+   "objectId": 253802,
+   "name": "V Kohli",
+   "longName": "Virat Kohli",
+   "battingStyles": [
+    "rhb"
+   ],
+   "longBattingStyles": [
+    "right-hand bat"
+   ],
+   "bowlingStyles": [
+    "rm"
+   ],
+   "longBowlingStyles": [
+    "right-arm medium"
+   ],
+   "playingRoles": [
+    "top-order batter"
+   ]
+  }
+ ]
+}

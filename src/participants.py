@@ -73,8 +73,71 @@ def _player_sources(details, commentary):
                 yield entry.get("player") or entry, _id(event.get("teamId")), "fielder", ref + f"/fielders/{index}"
 
 
+# ESPN bowling-style codes: code -> (type, arm). Every code seen in lake-raw
+# must be here; an unlisted code leaves the type null and records an issue,
+# never a guess. The parser test fails until the table covers the code.
+# "Slow-medium" is a medium-pace descriptor and counts as pace; "slow" and
+# the bare "bowler" codes state no type, so their type stays null (the app
+# shows them in its unknown row) while the arm is still recorded.
+BOWLING_STYLE_TRAITS = {
+    "ob": ("spin", "right"),
+    "lb": ("spin", "right"),
+    "lbg": ("spin", "right"),
+    "sla": ("spin", "left"),
+    "slc": ("spin", "left"),
+    "lws": ("spin", "left"),
+    "rf": ("pace", "right"),
+    "rfm": ("pace", "right"),
+    "rmf": ("pace", "right"),
+    "rm": ("pace", "right"),
+    "rsm": ("pace", "right"),
+    "lf": ("pace", "left"),
+    "lfm": ("pace", "left"),
+    "lmf": ("pace", "left"),
+    "lm": ("pace", "left"),
+    "lsm": ("pace", "left"),
+    "rs": (None, "right"),
+    "ls": (None, "left"),
+    "rab": (None, "right"),
+    "lab": (None, "left"),
+}
+
+HAND_BY_LONG = {"right-hand bat": "right", "left-hand bat": "left"}
+
+
+def _text_list(value):
+    return [item for item in value or [] if isinstance(item, str) and item]
+
+
+def _source_traits(source):
+    """The player traits ESPN states on the object; None where it states none.
+
+    The style lists are parallel and ordered (primary first), so the first
+    entry is the primary style; the full lists stay in the stored source.
+    """
+    hands = _text_list(source.get("longBattingStyles"))
+    codes = _text_list(source.get("bowlingStyles"))
+    longs = _text_list(source.get("longBowlingStyles"))
+    code = codes[0] if codes else None
+    style = longs[0] if longs else None
+    bowling_type, arm = BOWLING_STYLE_TRAITS.get(code, (None, None))
+    if arm is None and style:
+        if "left-arm" in style:
+            arm = "left"
+        elif "right-arm" in style:
+            arm = "right"
+    return {
+        "batting_hand": HAND_BY_LONG.get(hands[0]) if hands else None,
+        "bowling_style": style,
+        "bowling_style_code": code,
+        "bowling_arm": arm,
+        "bowling_type": bowling_type,
+    }
+
+
 def build_participant_registry(raw_details, commentary_chunks_by_inn):
     id_map, players, issues = {}, {}, []
+    trait_values, unknown_codes = {}, set()
     for source, team_id, role, ref in _player_sources(raw_details, commentary_chunks_by_inn):
         internal, public = _id(source.get("id")), _id(source.get("objectId"))
         if public is None:
@@ -90,6 +153,9 @@ def build_participant_registry(raw_details, commentary_chunks_by_inn):
         if pid not in players:
             players[pid] = {"player_id": pid, "espn_id": public, "source_internal_ids": [],
                             "name": source.get("name") or source.get("longName"),
+                            "batting_hand": None, "bowling_style": None,
+                            "bowling_style_code": None, "bowling_arm": None,
+                            "bowling_type": None,
                             "team_ids": [], "participant_roles": [], "source_refs": []}
         record = players[pid]
         changed = not record["source_refs"]
@@ -99,6 +165,24 @@ def build_participant_registry(raw_details, commentary_chunks_by_inn):
                 changed = True
         if changed:
             record["source_refs"].append(ref)
+        traits = _source_traits(source)
+        code = traits["bowling_style_code"]
+        if code is not None and code not in BOWLING_STYLE_TRAITS and (pid, code) not in unknown_codes:
+            unknown_codes.add((pid, code))
+            issues.append({"reason": "unknown_bowling_style_code", "player_id": pid,
+                           "code": code, "source_refs": [ref]})
+        for key, value in traits.items():
+            if value is not None:
+                trait_values.setdefault(pid, {}).setdefault(key, set()).add(value)
+    # A trait two objects disagree on stays null: never pick one.
+    for pid, values_by_key in trait_values.items():
+        for key, values in values_by_key.items():
+            if len(values) > 1:
+                players[pid][key] = None
+                issues.append({"reason": "conflicting_player_traits", "player_id": pid,
+                               "trait": key, "values": sorted(values)})
+            else:
+                players[pid][key] = next(iter(values))
     # Actual commentary actions are separate from merely being listed on a roster.
     for inn, balls in commentary_chunks_by_inn.items():
         for index, ball in enumerate(balls):
