@@ -29,7 +29,7 @@ An independent, universal cricket data lake covering **all completed cricket mat
   - Domestic Competitions: Sheffield Shield, County Championship, Ranji Trophy, Duleep Trophy, Irani Cup, Syed Mushtaq Ali Trophy, Marsh One-Day Cup, CSA Pro20 Cup.
   - Multi-Sport Games & Regional Events: Asian Games, Africa Continental Cup, ICC World Cup Qualifiers, Canada Super60.
 - **Scale**: **16,456 valid matches**, **7,711,074 deliveries**, **4,690,422 wagon wheel vectors (60.83%)**, **2,495,144 pitch coordinates (32.36%)**, **5,476,021 shot types (71.02%)**.
-- **Player Cross-Mapping**: 10,084 mapped directly to canonical Cricsheet IDs (`people.csv`) with an **89.07%** mapping rate.
+- **Player Identity**: every player is keyed by the ESPN id (`espn_<id>`).
 - **Date Range**: December 19, 2001 to October 06, 2026.
 
 ---
@@ -131,8 +131,8 @@ python scripts/discover_recent_matches.py --since 2026-09-18
     - `matches_index.csv` (3.18 MB) and `README.txt` (2.02 MB).
 
 ### Wed Oct 07 14:26:00 IST 2026
-- **Discovered Cricsheet 20-Day Dormancy**:
-  - Verified upstream Cricsheet has been frozen since September 17, 2026.
+- **External cross-check retired**:
+  - The external comparison archive had been frozen since September 17, 2026 and is no longer used.
   - Discovered 188 missing fixtures from Cricinfo (CSA Pro20 Cup, CPL, Asian Games, Canada Super60, T20 WC Qualifiers).
 
 ### Wed Oct 07 16:42:00 IST 2026

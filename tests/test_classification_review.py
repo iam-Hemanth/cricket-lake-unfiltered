@@ -16,7 +16,7 @@ from test_hundred_rules import hundred,sequence
 
 
 def build(raw=None,balls=None):
-    raw=raw or details();m,error=construct_match_v3('100',raw,{1:balls or [ball()]},{},{},{})
+    raw=raw or details();m,error=construct_match_v3('100',raw,{1:balls or [ball()]},{})
     if error:raise AssertionError(error)
     return m
 

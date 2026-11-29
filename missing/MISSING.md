@@ -22,15 +22,16 @@ By year: 1,120 (2001) … 1,974 (2013) … 839 (2026). Full table in
 
 ## Second gap: women's cricket
 
-Cross-checked against Cricsheet (23,132 matches, ids align with ESPN ids):
+Historical cross-check (since retired) against an external archive of
+23,132 matches:
 
-| | Cricsheet | lake |
+| | external archive | lake |
 | --- | --- | --- |
 | Female matches | 4,686 | **7** |
 | Male matches | 18,446 | 16,216 |
 
 So "unfiltered, universal" holds for neither axis. The 7 female matches are the
-reason 4,677 of the Cricsheet gap is female.
+reason 4,677 of the external gap is female.
 
 ## Why the repo reported 18,428
 
@@ -49,10 +50,9 @@ was shipped inside every batch archive and never read by anything.
 | Tier | Meaning | Matches | Recoverable how |
 | --- | --- | --- | --- |
 | T1 | fetched, then dropped by validation | 2,160 | offline reparse of Layer-1 raw |
-| T2 | in Cricsheet, not in lake (parity) | 4,758 | network extraction |
 | T3 | rest of the Statsguru universe | 36,291 | network extraction (bulk backlog) |
 
-Queue (T1 first, then T2 by date, then T3): `recovery_queue.json` — 43,209 ids.
+Queue (T1 first, then T3 by date): `recovery_queue.json`.
 `recovery_summary.json` has the counts per tier and gender.
 
 ## What "dropped" means (T1)
@@ -105,5 +105,5 @@ Regenerate:
 
 ```bash
 python scripts/audit_missing.py --known-index matches_index.csv --out-dir missing
-python scripts/build_recovery_queue.py --cricsheet-dir /path/to/cricsheet/json
+python scripts/build_recovery_queue.py
 ```

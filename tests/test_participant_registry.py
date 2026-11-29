@@ -8,13 +8,13 @@ from helpers import details, player, ball
 
 
 class ParticipantTests(unittest.TestCase):
-    def registry(self, raw, comments=None, people=None):
+    def registry(self, raw, comments=None):
         build=getattr(constructor,'build_participant_registry',None)
         self.assertTrue(callable(build),'Participant registry is not implemented')
-        return build(raw, comments or {}, {}, people or {})
+        return build(raw, comments or {})
 
     def construct(self, raw, comments=None):
-        match,error=constructor.construct_match_v3('fixture',raw,comments or {1:[ball()]},{},{},{})
+        match,error=constructor.construct_match_v3('fixture',raw,comments or {1:[ball()]},{})
         self.assertIsNone(error,error)
         return match
 
@@ -66,12 +66,12 @@ class ParticipantTests(unittest.TestCase):
         self.assertTrue(any('6259' in str(issue) for issue in issues))
 
     def test_missing_mandatory_actor_prevents_construction(self):
-        _,error=constructor.construct_match_v3('missing',details(),{1:[ball(bowler=999)]},{},{},{})
+        _,error=constructor.construct_match_v3('missing',details(),{1:[ball(bowler=999)]},{})
         self.assertIsNotNone(error)
 
     def test_valid_unmapped_player_is_accepted(self):
         match=self.construct(details())
-        self.assertIsNone(match['players']['espn_1001']['cricsheet_id'])
+        self.assertIn('espn_1001', match['players'])
         self.assertTrue(validator.validate_player_registry(match)[0])
 
     def test_official_cannot_resolve_delivery_reference(self):

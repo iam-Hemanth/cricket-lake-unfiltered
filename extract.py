@@ -9,7 +9,6 @@ the fetch lives in ``src.commentary`` and the build in ``src.builder``, so the
 live path and the offline re-parser cannot drift apart.
 """
 import argparse
-import csv
 import json
 import logging
 import random
@@ -21,7 +20,6 @@ from typing import Any, Dict, List, Optional
 from src.builder import References, build_match
 from src.client import CircuitBreakerTripped, CricinfoClient
 from src.commentary import FetchBundleError, fetch_match_bundle
-from src.cricsheet_audit import CricsheetAuditor
 
 logging.basicConfig(
     level=logging.INFO,
@@ -32,35 +30,14 @@ logger = logging.getLogger("extractor")
 
 
 def load_references(repo_root: Path) -> References:
-    """Load player profiles, people registry, and venue mappings."""
-    profiles_path = repo_root / "data" / "player_profiles_cache.json"
-    player_profiles = {}
-    if profiles_path.exists():
-        with open(profiles_path, "r", encoding="utf-8") as f:
-            player_profiles = json.load(f)
-
+    """Load the venue-to-country mapping."""
     venue_path = repo_root / "data" / "venue_to_country.json"
     venue_map = {}
     if venue_path.exists():
         with open(venue_path, "r", encoding="utf-8") as f:
             venue_map = json.load(f)
 
-    people_path = repo_root / "data" / "people.csv"
-    people_registry = {}
-    if people_path.exists():
-        with open(people_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                cid = row.get("identifier")
-                cricinfo_id = row.get("key_cricinfo")
-                if cricinfo_id and cid:
-                    people_registry[str(cricinfo_id)] = cid
-
-    return References(
-        player_profiles=player_profiles,
-        people_registry=people_registry,
-        venue_map=venue_map,
-    )
+    return References(venue_map=venue_map)
 
 
 def get_target_match_ids(args: argparse.Namespace, repo_root: Path) -> List[str]:
@@ -118,7 +95,6 @@ def main():
     parser.add_argument("--manifest", type=str, default=None, help="Path to manifest.json")
     parser.add_argument("--raw-dir", type=str, default="data/raw", help="Path to store raw HTTP payloads")
     parser.add_argument("--output-dir", type=str, default="data/matches", help="Path to store parsed Match v3 JSONs")
-    parser.add_argument("--cricsheet-dir", type=str, default=None, help="Path to local Cricsheet JSON dir for audit")
     parser.add_argument("--delay", type=float, default=0.6, help="Base delay between requests in seconds")
     parser.add_argument("--skip-existing", action="store_true", help="Skip already-extracted matches")
     parser.add_argument("--circuit-breaker-limit", type=int, default=5, help="Circuit breaker trip threshold")
@@ -141,9 +117,6 @@ def main():
     raw_dir.mkdir(parents=True, exist_ok=True)
 
     references = load_references(repo_root)
-    auditor = None
-    if args.cricsheet_dir and Path(args.cricsheet_dir).exists():
-        auditor = CricsheetAuditor(str(repo_root / "data" / "people.csv"))
 
     target_ids = get_target_match_ids(args, repo_root)
     if args.chunk_size:
@@ -209,24 +182,7 @@ def main():
                 failed_matches[mid] = f"Validation errors: {'; '.join(result.assessment.errors[:3])}"
                 continue
 
-            # 3. Optional Cricsheet Audit
-            if auditor and args.cricsheet_dir:
-                cs_file = Path(args.cricsheet_dir) / f"{mid}.json"
-                if cs_file.exists():
-                    try:
-                        with open(cs_file, "r", encoding="utf-8") as f:
-                            cs_data = json.load(f)
-                        audit_res = auditor.audit_match(match_v3, cs_data)
-                        if not audit_res.is_valid:
-                            logger.warning(f"Cricsheet audit failed for {mid}: {audit_res.hard_errors[:2]}")
-                            # Soft warn vs hard fail: record but write
-                            match_v3["meta"]["audit_status"] = "audit_warning"
-                        else:
-                            match_v3["meta"]["audit_status"] = "audit_verified"
-                    except Exception as e:
-                        logger.warning(f"Could not run Cricsheet audit for {mid}: {e}")
-
-            # 4. Atomic write
+            # 3. Atomic write
             atomic_write_json(out_file, match_v3)
             if result.tier == "failed":
                 quarantined += 1

@@ -2,10 +2,9 @@
 
 The ESPN details payload carries the round in ``match.title`` and
 ``match.finalType``, the match and series awards in ``content.supportInfo``,
-and the series id in ``match.series``; it has no ``event`` object (that shape
-belongs to Cricsheet). This module is the single derivation used by the
-constructor and the offline stage-index backfill so both emit identical
-values.
+and the series id in ``match.series``; it has no ``event`` object. This
+module is the single derivation used by the constructor and the offline
+stage-index backfill so both emit identical values.
 """
 from __future__ import annotations
 

@@ -18,9 +18,9 @@ This dataset expands beyond core international and franchise competitions to enc
   - 2D Wagon Wheel polar coordinates (`wagon_coords: [x, y]`, `wagon_zone`)
   - Pitch map pitch line & length (`pitch_line`, `pitch_length`)
   - Shot classification (`shot_type`, `shot_control`)
-  - Canonical cross-source player mapping (`cricsheet_id` + `espn_id`)
+  - Player identity keyed by the ESPN id (`espn_id`)
 - **Stage Metadata**:
-  - `meta.match_stage` / `match_number` / `match_group` / raw `match_title`, derived from ESPN match titles and `finalType` (`Final`, `Semi Final`, `Qualifier 1`, `Eliminator`, `Play-off`, `Super Eights`, group labels). No Cricsheet input is used for these fields.
+  - `meta.match_stage` / `match_number` / `match_group` / raw `match_title`, derived from ESPN match titles and `finalType` (`Final`, `Semi Final`, `Qualifier 1`, `Eliminator`, `Play-off`, `Super Eights`, group labels).
 
 ---
 
@@ -37,7 +37,7 @@ This dataset expands beyond core international and franchise competitions to enc
 - **`parallel_extract_unfiltered.yml`**: Parallel matrix extractor running 52 batches (250 matches each) with 20 concurrent runners on GitHub Actions.
 - **`update_lake.yml`**: 6-hourly discovery and extraction; publishes an append-only delta window and dispatches consolidation.
 - **`consolidate_full_lake.yml`**: Master aggregator merging all 52 delta batches with the 5,483 curated matches from `cricket-extractor`; runs on every published delta plus a nightly safety rebuild.
-- **`build_downloads.yml`**: Builds the Cricsheet-style slice catalog and publishes the zips to the rolling `download-slices` release plus the catalog page on GitHub Pages; dispatched by consolidation with a nightly fallback.
+- **`build_downloads.yml`**: Builds the slice catalog and publishes the zips to the rolling `download-slices` release plus the catalog page on GitHub Pages; dispatched by consolidation with a nightly fallback.
 
 ## Downloads
 

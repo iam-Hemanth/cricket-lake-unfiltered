@@ -5,7 +5,6 @@ Turn the raw gap analysis into a prioritised recovery queue.
 
 Tiers
   T1 dropped      matches the pipeline fetched and then threw away (validation)
-  T2 cricsheet    matches Cricsheet has and the lake does not (parity target)
   T3 universe     everything else Statsguru lists that the lake has never held
 
 Outputs missing/recovery_queue.json + missing/recovery_summary.json and appends
@@ -37,7 +36,6 @@ def main() -> int:
     ap.add_argument("--missing", default="missing/missing_matches.json")
     ap.add_argument("--failed-ids", default="missing/failed_ids.json")
     ap.add_argument("--known-index", default="matches_index.csv")
-    ap.add_argument("--cricsheet-dir", default=None)
     ap.add_argument("--out", default="missing/recovery_queue.json")
     args = ap.parse_args()
 
@@ -62,28 +60,6 @@ def main() -> int:
         queue[mid] = {"match_id": mid, "tier": "T1_dropped", "date": None,
                       "teams": None, "format": None, "gender": None}
 
-    # T2 - Cricsheet parity
-    t2 = 0
-    if args.cricsheet_dir and Path(args.cricsheet_dir).is_dir():
-        for p in Path(args.cricsheet_dir).glob("*.json"):
-            mid = p.stem
-            if mid in known or mid in queue:
-                continue
-            try:
-                info = json.loads(p.read_text(encoding="utf-8")).get("info", {})
-            except Exception:
-                continue
-            queue[mid] = {
-                "match_id": mid,
-                "tier": "T2_cricsheet",
-                "date": (info.get("dates") or [None])[0],
-                "teams": info.get("teams"),
-                "format": info.get("match_type"),
-                "gender": info.get("gender"),
-                "event": (info.get("event") or {}).get("name"),
-            }
-            t2 += 1
-
     # T3 - rest of the Statsguru universe
     t3 = 0
     for mid, meta in universe.items():
@@ -95,7 +71,7 @@ def main() -> int:
         t3 += 1
 
     ordered = sorted(queue.values(),
-                     key=lambda x: ({"T1_dropped": 0, "T2_cricsheet": 1, "T3_universe": 2}[x["tier"]],
+                     key=lambda x: ({"T1_dropped": 0, "T3_universe": 2}[x["tier"]],
                                     x.get("date") or "9999"))
     Path(args.out).write_text(json.dumps(ordered, indent=2), encoding="utf-8")
 
@@ -121,7 +97,6 @@ def main() -> int:
             "| Tier | Meaning | Matches |",
             "| --- | --- | --- |",
             f"| T1 | fetched then dropped by validation | {tiers.get('T1_dropped', 0):,} |",
-            f"| T2 | missing vs Cricsheet (parity) | {tiers.get('T2_cricsheet', 0):,} |",
             f"| T3 | rest of the Statsguru universe | {tiers.get('T3_universe', 0):,} |",
             "",
             f"Queue: `{args.out}` ({len(ordered):,} ids, T1 first).",

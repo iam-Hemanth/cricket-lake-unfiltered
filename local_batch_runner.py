@@ -25,7 +25,6 @@ def main():
     parser.add_argument("--min-delay", type=float, default=0.5, help="Minimum delay in seconds")
     parser.add_argument("--max-delay", type=float, default=1.0, help="Maximum delay in seconds")
     parser.add_argument("--skip-existing", action="store_true", default=True, help="Skip existing matches")
-    parser.add_argument("--cricsheet-dir", type=str, default=None, help="Path to Cricsheet JSON directory for audit")
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent
@@ -45,8 +44,6 @@ def main():
         cmd.extend(["--ids-file", args.ids_file])
     if args.skip_existing:
         cmd.append("--skip-existing")
-    if args.cricsheet_dir:
-        cmd.extend(["--cricsheet-dir", args.cricsheet_dir])
 
     print("=" * 65)
     print("CRICKET DATA LAKE - LOCAL BATCH RUNNER")

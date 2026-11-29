@@ -722,12 +722,6 @@
                                       "string",
                                       "null"
                                     ]
-                                  },
-                                  "cricsheet_id": {
-                                    "type": [
-                                      "string",
-                                      "null"
-                                    ]
                                   }
                                 }
                               }
@@ -1279,7 +1273,6 @@
           "espn_id",
           "source_internal_ids",
           "name",
-          "cricsheet_id",
           "team_ids",
           "participant_roles",
           "source_refs"
@@ -1294,12 +1287,6 @@
             "minimum": 1
           },
           "name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "cricsheet_id": {
             "type": [
               "string",
               "null"

@@ -255,7 +255,7 @@ class StageDerivationTests(unittest.TestCase):
     def test_constructor_uses_espn_stage_fields(self):
         raw = details()
         raw["match"].update(title="1st Semi-Final", finalType=3)
-        match, error = construct_match_v3("fixture", raw, {1: [ball()]}, {}, {}, {})
+        match, error = construct_match_v3("fixture", raw, {1: [ball()]}, {})
         self.assertIsNone(error)
         self.assertEqual(match["meta"]["match_stage"], "Semi Final")
         self.assertEqual(match["meta"]["match_number"], 1)
@@ -277,7 +277,7 @@ class StageDerivationTests(unittest.TestCase):
                 "team": {"id": 7, "name": "Pakistan"},
             },
         ]
-        match, error = construct_match_v3("fixture", raw, {1: [ball()]}, {}, {}, {})
+        match, error = construct_match_v3("fixture", raw, {1: [ball()]}, {})
         self.assertIsNone(error)
         meta = match["meta"]
         self.assertEqual(meta["player_of_match_id"], 108339)
@@ -293,7 +293,7 @@ class StageDerivationTests(unittest.TestCase):
         schema = json.loads((Path(__file__).parents[1] / "schema/schema.json").read_text())
         raw = details()
         raw["match"].update(title="49th Match, Super Eights, Group 2", finalType=0)
-        match, error = construct_match_v3("fixture", raw, {1: [ball()]}, {}, {}, {})
+        match, error = construct_match_v3("fixture", raw, {1: [ball()]}, {})
         self.assertIsNone(error)
         errors = list(Draft202012Validator(schema).iter_errors(match))
         self.assertEqual(errors, [], [item.message for item in errors])
@@ -386,7 +386,7 @@ class StageIndexTests(unittest.TestCase):
 
         raw = details()
         raw["match"].update(title="2nd Final", finalType=1)
-        match, error = construct_match_v3("100", raw, {1: [ball()]}, {}, {}, {})
+        match, error = construct_match_v3("100", raw, {1: [ball()]}, {})
         self.assertIsNone(error)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "100.json"
@@ -411,7 +411,7 @@ class StageMetadataProvenanceTests(unittest.TestCase):
         raw = details()
         raw["match"].update(title="2nd Final", finalType=1)
         raw["match"]["series"] = {"id": 9, "objectId": 9, "name": "Indian Premier League"}
-        match, error = construct_match_v3("100", raw, {1: [ball()]}, {}, {}, {})
+        match, error = construct_match_v3("100", raw, {1: [ball()]}, {})
         self.assertIsNone(error)
         meta = match["meta"]
         self.assertEqual(meta["match_stage"], "Final")

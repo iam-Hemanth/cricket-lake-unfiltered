@@ -125,7 +125,7 @@ def scorecard_innings(raw):
 
 def build(raw):
     match, error = constructor.construct_match_v3(
-        'so', raw, {}, {}, {}, {}
+        'so', raw, {}, {}
     )
     if error:
         raise AssertionError(error)
@@ -160,7 +160,7 @@ class ValidationTierGuardTests(unittest.TestCase):
             wides=0, noballs=0, byes=0, legbyes=0,
         )
         match, error = constructor.construct_match_v3(
-            'so', raw, {1: [ball()]}, {}, {}, {}
+            'so', raw, {1: [ball()]}, {}
         )
         self.assertIsNone(error)
         # The Super Over has no deliveries, but the regulation innings is

@@ -10,7 +10,6 @@ The build step is the same ``src.builder.build_match`` the live extractor
 uses, so a parser change produces the same match whichever path runs.
 """
 import argparse
-import csv
 import json
 import logging
 import sys
@@ -29,35 +28,14 @@ logger = logging.getLogger("reparser")
 
 
 def load_references(repo_root: Path) -> References:
-    """Load player profiles, people registry, and venue mappings."""
-    profiles_path = repo_root / "data" / "player_profiles_cache.json"
-    player_profiles = {}
-    if profiles_path.exists():
-        with open(profiles_path, "r", encoding="utf-8") as f:
-            player_profiles = json.load(f)
-
+    """Load the venue-to-country mapping."""
     venue_path = repo_root / "data" / "venue_to_country.json"
     venue_map = {}
     if venue_path.exists():
         with open(venue_path, "r", encoding="utf-8") as f:
             venue_map = json.load(f)
 
-    people_path = repo_root / "data" / "people.csv"
-    people_registry = {}
-    if people_path.exists():
-        with open(people_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                cid = row.get("identifier")
-                cricinfo_id = row.get("key_cricinfo")
-                if cricinfo_id and cid:
-                    people_registry[str(cricinfo_id)] = cid
-
-    return References(
-        player_profiles=player_profiles,
-        people_registry=people_registry,
-        venue_map=venue_map,
-    )
+    return References(venue_map=venue_map)
 
 
 def main():

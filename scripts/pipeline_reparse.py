@@ -39,34 +39,13 @@ logger = logging.getLogger("reparse")
 
 
 def load_references(repo_root: Path = REPO_ROOT) -> References:
-    """Load the reference data the constructor needs."""
-    import csv
-
-    profiles_path = repo_root / "data" / "player_profiles_cache.json"
-    player_profiles = {}
-    if profiles_path.exists():
-        player_profiles = json.loads(profiles_path.read_text(encoding="utf-8"))
-
+    """Load the venue-to-country mapping."""
     venue_path = repo_root / "data" / "venue_to_country.json"
     venue_map = {}
     if venue_path.exists():
         venue_map = json.loads(venue_path.read_text(encoding="utf-8"))
 
-    people_path = repo_root / "data" / "people.csv"
-    people_registry = {}
-    if people_path.exists():
-        with open(people_path, "r", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                cid = row.get("identifier")
-                cricinfo_id = row.get("key_cricinfo")
-                if cricinfo_id and cid:
-                    people_registry[str(cricinfo_id)] = cid
-
-    return References(
-        player_profiles=player_profiles,
-        people_registry=people_registry,
-        venue_map=venue_map,
-    )
+    return References(venue_map=venue_map)
 
 
 def _stamp(now: Optional[datetime] = None) -> str:

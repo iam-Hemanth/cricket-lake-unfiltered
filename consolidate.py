@@ -93,7 +93,6 @@ def scan_and_consolidate(
     min_date = "9999-99-99"
     max_date = "0000-00-00"
     unique_players: Set[str] = set()
-    mapped_players: Set[str] = set()
     zero_delivery_matches = 0
     missing_non_striker_deliveries = 0
     legacy_unverified_matches = 0
@@ -188,8 +187,6 @@ def scan_and_consolidate(
                     pid = pl.get("player_id")
                     if pid:
                         unique_players.add(pid)
-                        if pl.get("cricsheet_id"):
-                            mapped_players.add(pid)
                 elif isinstance(pl, str):
                     unique_players.add(pl)
 
@@ -259,8 +256,6 @@ def scan_and_consolidate(
         },
         "players": {
             "unique_players_count": len(unique_players),
-            "players_with_cricsheet_mapping": len(mapped_players),
-            "mapping_rate_pct": round(len(mapped_players) / len(unique_players) * 100, 2) if unique_players else 0.0
         },
         "coverage": {
             "publication_mode": "published_only" if published_only else "include_quarantined",

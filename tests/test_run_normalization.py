@@ -78,14 +78,14 @@ class RunNormalizationTests(unittest.TestCase):
     def test_two_run_no_ball_does_not_count_as_legal_delivery(self):
         delivery=ball();delivery.update(noballs=1,totalRuns=2,totalInningRuns=2)
         raw=details();raw['match']['series']['name']="The Hundred Men's Competition"
-        match,error=constructor.construct_match_v3('100',raw,{1:[delivery]},{},{},{})
+        match,error=constructor.construct_match_v3('100',raw,{1:[delivery]},{})
         self.assertIsNone(error)
         self.assertFalse(match['innings'][0]['overs'][0]['deliveries'][0]['is_legal'])
 
     def test_helmet_penalty_is_added_once(self):
         first=ball();first.update(batsmanRuns=1,totalRuns=1,totalInningRuns=1)
         second=ball();second.update(id=101,oversActual=0.2,oversUnique=0.2,totalInningRuns=6)
-        match,error=constructor.construct_match_v3('100',details(),{1:[first,second]},{},{},{})
+        match,error=constructor.construct_match_v3('100',details(),{1:[first,second]},{})
         self.assertIsNone(error)
         result=match['innings'][0]['overs'][0]['deliveries'][1]
         self.assertEqual(result['runs'],{'batter':0,'extras':5,'total':5})
@@ -94,7 +94,7 @@ class RunNormalizationTests(unittest.TestCase):
     def test_explicit_helmet_penalty_is_not_added_twice(self):
         first=ball();first.update(batsmanRuns=1,totalRuns=1,totalInningRuns=1)
         second=ball();second.update(id=101,oversActual=0.2,oversUnique=0.2,totalInningRuns=6,totalRuns=5,penalties=5)
-        match,error=constructor.construct_match_v3('100',details(),{1:[first,second]},{},{},{})
+        match,error=constructor.construct_match_v3('100',details(),{1:[first,second]},{})
         self.assertIsNone(error)
         self.assertEqual(match['innings'][0]['overs'][0]['deliveries'][1]['runs']['total'],5)
 

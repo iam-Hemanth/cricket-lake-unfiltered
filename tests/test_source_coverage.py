@@ -16,7 +16,7 @@ def raw_and_balls(penalty=5):
 
 
 def build(raw,bs):
-    m,error=constructor.construct_match_v3('100',raw,{1:bs},{},{},{})
+    m,error=constructor.construct_match_v3('100',raw,{1:bs},{})
     if error:raise AssertionError(error)
     return m
 
@@ -127,13 +127,13 @@ class SourceCoverageTests(unittest.TestCase):
 
     def test_metadata_only_response_is_not_a_complete_match_candidate(self):
         raw=details();raw.pop('content')
-        m,error=constructor.construct_match_v3('100',raw,{},{},{},{})
+        m,error=constructor.construct_match_v3('100',raw,{},{})
         self.assertTrue(m is None)
         self.assertIn('scorecard',error or '')
 
     def test_source_pre_match_state_is_not_accepted_as_completed_data(self):
         raw=details();raw['match']['state']='PRE'
-        m,error=constructor.construct_match_v3('100',raw,{1:[ball()]},{},{},{})
+        m,error=constructor.construct_match_v3('100',raw,{1:[ball()]},{})
         self.assertTrue(m is None)
         self.assertIn('uncompleted',error or '')
 

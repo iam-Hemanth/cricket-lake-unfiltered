@@ -5,9 +5,9 @@ Controls which matches are allowed into the database.
 """
 
 # ── Permanently blocked match IDs ───────────────────────────
-# Add Cricsheet match IDs here for matches that should never
-# be ingested (e.g. abandoned due to external circumstances,
-# where partial data exists but the match was not completed).
+# ESPNcricinfo match IDs for matches that should never be ingested
+# (e.g. abandoned due to external circumstances, where partial data
+# exists but the match was not completed).
 _BLOCKED_MATCH_IDS = {
     "1473495",  # IPL 2025: PBKS vs DC — abandoned mid-game (war situation), not an official result
 }

@@ -14,7 +14,7 @@ def make_match(general=6,international=None,fmt='T20',competition='Big Bash Leag
 
 
 def build(raw):
-    m,error=constructor.construct_match_v3('100',raw,{1:[ball()]},{},{},{})
+    m,error=constructor.construct_match_v3('100',raw,{1:[ball()]},{})
     if error:raise AssertionError(error)
     return m
 

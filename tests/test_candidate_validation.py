@@ -19,16 +19,16 @@ class CandidateValidationTests(unittest.TestCase):
         return check(match,scorecard)
 
     def test_valid_candidate_passes_schema_identity_and_scoring(self):
-        match,_=construct_match_v3('100',details(),{1:[ball()]},{},{},{})
+        match,_=construct_match_v3('100',details(),{1:[ball()]},{})
         self.assertEqual(self.validate(match),[])
 
     def test_invalid_format_fails_full_schema(self):
-        match,_=construct_match_v3('100',details(),{1:[ball()]},{},{},{})
+        match,_=construct_match_v3('100',details(),{1:[ball()]},{})
         match['meta']['format_bucket']='InvalidBucket'
         self.assertTrue(self.validate(match))
 
     def test_missing_role_is_rejected(self):
-        match,_=construct_match_v3('100',details(),{1:[ball()]},{},{},{})
+        match,_=construct_match_v3('100',details(),{1:[ball()]},{})
         match['players'].pop('espn_1012')
         self.assertTrue(self.validate(match))
 

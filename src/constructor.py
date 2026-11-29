@@ -152,8 +152,6 @@ def construct_match_v3(
     mid: str,
     raw_details: dict,
     commentary_chunks_by_inn: Dict[object, List[dict]],
-    player_profiles: dict,
-    people_registry: dict,
     venue_map: dict
 ) -> Tuple[Optional[dict], Optional[str]]:
     """Assemble complete Match JSON v3.0."""
@@ -196,7 +194,7 @@ def construct_match_v3(
     city = ground.get("town", {}).get("name") if isinstance(ground.get("town"), dict) else ground.get("town")
 
     id_map, players, identity_issues = build_participant_registry(
-        raw_details, commentary_chunks_by_inn, player_profiles, people_registry
+        raw_details, commentary_chunks_by_inn
     )
     player_map = {internal: {"objectId": record["espn_id"], "name": record["name"]}
                   for internal, pid in id_map.items() for record in [players[pid]]}
@@ -275,11 +273,9 @@ def construct_match_v3(
                             identity_issues.append({"reason": "missing_object_id", "field": "fielder",
                                                     "source_internal_id": f_internal,
                                                     "source_object_id": f_obj, "innings_number": inn_num})
-                        f_cid = (players.get(f_pid) or {}).get("cricsheet_id")
                         fielders.append({
                             "name": f_name,
-                            "player_id": f_pid,
-                            "cricsheet_id": f_cid
+                            "player_id": f_pid
                         })
             if b_id and fielders:
                 dismissal_fielders_map[(inn_num, b_id)] = fielders

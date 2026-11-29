@@ -14,7 +14,7 @@ class CatalogContractTests(unittest.TestCase):
     def test_catalog_keeps_classification_penalty_and_non_dismissal_counts(self):
         raw=details();raw['match']['series']['name']='Big Bash League'
         raw['content']['innings'][0].update(runs=5,wickets=0,balls=1,penalties=5)
-        m,error=construct_match_v3('100',raw,{1:[ball()]},{},{},{})
+        m,error=construct_match_v3('100',raw,{1:[ball()]},{})
         self.assertIsNone(error)
         m['innings'][0]['overs'][0]['deliveries'][0]['wickets']=[{'kind':'retired hurt','player_out_id':'espn_1001'}]
         with tempfile.TemporaryDirectory() as t:
@@ -32,7 +32,7 @@ class CatalogContractTests(unittest.TestCase):
 
     def test_catalog_exposes_espn_stage_fields(self):
         raw=details();raw['match'].update(title='2nd Semi-Final',finalType=3)
-        m,error=construct_match_v3('100',raw,{1:[ball()]},{},{},{})
+        m,error=construct_match_v3('100',raw,{1:[ball()]},{})
         self.assertIsNone(error)
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);source=root/'in';source.mkdir();(source/'100.json').write_text(json.dumps(m))
@@ -44,7 +44,7 @@ class CatalogContractTests(unittest.TestCase):
             self.assertEqual(row['match_title'],'2nd Semi-Final')
 
     def test_invalid_candidate_is_not_repackaged_by_catalog(self):
-        m,error=construct_match_v3('100',details(),{1:[ball()]},{},{},{})
+        m,error=construct_match_v3('100',details(),{1:[ball()]},{})
         self.assertIsNone(error);m['players'].pop('espn_1012')
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);source=root/'in';source.mkdir();(source/'100.json').write_text(json.dumps(m))

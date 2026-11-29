@@ -73,7 +73,7 @@ def _player_sources(details, commentary):
                 yield entry.get("player") or entry, _id(event.get("teamId")), "fielder", ref + f"/fielders/{index}"
 
 
-def build_participant_registry(raw_details, commentary_chunks_by_inn, player_profiles, people_registry):
+def build_participant_registry(raw_details, commentary_chunks_by_inn):
     id_map, players, issues = {}, {}, []
     for source, team_id, role, ref in _player_sources(raw_details, commentary_chunks_by_inn):
         internal, public = _id(source.get("id")), _id(source.get("objectId"))
@@ -87,23 +87,12 @@ def build_participant_registry(raw_details, commentary_chunks_by_inn, player_pro
                                "source_refs": [ref], "player_ids": [previous, pid]})
             else:
                 id_map[internal] = pid
-        profile = player_profiles.get(pid) or {}
-        profile_cid, registry_cid = profile.get("cricsheet_id"), people_registry.get(str(public))
-        if profile_cid and registry_cid and profile_cid != registry_cid:
-            issues.append({"reason": "conflicting_cricsheet_id", "player_id": pid, "source_refs": [ref]})
-        cid = registry_cid or profile_cid
         if pid not in players:
             players[pid] = {"player_id": pid, "espn_id": public, "source_internal_ids": [],
-                            "name": profile.get("name") or source.get("name") or source.get("longName"),
-                            "cricsheet_id": cid, "team_ids": [], "participant_roles": [], "source_refs": []}
-            for trait in ("batting_hand", "bowling_arm", "bowling_style", "bowling_type", "role"):
-                players[pid][trait] = profile.get(trait)
+                            "name": source.get("name") or source.get("longName"),
+                            "team_ids": [], "participant_roles": [], "source_refs": []}
         record = players[pid]
         changed = not record["source_refs"]
-        if cid and record["cricsheet_id"] and cid != record["cricsheet_id"]:
-            issues.append({"reason": "conflicting_cricsheet_id", "player_id": pid, "source_refs": [ref]})
-        elif cid:
-            record["cricsheet_id"] = cid
         for value, key in ((internal, "source_internal_ids"), (team_id, "team_ids"), (role, "participant_roles")):
             if value is not None and value not in record[key]:
                 record[key].append(value)

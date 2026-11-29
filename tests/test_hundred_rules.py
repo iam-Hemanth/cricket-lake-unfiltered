@@ -40,7 +40,7 @@ def sequence(count, illegal_before=None):
 
 
 def build(raw=None, balls=None):
-    match,error=constructor.construct_match_v3('hundred',raw or hundred(),{1:balls or sequence(40)},{},{},{})
+    match,error=constructor.construct_match_v3('hundred',raw or hundred(),{1:balls or sequence(40)},{})
     if error: raise AssertionError(error)
     return match
 
@@ -139,7 +139,7 @@ class HundredConstructionTests(unittest.TestCase):
 
     def test_inconsistent_source_six_ball_hundred_requires_review(self):
         raw=hundred();raw['match']['ballsPerOver']=6
-        m,error=constructor.construct_match_v3('x',raw,{1:sequence(30)},{},{},{})
+        m,error=constructor.construct_match_v3('x',raw,{1:sequence(30)},{})
         self.assertTrue(m is None)
         self.assertIn('ballsPerOver',error or '')
 
@@ -222,7 +222,7 @@ class HundredGateTests(unittest.TestCase):
 class HundredSourceRegressionTests(unittest.TestCase):
     def fixture(self,mid):
         data=json.loads((Path(__file__).parent/'fixtures/hundred'/f'{mid}.json').read_text())
-        m,error=constructor.construct_match_v3(mid,data['details'],{int(k):v for k,v in data['commentary'].items()},{},{},{})
+        m,error=constructor.construct_match_v3(mid,data['details'],{int(k):v for k,v in data['commentary'].items()},{})
         self.assertIsNone(error)
         return m,data
 
@@ -254,14 +254,14 @@ class HundredFailureRegressionTests(unittest.TestCase):
 
     def test_hundred_delivery_without_marker_is_not_silently_dropped(self):
         bs=sequence(30);bs[25].pop('oversActual')
-        m,error=constructor.construct_match_v3('x',hundred(),{1:bs},{},{},{})
+        m,error=constructor.construct_match_v3('x',hundred(),{1:bs},{})
         self.assertTrue(m is None)
         self.assertIn('delivery marker',error or '')
 
     def test_conflicting_season_cannot_normalize_with_wrong_penalty(self):
         raw=hundred();raw['match']['startDate']='2026-08-01'
         b=ball();b.update(noballs=1,totalRuns=2,totalInningRuns=None)
-        m,error=constructor.construct_match_v3('x',raw,{1:[b]},{},{},{})
+        m,error=constructor.construct_match_v3('x',raw,{1:[b]},{})
         self.assertTrue(m is None)
         self.assertIn('component mismatch',error or '')
 
@@ -284,7 +284,7 @@ class HundredFailureRegressionTests(unittest.TestCase):
 
     def test_malformed_source_marker_requires_review(self):
         bs=sequence(10);bs[0]['oversActual']='bad-marker'
-        m,error=constructor.construct_match_v3('x',hundred(),{1:bs},{},{},{})
+        m,error=constructor.construct_match_v3('x',hundred(),{1:bs},{})
         self.assertTrue(m is None)
         self.assertIn('delivery marker',error or '')
 
@@ -301,7 +301,7 @@ class HundredFailureRegressionTests(unittest.TestCase):
         data=json.loads((Path(__file__).parent/'fixtures/hundred/1252678.json').read_text())
         chunks={int(k):v for k,v in data['commentary'].items()}
         chunks[1]=[b for b in chunks[1] if b['overNumber']!=2]
-        m,error=constructor.construct_match_v3('1252678',data['details'],chunks,{},{},{})
+        m,error=constructor.construct_match_v3('1252678',data['details'],chunks,{})
         self.assertIsNone(error)
         self.assertTrue(validator.validate_match_data(m,data['details']['content']['innings']))
 
@@ -348,7 +348,7 @@ class HundredFailureRegressionTests(unittest.TestCase):
 
     def test_zero_balls_rate_basis_remains_explicit(self):
         raw=hundred();raw['content']['innings']=[]
-        m,error=constructor.construct_match_v3('x',raw,{},{},{},{})
+        m,error=constructor.construct_match_v3('x',raw,{},{})
         self.assertIsNone(error)
         self.assertEqual(m['meta'].get('economy_basis_balls'),6)
         self.assertEqual(validator.validate_match_data(m),[])

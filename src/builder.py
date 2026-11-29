@@ -39,8 +39,6 @@ class References:
     the same call works in a test, a local run and a CI job.
     """
 
-    player_profiles: dict = field(default_factory=dict)
-    people_registry: dict = field(default_factory=dict)
     venue_map: dict = field(default_factory=dict)
 
 
@@ -115,8 +113,6 @@ def build_match(
             mid=str(mid),
             raw_details=raw_details,
             commentary_chunks_by_inn=commentary_chunks_by_inn or {},
-            player_profiles=references.player_profiles,
-            people_registry=references.people_registry,
             venue_map=references.venue_map,
         )
     except Exception as exc:  # a construction defect is a data verdict, not a crash
