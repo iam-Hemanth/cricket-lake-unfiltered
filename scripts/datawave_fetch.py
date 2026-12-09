@@ -234,7 +234,7 @@ def run_plan(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 def _schedule_url(series_id: int) -> str:
-    return f"{BASE_URL}/v1/pages/series/schedule?seriesId={series_id}"
+    return f"/v1/pages/series/schedule?seriesId={series_id}"
 
 
 def _headers(path: str) -> Dict[str, str]:
@@ -358,7 +358,11 @@ def run_worker(args: argparse.Namespace) -> int:
         })
 
     pack_name = f"{MARKER_PREFIX}{int(args.chunk):02d}_{stamp}.pack.tar.gz"
-    marker_name = f"{MARKER_PREFIX}{int(args.chunk):02d}_{stamp}.done.json"
+    # Only a chunk with no failures is a finished checkpoint; a chunk with
+    # failures is re-fetched whole on the next dispatch.
+    failures = [r for r in results if r["status"] != "ok"]
+    suffix = "done" if not failures else "failed"
+    marker_name = f"{MARKER_PREFIX}{int(args.chunk):02d}_{stamp}.{suffix}.json"
     pack_path = workdir / pack_name
     ok_series = [int(r["series_id"]) for r in results if r["status"] == "ok"]
     _write_pack(pack_path, raw_dir, ok_series)
@@ -367,7 +371,7 @@ def run_worker(args: argparse.Namespace) -> int:
         "stamp": stamp,
         "pack": pack_name,
         "series_ok": ok_series,
-        "failed": [r for r in results if r["status"] != "ok"],
+        "failed": failures,
         "requests_made": requests_made,
         "requests_ok": requests_ok,
     }
