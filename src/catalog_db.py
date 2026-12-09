@@ -38,7 +38,7 @@ TIERS = ("clean", "warning", "source_gap", "scorecard_only", "coverage_gap",
 
 #: The tiers that are admitted to the published lake.
 PUBLISHABLE_TIERS = ("clean", "warning", "source_gap", "scorecard_only",
-                     "coverage_gap")
+                     "coverage_gap", "abandoned")
 
 #: The maturity states a match can hold.
 MATURITY_STATES = ("provisional", "settled", "settled_incomplete", "legacy_unbacked")

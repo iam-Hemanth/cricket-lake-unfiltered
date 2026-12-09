@@ -137,7 +137,7 @@ def _source_traits(source):
 
 def build_participant_registry(raw_details, commentary_chunks_by_inn):
     id_map, players, issues = {}, {}, []
-    trait_values, unknown_codes = {}, set()
+    trait_values, unknown_codes, dob_values = {}, set(), {}
     for source, team_id, role, ref in _player_sources(raw_details, commentary_chunks_by_inn):
         internal, public = _id(source.get("id")), _id(source.get("objectId"))
         if public is None:
@@ -152,12 +152,23 @@ def build_participant_registry(raw_details, commentary_chunks_by_inn):
                 id_map[internal] = pid
         if pid not in players:
             players[pid] = {"player_id": pid, "espn_id": public, "source_internal_ids": [],
-                            "name": source.get("name") or source.get("longName"),
+                            # Q2: the full name wins whenever the source has one.
+                            "name": source.get("longName") or source.get("name"),
+                            "date_of_birth": None,
                             "batting_hand": None, "bowling_style": None,
                             "bowling_style_code": None, "bowling_arm": None,
                             "bowling_type": None,
                             "team_ids": [], "participant_roles": [], "source_refs": []}
         record = players[pid]
+        long_name = source.get("longName")
+        if isinstance(long_name, str) and long_name.strip():
+            record["name"] = long_name.strip()
+        dob = source.get("dateOfBirth")
+        if isinstance(dob, dict):
+            year, month, day = dob.get("year"), dob.get("month"), dob.get("date")
+            if type(year) is int and type(month) is int and type(day) is int:
+                dob_values.setdefault(pid, set()).add(
+                    f"{year:04d}-{month:02d}-{day:02d}")
         changed = not record["source_refs"]
         for value, key in ((internal, "source_internal_ids"), (team_id, "team_ids"), (role, "participant_roles")):
             if value is not None and value not in record[key]:
@@ -183,6 +194,14 @@ def build_participant_registry(raw_details, commentary_chunks_by_inn):
                                "trait": key, "values": sorted(values)})
             else:
                 players[pid][key] = next(iter(values))
+    # X1: a date of birth two sources disagree on stays null, like a trait.
+    for pid, values in dob_values.items():
+        if len(values) > 1:
+            players[pid]["date_of_birth"] = None
+            issues.append({"reason": "conflicting_date_of_birth", "player_id": pid,
+                           "values": sorted(values)})
+        else:
+            players[pid]["date_of_birth"] = next(iter(values))
     # Actual commentary actions are separate from merely being listed on a roster.
     for inn, balls in commentary_chunks_by_inn.items():
         for index, ball in enumerate(balls):

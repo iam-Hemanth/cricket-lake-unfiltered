@@ -47,7 +47,7 @@ PUBLISHED_ASSETS = (
 PUBLISHABLE_SQL = (
     "SELECT match_id, built_archive, built_sha256 FROM matches"
     " WHERE validation_tier IN ('clean', 'warning', 'source_gap',"
-    " 'scorecard_only', 'coverage_gap')"
+    " 'scorecard_only', 'coverage_gap', 'abandoned')"
 )
 
 
@@ -306,7 +306,7 @@ def main() -> int:
         for row in connection.execute(
             "SELECT DISTINCT built_archive AS archive FROM matches"
             " WHERE validation_tier IN ('clean', 'warning', 'source_gap',"
-            " 'scorecard_only', 'coverage_gap') AND built_archive IS NOT NULL"
+            " 'scorecard_only', 'coverage_gap', 'abandoned') AND built_archive IS NOT NULL"
         ):
             name = str(row["archive"])
             target = archive_dir / name

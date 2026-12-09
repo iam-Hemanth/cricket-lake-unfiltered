@@ -45,7 +45,11 @@ def _count_wickets(deliveries: List[dict]) -> int:
 
 
 def teams(match: dict) -> Tuple[str, str]:
-    """The two teams, in the order the match's first innings established."""
+    """The two teams, in the order the match's first innings established.
+
+    Schedule-only records (Q4) have no innings, so they carry the two names
+    in ``meta.teams``; the playing-XI keys remain the last fallback.
+    """
     innings = match.get("innings") or []
     if innings:
         first = innings[0]
@@ -53,6 +57,9 @@ def teams(match: dict) -> Tuple[str, str]:
         team2 = first.get("bowling_team") or ""
         if team1 or team2:
             return team1, team2
+    meta_teams = (match.get("meta") or {}).get("teams") or []
+    if isinstance(meta_teams, list) and len(meta_teams) >= 2:
+        return str(meta_teams[0] or ""), str(meta_teams[1] or "")
     xi = match.get("playing_xi") or {}
     names = [name for name in xi if not str(name).startswith("_") and isinstance(xi[name], list)]
     names.sort()

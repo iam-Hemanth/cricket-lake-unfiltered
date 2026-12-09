@@ -20,12 +20,13 @@ from typing import Any, Dict, List, Optional
 
 from src.completeness import CompletenessReport, evaluate_completeness
 from src.constructor import construct_match_v3
+from src import schedule_only
 from src.validator import MatchAssessment, assess_match
 
 #: Bumped whenever the output of the constructor, the stage metadata, the
 #: classification, the hundred rules or the validator changes. The catalog
 #: compares it against the stored value to find matches that need a rebuild.
-PARSER_VERSION = "3.3.3-unified"
+PARSER_VERSION = "3.4.0-unified"
 
 #: The schema version this builder emits.
 SCHEMA_VERSION = "3.3.0"
@@ -160,4 +161,43 @@ def build_match(
         assessment=assessment,
         completeness=completeness,
         failure_kind=assessment.failure_kind,
+    )
+
+
+def build_schedule_only_match(
+    mid: str,
+    entry: dict,
+    references: Optional[References] = None,
+    now_utc: Optional[datetime] = None,
+) -> BuildResult:
+    """Build one schedule-only record for a match with no scorecard (Q4).
+
+    The entry is a series schedule match (abandoned, no result, walkover or
+    cancelled). The record carries no innings and discloses its status. It
+    never comes from a fetched match bundle, so no raw archive is recorded
+    for it; the series schedule pack is its evidence.
+    """
+    references = references or References()
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
+    try:
+        match = schedule_only.build_schedule_only_match(
+            str(mid), entry, references.venue_map, PARSER_VERSION, SCHEMA_VERSION,
+        )
+    except Exception as exc:  # a construction defect is a data verdict
+        return BuildResult(
+            match_id=str(mid),
+            tier="failed",
+            error=f"Schedule-only construction exception: {exc}",
+            failure_kind="construction_error",
+        )
+    completeness = CompletenessReport(
+        match_date=(match.get("meta", {}).get("dates") or [None])[0],
+        maturity_state="settled",
+    )
+    return BuildResult(
+        match_id=str(mid),
+        match=match,
+        tier="abandoned",
+        completeness=completeness,
     )

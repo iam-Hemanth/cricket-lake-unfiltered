@@ -434,9 +434,10 @@
             "source_gap",
             "scorecard_only",
             "coverage_gap",
+            "abandoned",
             "failed"
           ],
-          "description": "The tier assigned to the match in one assessment pass."
+          "description": "The tier assigned to the match in one assessment pass. 'abandoned' is a schedule-only record for a match ESPN lists without a scorecard (abandoned, no result, walkover or cancelled); it carries no innings."
         },
         "validation_warnings": {
           "type": "array",
@@ -479,6 +480,24 @@
             "wicket_delta",
             "error_count"
           ]
+        },
+        "teams": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The two team names, for schedule-only records that have no innings to derive them from."
+        },
+        "source_coverage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "schedule_only",
+            null
+          ],
+          "description": "Set to schedule_only when the record was built from a series schedule entry, not a match bundle."
         }
       }
     },
@@ -874,6 +893,18 @@
                           "string",
                           "null"
                         ]
+                      },
+                      "boundary": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "four",
+                          "six",
+                          null
+                        ],
+                        "description": "Q1: the commentary ball's isFour/isSix flags, as four or six. Null when the source states neither, or when it states both (the conflict is recorded in meta.normalization_notes)."
                       }
                     }
                   }
@@ -1361,6 +1392,14 @@
               "string",
               "null"
             ]
+          },
+          "date_of_birth": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "X1: ESPN player dateOfBirth as an ISO date; null when the source omits it or two sources disagree (recorded in meta.identity_issues)."
           }
         }
       }
@@ -1436,6 +1475,27 @@
               "type": "string"
             },
             "minItems": 1
+          }
+        }
+      }
+    },
+    "team_roles": {
+      "type": "object",
+      "description": "X3: captain and wicketkeeper per team for this match.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "captain_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keeper_id": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

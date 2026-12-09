@@ -94,6 +94,14 @@ def _parse_group(title: str | None) -> str | None:
         if label.lower() == "stage":
             return None
         return f"{prefix} {label}" if prefix else label
+    # ICC events label their group stage "Pool A"/"Pool B" in the title.
+    pool = re.search(r"\bpool\s+([A-Za-z0-9]+)(?:\s*[/&]\s*([A-Za-z0-9]+))?", title, re.I)
+    if pool:
+        label = f"Pool {pool.group(1)}"
+        if pool.group(2):
+            label = f"{label}/{pool.group(2)}"
+        prefix = _prefix_segment(title[: pool.start()])
+        return f"{prefix} {label}" if prefix else label
     trailing = re.search(r"\b([A-Za-z][A-Za-z &]+?)\s+group\b", title, re.I)
     if trailing:
         return trailing.group(1).strip()
@@ -115,6 +123,12 @@ def _stage_from_title(title: str | None) -> str | None:
     if re.search(r"\b(?:preliminary|minor)\s+final\b", lower):
         return "Semi Final"
     if re.search(r"\bqualifying\s+final\b", lower):
+        return "Qualifier"
+    # IPL 2012 labels its two qualifiers "1st/2nd Qualifying Match".
+    qm = re.search(r"\b(\d+)(?:st|nd|rd|th)\s+qualifying\s+match\b", lower)
+    if qm:
+        return f"Qualifier {qm.group(1)}"
+    if re.search(r"\bqualifying\s+match\b", lower):
         return "Qualifier"
     if re.search(r"\bgrand\s+final\b", lower):
         return "Final"

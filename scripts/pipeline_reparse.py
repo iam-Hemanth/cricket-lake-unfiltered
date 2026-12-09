@@ -14,9 +14,11 @@ code and running this, never by fetching the matches again.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import logging
 import sys
+import tarfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -24,8 +26,10 @@ from typing import Any, Dict, List, Optional
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from src import catalog_db, release_store, shard_store  # noqa: E402
-from src.builder import PARSER_VERSION, SCHEMA_VERSION, References, build_match  # noqa: E402
+from src import catalog_db, release_store, schedule_only, shard_store  # noqa: E402
+from src.builder import (  # noqa: E402
+    PARSER_VERSION, SCHEMA_VERSION, References, build_match, build_schedule_only_match,
+)
 from src.catalog_fields import extract_catalog_metadata  # noqa: E402
 from src.commentary import load_raw_match_payloads  # noqa: E402
 from src.completeness import failure_maturity  # noqa: E402
@@ -68,6 +72,45 @@ def select_targets(
         ids = catalog_db.select_publishable(connection)
         return ids[:limit] if limit else ids
     return catalog_db.select_stale_parser(connection, target_parser_version, limit=limit)
+
+
+def q4_schedule_entries(repo: str, workdir: Path) -> Dict[str, dict]:
+    """The latest Q4 series-schedule pack, flattened to match id -> entry.
+
+    The pack is the evidence for schedule-only records: matches ESPN lists
+    without a scorecard. The latest pack wins; an absent pack means this lake
+    predates the Q4 fetch and nothing is imported.
+    """
+    assets = [
+        asset for asset in release_store.list_assets(repo, release_store.RELEASE_RAW)
+        if str(asset.get("name") or "").startswith("datawave_q4_pack_")
+        and str(asset.get("name") or "").endswith(".tar.gz")
+    ]
+    if not assets:
+        return {}
+    latest = sorted(assets, key=lambda asset: str(asset.get("name")))[-1]
+    pack = release_store.download_asset(
+        repo, release_store.RELEASE_RAW, str(latest["name"]), workdir / "q4",
+    )
+    entries: Dict[str, dict] = {}
+    with tarfile.open(pack, "r:gz") as tar:
+        for member in tar:
+            if not member.isfile() or not member.name.endswith("/schedule.json.gz"):
+                continue
+            handle = tar.extractfile(member)
+            if handle is None:
+                continue
+            try:
+                data = json.loads(gzip.decompress(handle.read()))
+            except (json.JSONDecodeError, OSError):
+                continue
+            for entry in (data.get("content") or {}).get("matches") or []:
+                if not isinstance(entry, dict):
+                    continue
+                match_id = str(entry.get("objectId") or entry.get("id") or "")
+                if match_id and match_id not in entries:
+                    entries[match_id] = entry
+    return entries
 
 
 def main() -> int:
@@ -228,6 +271,44 @@ def main() -> int:
         )
         updated_rows += 1
 
+    # Q4: schedule-only records for matches ESPN lists without a scorecard.
+    # Only definite no-play outcomes are admitted (a postponed fixture is not
+    # a result), and a match already in the catalog is never overwritten from
+    # here: the pack only adds the records the lake is missing. A targeted
+    # --match-ids reparse stays offline and does not import the pack.
+    q4_added = 0
+    if not args.match_ids:
+        for match_id, entry in q4_schedule_entries(args.repo, workdir).items():
+            if not schedule_only.is_no_play(entry):
+                continue
+            if catalog_db.get_match(connection, match_id) is not None:
+                continue
+            result = build_schedule_only_match(match_id, entry, references)
+            if not result.ok:
+                failures.append({"match_id": match_id,
+                                 "error": result.error or "Schedule-only build failed"})
+                continue
+            payload = json.dumps(result.match, indent=2, ensure_ascii=False).encode("utf-8")
+            rebuilt[match_id] = payload
+            identity, index_meta = extract_catalog_metadata(result.match)
+            catalog_db.upsert_fetch_and_build(
+                connection, match_id,
+                built_archive=built_pack,
+                built_sha256=shard_store.member_digest(payload),
+                parser_version=PARSER_VERSION,
+                schema_version=SCHEMA_VERSION,
+                validation_tier="abandoned",
+                completeness_gaps=[],
+                maturity_state="settled",
+                failure_kind=None,
+                error=None,
+                identity=identity,
+                index_meta=index_meta,
+                now_utc=now,
+            )
+            q4_added += 1
+    logger.info("Imported %s schedule-only Q4 records", q4_added)
+
     if rebuilt:
         _, built_digests = shard_store.write_built_pack(workdir / built_pack, rebuilt)
         for match_id, digest in built_digests.items():
@@ -241,6 +322,7 @@ def main() -> int:
     summary = {
         "targeted": len(targets),
         "rebuilt": len(rebuilt),
+        "q4_added": q4_added,
         "failed": len(failures),
         "updated_rows": updated_rows,
         "has_changes": bool(rebuilt),

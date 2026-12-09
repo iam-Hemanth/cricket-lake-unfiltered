@@ -205,6 +205,36 @@ def construct_match_v3(
     except ValueError as exc:
         return None, f"Match {mid}: {exc}"
     playing_xi, playing_xi_status = confirmed_lineups(raw_details, players, participation_events)
+
+    # X3: the captain is the team object's captain; the keeper is the
+    # WK/CWK role on the playing-XI block. Both are per team per match.
+    team_roles = {}
+    for entry in match_info.get("teams") or []:
+        team_name = (entry.get("team") or {}).get("name")
+        if not team_name:
+            continue
+        captain = entry.get("captain") if isinstance(entry.get("captain"), dict) else {}
+        captain_obj = _id(captain.get("objectId"))
+        captain_pid = f"espn_{captain_obj}" if captain_obj is not None else None
+        team_roles[team_name] = {
+            "captain_id": captain_pid if captain_pid in players else None,
+            "keeper_id": None,
+        }
+    for group in (content.get("matchPlayers") or {}).get("teamPlayers") or []:
+        team_name = (group.get("team") or {}).get("name")
+        if team_name not in team_roles:
+            continue
+        for entry in group.get("players") or []:
+            role = entry.get("playerRoleType")
+            public = _id((entry.get("player") or {}).get("objectId"))
+            pid = f"espn_{public}" if public is not None else None
+            if pid not in players:
+                continue
+            if role in ("C", "CWK") and not team_roles[team_name]["captain_id"]:
+                team_roles[team_name]["captain_id"] = pid
+            if role in ("WK", "CWK") and not team_roles[team_name]["keeper_id"]:
+                team_roles[team_name]["keeper_id"] = pid
+
     missing_non_striker_deliveries = 0
 
     # Number every scorecard innings once. Super Over innings get their own
@@ -386,6 +416,24 @@ def construct_match_v3(
                 wides, noballs = extras_dict.get("wides", 0), extras_dict.get("noballs", 0)
                 penalties = extras_dict.get("penalty", 0)
 
+                # Q1: the commentary ball states four/six explicitly. A ball
+                # that says both is contradictory: keep the value null and
+                # disclose the conflict rather than guessing.
+                is_four = ball.get("isFour")
+                is_six = ball.get("isSix")
+                boundary = None
+                if is_four is True and is_six is not True:
+                    boundary = "four"
+                elif is_six is True and is_four is not True:
+                    boundary = "six"
+                elif is_four is True and is_six is True:
+                    normalization_notes.append({
+                        "source_ball_id": ball.get("id"), "field": "boundary",
+                        "source_value": "isFour=true,isSix=true",
+                        "normalized_value": None,
+                        "rule_id": "conflicting_boundary_flags",
+                    })
+
                 # Detect unallocated +5 penalty runs (MCC Law 28.3, e.g. ball hit helmet)
                 c_tot = ball.get("totalInningRuns")
                 if c_tot is not None and prev_inning_cricinfo_total > 0:
@@ -490,6 +538,7 @@ def construct_match_v3(
                     },
                     "extras": extras_dict,
                     "wickets": wickets_list,
+                    "boundary": boundary,
                     "total_inning_runs": ball.get("totalInningRuns"),
                     "phase": phase,
                     "tactical": tactical,
@@ -677,6 +726,7 @@ def construct_match_v3(
             "decision": toss_decision
         },
         "playing_xi": db_playing_xi,
+        "team_roles": team_roles,
         "players": players,
         "participation_events": participation_events,
         "innings": enriched_innings
