@@ -150,7 +150,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          cp data/rankings.json "data/datawave_x2_rankings_${STAMP}.json"
+          cp data/rankings_summary.json "data/datawave_x2_rankings_summary_${STAMP}.json"
           gh release upload lake-raw \
-            "data/rankings.json#datawave_x2_rankings_${STAMP}.json" \
-            "data/rankings_summary.json#datawave_x2_rankings_summary_${STAMP}.json" \
+            "data/datawave_x2_rankings_${STAMP}.json" \
+            "data/datawave_x2_rankings_summary_${STAMP}.json" \
             --repo ${{ github.repository }} --clobber
