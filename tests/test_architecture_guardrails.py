@@ -16,8 +16,13 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
 
-#: The only workflows this repository may contain.
-APPROVED_WORKFLOWS = {"ingest.yml", "reparse.yml", "publish.yml", "ci.yml"}
+#: The only workflows this repository may contain. ``datawave.yml`` is the
+#: one data-acquisition exception: it is workflow_dispatch-only, writes only
+#: ``datawave_*`` assets to lake-raw, and never touches the catalog or
+#: dispatches reparse/publish. ``test_datawave_is_dispatch_only`` enforces
+#: that shape so the exception cannot grow a schedule or push trigger.
+APPROVED_WORKFLOWS = {"ingest.yml", "reparse.yml", "publish.yml", "ci.yml",
+                      "datawave.yml"}
 
 #: Directories that must not exist: they were how work used to be parked.
 FORBIDDEN_DIRECTORIES = ["queues", "corrections"]
@@ -104,6 +109,16 @@ class WorkflowSetTests(unittest.TestCase):
                     f"{path.name} triggers on push to {branch!r}; "
                     "only main may run the data pipeline.",
                 )
+
+    def test_datawave_is_dispatch_only(self):
+        """The data-wave fetch may never gain a push or schedule trigger."""
+        import yaml
+        document = yaml.safe_load(_read(WORKFLOWS_DIR / "datawave.yml"))
+        triggers = document.get("on", document.get(True))
+        self.assertIsInstance(triggers, dict,
+                              "datawave.yml must declare workflow_dispatch only")
+        self.assertEqual(set(triggers.keys()), {"workflow_dispatch"},
+                         "datawave.yml must stay workflow_dispatch-only")
 
 
 class ForbiddenArtefactTests(unittest.TestCase):

@@ -33,7 +33,9 @@ matches automatically inherit the change via `build_match()`).
 
 - No `queues/`, no `corrections/`, no ad-hoc JSON patch lists in git.
 - No new one-off repair/backfill workflows. Only `ingest.yml`,
-  `reparse.yml`, `publish.yml`, `ci.yml`.
+  `reparse.yml`, `publish.yml`, `ci.yml`, plus the dispatch-only
+  `datawave.yml` (data-wave fetch; writes only `datawave_*` assets to
+  `lake-raw`, never the catalog).
 - No push-triggered data workflows on branches other than `main`.
 - Never discard a raw payload. `raw_available` becomes `1` whenever the
   HTTP request succeeded.

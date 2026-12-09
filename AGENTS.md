@@ -120,6 +120,14 @@ every pull request. A change that breaks one of them will fail CI.
 - **No new one-off `.github/workflows/*.yml` repair, backfill or patch
   workflows.** All data runs go through `ingest.yml`, `reparse.yml` and
   `publish.yml` on `main`.
+- **One data-acquisition exception (9 Dec 2026):** `datawave.yml` is a
+  workflow_dispatch-only fetch for the data wave's non-bundle sources (Q4
+  series schedules, draft X2 rankings). It writes only new `datawave_*`
+  assets to `lake-raw`; it never writes the catalog, the built layer or the
+  published snapshot, never dispatches `reparse.yml`/`publish.yml`, and
+  never gains a push or schedule trigger
+  (`tests/test_architecture_guardrails.py` enforces the dispatch-only
+  shape).
 - **No push-triggered data workflows on side branches** (for example
   `repair/*`). `main` is the single operational branch.
 - **No discarding of raw payloads on any fetch path.** `raw_available` must

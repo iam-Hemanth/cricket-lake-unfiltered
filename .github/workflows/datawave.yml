@@ -1,0 +1,156 @@
+name: Data wave fetches
+
+# Workflow-dispatch only. This is the data wave's non-bundle fetch path:
+# Q4 series schedules (every match of a past series, including abandoned
+# ones) and the draft X2 rankings feed.
+#
+# It writes only new `datawave_*` assets to lake-raw. It never writes the
+# catalog, the built layer or the published snapshot, and it never
+# dispatches reparse.yml or publish.yml. Workers fetch at most one request
+# per second, at most four run in parallel, and a shared stop flag halts
+# every worker on repeated 403/429.
+
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "What to fetch"
+        required: true
+        type: choice
+        options:
+          - q4
+          - x2
+      force:
+        description: "Re-fetch chunks that already have a done marker"
+        required: false
+        type: boolean
+      dry_run:
+        description: "Plan only (q4); fetch nothing"
+        required: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datawave-${{ inputs.item }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan Q4
+    if: ${{ inputs.item == 'q4' }}
+    runs-on: ubuntu-latest
+    outputs:
+      chunk_list: ${{ steps.plan.outputs.chunk_list }}
+      series_total: ${{ steps.plan.outputs.series_total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Enumerate the series to fetch
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          set -o pipefail
+          python scripts/datawave_fetch.py --plan --item q4 \
+            --workdir datawave_work --repo ${{ github.repository }} $FORCE
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          plan = json.load(open("datawave_work/datawave_plan.json"))
+          print(f"chunk_list={json.dumps([c['chunk'] for c in plan['chunks']])}")
+          print(f"series_total={plan['total_series']}")
+          PY
+      - name: Upload the plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: datawave-plan
+          path: datawave_work/datawave_plan.json
+          retention-days: 7
+
+  fetch:
+    name: Fetch chunk ${{ matrix.chunk }}
+    needs: plan
+    if: ${{ !inputs.dry_run && needs.plan.outputs.chunk_list != '' && needs.plan.outputs.chunk_list != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunk_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Download the plan
+        uses: actions/download-artifact@v4
+        with:
+          name: datawave-plan
+          path: datawave_work
+      - name: Fetch the chunk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AKAMAI_KEY: ${{ secrets.AKAMAI_KEY }}
+        run: |
+          python scripts/datawave_fetch.py --worker --item q4 \
+            --chunk ${{ matrix.chunk }} --workdir datawave_work \
+            --repo ${{ github.repository }} --delay 1.0
+
+  commit:
+    name: Commit Q4
+    needs: [plan, fetch]
+    if: ${{ always() && !inputs.dry_run && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Download the plan
+        uses: actions/download-artifact@v4
+        with:
+          name: datawave-plan
+          path: datawave_work
+      - name: Build the manifest and upload the pack
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/datawave_fetch.py --commit --item q4 \
+            --workdir datawave_work --repo ${{ github.repository }}
+
+  rankings:
+    name: Draft X2 rankings
+    if: ${{ inputs.item == 'x2' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Scrape the published rankings
+        run: |
+          python scripts/scrape_rankings.py \
+            --output data/rankings.json \
+            --summary data/rankings_summary.json \
+            --delay 1.0
+      - name: Upload the draft feed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          gh release upload lake-raw \
+            "data/rankings.json#datawave_x2_rankings_${STAMP}.json" \
+            "data/rankings_summary.json#datawave_x2_rankings_summary_${STAMP}.json" \
+            --repo ${{ github.repository }} --clobber
