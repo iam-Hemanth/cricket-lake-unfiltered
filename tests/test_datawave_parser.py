@@ -152,7 +152,8 @@ class ScheduleOnlyTests(unittest.TestCase):
         self.assertFalse(schedule_only.is_no_play(completed))
 
     def test_record_shape(self):
-        result = build_schedule_only_match("1473496", self._entry(), References())
+        result = build_schedule_only_match(
+            "1473496", self._entry(), References(), source_series_id=16622)
         self.assertTrue(result.ok, result.error)
         self.assertEqual(result.tier, "abandoned")
         match = result.match
@@ -165,6 +166,9 @@ class ScheduleOnlyTests(unittest.TestCase):
         self.assertEqual(match["outcome"]["result"], "no result")
         self.assertIsNone(match["outcome"]["winner"])
         self.assertEqual(match["meta"]["parser_version"], PARSER_VERSION)
+        self.assertEqual(match["meta"]["source_series_id"], 16622)
+        fallback = build_schedule_only_match("1473496", self._entry(), References())
+        self.assertEqual(fallback.match["meta"]["source_series_id"], 1449924)
         identity, index_meta = extract_catalog_metadata(match)
         self.assertEqual((identity["team1"], identity["team2"]), ("RCB", "KKR"))
         self.assertEqual(index_meta["date"], "2025-05-17")

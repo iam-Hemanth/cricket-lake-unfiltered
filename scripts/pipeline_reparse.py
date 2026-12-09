@@ -74,11 +74,13 @@ def select_targets(
     return catalog_db.select_stale_parser(connection, target_parser_version, limit=limit)
 
 
-def q4_schedule_entries(repo: str, workdir: Path) -> Dict[str, dict]:
-    """The latest Q4 series-schedule pack, flattened to match id -> entry.
+def q4_schedule_entries(repo: str, workdir: Path) -> Dict[str, tuple]:
+    """The latest Q4 series-schedule pack, flattened to match id -> (series id, entry).
 
     The pack is the evidence for schedule-only records: matches ESPN lists
-    without a scorecard. The latest pack wins; an absent pack means this lake
+    without a scorecard. The member directory carries the stats-engine series
+    id the existing matches are keyed on (the payload only carries the
+    consumer objectId). The latest pack wins; an absent pack means this lake
     predates the Q4 fetch and nothing is imported.
     """
     assets = [
@@ -92,7 +94,7 @@ def q4_schedule_entries(repo: str, workdir: Path) -> Dict[str, dict]:
     pack = release_store.download_asset(
         repo, release_store.RELEASE_RAW, str(latest["name"]), workdir / "q4",
     )
-    entries: Dict[str, dict] = {}
+    entries: Dict[str, tuple] = {}
     with tarfile.open(pack, "r:gz") as tar:
         for member in tar:
             if not member.isfile() or not member.name.endswith("/schedule.json.gz"):
@@ -100,6 +102,10 @@ def q4_schedule_entries(repo: str, workdir: Path) -> Dict[str, dict]:
             handle = tar.extractfile(member)
             if handle is None:
                 continue
+            try:
+                series_id = int(member.name.split("/")[0])
+            except ValueError:
+                series_id = None
             try:
                 data = json.loads(gzip.decompress(handle.read()))
             except (json.JSONDecodeError, OSError):
@@ -109,7 +115,7 @@ def q4_schedule_entries(repo: str, workdir: Path) -> Dict[str, dict]:
                     continue
                 match_id = str(entry.get("objectId") or entry.get("id") or "")
                 if match_id and match_id not in entries:
-                    entries[match_id] = entry
+                    entries[match_id] = (series_id, entry)
     return entries
 
 
@@ -278,12 +284,13 @@ def main() -> int:
     # --match-ids reparse stays offline and does not import the pack.
     q4_added = 0
     if not args.match_ids:
-        for match_id, entry in q4_schedule_entries(args.repo, workdir).items():
+        for match_id, (series_id, entry) in q4_schedule_entries(args.repo, workdir).items():
             if not schedule_only.is_no_play(entry):
                 continue
             if catalog_db.get_match(connection, match_id) is not None:
                 continue
-            result = build_schedule_only_match(match_id, entry, references)
+            result = build_schedule_only_match(
+                match_id, entry, references, source_series_id=series_id)
             if not result.ok:
                 failures.append({"match_id": match_id,
                                  "error": result.error or "Schedule-only build failed"})

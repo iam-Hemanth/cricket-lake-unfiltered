@@ -169,6 +169,7 @@ def build_schedule_only_match(
     entry: dict,
     references: Optional[References] = None,
     now_utc: Optional[datetime] = None,
+    source_series_id: Optional[int] = None,
 ) -> BuildResult:
     """Build one schedule-only record for a match with no scorecard (Q4).
 
@@ -183,6 +184,7 @@ def build_schedule_only_match(
     try:
         match = schedule_only.build_schedule_only_match(
             str(mid), entry, references.venue_map, PARSER_VERSION, SCHEMA_VERSION,
+            source_series_id=source_series_id,
         )
     except Exception as exc:  # a construction defect is a data verdict
         return BuildResult(

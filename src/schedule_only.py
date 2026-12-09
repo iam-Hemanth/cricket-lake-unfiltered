@@ -54,7 +54,8 @@ def is_no_play(entry: dict) -> bool:
 
 
 def build_schedule_only_match(match_id: str, entry: dict, venue_map: dict,
-                              parser_version: str, schema_version: str) -> dict:
+                              parser_version: str, schema_version: str,
+                              source_series_id: int | None = None) -> dict:
     """One Match JSON for a schedule entry with no scorecard."""
     entry = entry if isinstance(entry, dict) else {}
     teams = []
@@ -121,7 +122,11 @@ def build_schedule_only_match(match_id: str, entry: dict, venue_map: dict,
             "teams": teams,
             "day_night": "day/night" if entry.get("dayNight") else "day",
             **stage,
-            "source_series_id": _id(series.get("objectId")),
+            # The lake keys series on the stats-engine series id that the
+            # existing matches carry, not the consumer objectId; the
+            # caller passes it from the Q4 pack member name.
+            "source_series_id": (source_series_id if source_series_id is not None
+                                 else _id(series.get("objectId"))),
             "balls_per_over": balls_per_over,
             "tactical_coverage": 0.0,
             "normalization_notes": [],
