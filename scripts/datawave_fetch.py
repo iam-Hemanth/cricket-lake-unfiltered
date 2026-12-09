@@ -37,6 +37,7 @@ import gzip
 import io
 import json
 import logging
+import re
 import sys
 import tarfile
 import time
@@ -56,6 +57,7 @@ logging.basicConfig(level=logging.INFO,
 logger = logging.getLogger("datawave")
 
 BASE_URL = "https://hs-consumer-api.cricinfo.com"
+STATS_MATCH_URL = "https://stats.espncricinfo.com/ci/engine/match/{match_id}.html"
 MASTER_ASSET = "cricket_lake_unfiltered_master.tar.gz"
 STOP_ASSET = "datawave_q4_stop.json"
 MARKER_PREFIX = "datawave_q4_chunk_"
@@ -66,6 +68,10 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 CHUNKS = 4
+_NEXT_DATA_RE = re.compile(
+    r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+    re.DOTALL,
+)
 
 _ICC_EVENT_PATTERNS = (
     "icc cricket world cup", "icc world cup", "icc men's t20 world cup",
@@ -149,6 +155,7 @@ def enumerate_series(master_archive: Path) -> List[Dict[str, Any]]:
                 "competition": competition,
                 "season": str(meta.get("season") or ""),
                 "format": meta.get("format_bucket") or meta.get("format"),
+                "sample_match_id": str(match.get("match_id") or ""),
                 "matches_in_master": 0,
             })
             entry["matches_in_master"] += 1
@@ -168,6 +175,36 @@ def _load_known_ids(workdir: Path, repo: str) -> List[str]:
         return [str(mid) for mid in catalog_db.all_match_ids(connection)]
     finally:
         connection.close()
+
+
+def _series_identity(client: CricinfoClient, match_id: str,
+                     delay_sec: float) -> tuple[Optional[int], Optional[str]]:
+    """Resolve the consumer series objectId from one match's stats page.
+
+    The built meta stores ``source_series_id`` (the stats-engine series id).
+    The consumer series API keys on the series *objectId*, which differs for
+    older series (2003 World Cup: stats id 865, objectId 61124).
+    """
+    if not match_id:
+        return None, None
+    url = STATS_MATCH_URL.format(match_id=match_id)
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    response, error = client.get(url, headers=headers, delay_sec=delay_sec)
+    if error or response is None or response.status_code != 200:
+        return None, None
+    match = _NEXT_DATA_RE.search(response.text)
+    if not match:
+        return None, None
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return None, None
+    app = data.get("props", {}).get("appPageProps", {}).get("data", {})
+    series = (app.get("match") or {}).get("series") or {}
+    return series.get("objectId"), series.get("slug")
 
 
 def _done_chunks(repo: str) -> set[int]:
@@ -197,6 +234,30 @@ def run_plan(args: argparse.Namespace) -> int:
     series = enumerate_series(master)
     known_ids = _load_known_ids(workdir, args.repo)
 
+    # The schedule endpoint keys on the consumer objectId, not the stats id
+    # the built meta stores. Resolve it once per series from a sample match.
+    client = CricinfoClient(breaker_threshold=args.circuit_breaker_limit)
+    unresolved = 0
+    for entry in series:
+        try:
+            object_id, slug = _series_identity(
+                client, str(entry.get("sample_match_id") or ""), args.delay)
+        except CircuitBreakerTripped as exc:
+            logger.critical("Circuit breaker tripped resolving series ids: %s", exc)
+            _record_stop(args.repo, {
+                "item": "q4", "phase": "plan",
+                "stopped_at_series": entry.get("series_id"),
+                "reason": str(exc), "stamp": _stamp(),
+            })
+            return 3
+        entry["object_id"] = object_id
+        entry["series_slug"] = slug
+        if object_id is None:
+            unresolved += 1
+            logger.warning("Could not resolve objectId for series %s (%s)",
+                           entry.get("series_id"), entry.get("competition"))
+    logger.info("Resolved %s/%s series objectIds", len(series) - unresolved, len(series))
+
     done = set() if args.force else _done_chunks(args.repo)
     chunks = []
     size = max(1, (len(series) + CHUNKS - 1) // CHUNKS) if series else 1
@@ -225,6 +286,7 @@ def run_plan(args: argparse.Namespace) -> int:
         "chunks": [c["chunk"] for c in chunks],
         "series": len(series),
         "known_ids": len(known_ids),
+        "unresolved_object_ids": unresolved,
     }, indent=2))
     return 0
 
@@ -316,9 +378,16 @@ def run_worker(args: argparse.Namespace) -> int:
                 "stamp": _stamp(),
             })
             break
-        path = _schedule_url(series_id)
+        meta = series_by_id.get(int(series_id), {})
+        object_id = meta.get("object_id")
+        if not object_id:
+            results.append({"series_id": series_id, "status": "failed",
+                            "error": "consumer series objectId not resolved in plan"})
+            continue
+        path = _schedule_url(int(object_id))
         requests_made += 1
-        logger.info("[%s/%s] Fetching series %s", index, len(chunk["series_ids"]), series_id)
+        logger.info("[%s/%s] Fetching series %s (objectId %s)",
+                    index, len(chunk["series_ids"]), series_id, object_id)
         try:
             response, error = client.get(f"{BASE_URL}{path}", headers=_headers(path),
                                          delay_sec=args.delay)
