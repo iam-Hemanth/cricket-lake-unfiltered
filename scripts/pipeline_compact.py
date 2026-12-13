@@ -70,22 +70,26 @@ def main() -> int:
 
     catalog_path = Path(args.catalog) if args.catalog else workdir / "lake_catalog.sqlite.gz"
     catalog_updated_at = None
-    if catalog_path.exists():
-        connection = catalog_db.load_catalog_gz(catalog_path)
-        if args.catalog is None and args.upload:
-            asset = release_store.find_asset(
-                args.repo, release_store.RELEASE_CATALOG, "lake_catalog.sqlite.gz"
-            )
-            catalog_updated_at = asset.get("updated_at") if asset else None
-    else:
+    if args.upload:
         asset = release_store.find_asset(
             args.repo, release_store.RELEASE_CATALOG, "lake_catalog.sqlite.gz"
         )
         catalog_updated_at = asset.get("updated_at") if asset else None
+        if not catalog_updated_at:
+            raise RuntimeError("Cannot guard catalog upload without the release timestamp")
+        # Do not attach a fresh release timestamp to stale local bytes in
+        # a reused work directory.
+        if catalog_path.exists():
+            digest = asset.get("digest")
+            if not digest or digest != "sha256:" + shard_store.sha256_file(catalog_path):
+                raise RuntimeError("Staged catalog does not match the current release")
+    if not catalog_path.exists():
+        if args.catalog:
+            raise FileNotFoundError(catalog_path)
         release_store.download_asset(
             args.repo, release_store.RELEASE_CATALOG, "lake_catalog.sqlite.gz", workdir
         )
-        connection = catalog_db.load_catalog_gz(catalog_path)
+    connection = catalog_db.load_catalog_gz(catalog_path)
 
     layers = ["raw", "built"] if args.layer == "both" else [args.layer]
     report: Dict[str, Any] = {}
@@ -123,27 +127,31 @@ def main() -> int:
             report[layer] = {"packs": len(packs), "skipped": "below the threshold"}
             continue
 
-        # The shards listed on the release plus the pending packs are the
-        # only archives the compaction needs.
-        shard_names = sorted(
-            str(asset["name"]) for asset in remote_assets
-            if str(asset.get("name", "")).startswith(f"{layer}_shard_")
-            and str(asset.get("name", "")).endswith(".tar.gz")
+        # Only catalog-named archives are inputs. Obsolete packs remain
+        # prune candidates, subject to the post-upload reference check.
+        source_names = sorted(
+            str(row["archive"]) for row in connection.execute(
+                f"SELECT DISTINCT {layer}_archive AS archive FROM matches"
+                f" WHERE {layer}_archive IS NOT NULL"
+            )
         )
-        for name in shard_names + packs:
+        logger.info("%s: %d packs, %d source archives", layer, len(packs), len(source_names))
+        for name in source_names:
             target = archive_dir / name
             if target.exists():
                 continue
-            try:
-                release_store.download_asset(args.repo, release, name, archive_dir)
-            except Exception as exc:
-                logger.warning("Could not download %s: %s", name, exc)
+            # Never replace a shard if a source download failed.
+            release_store.download_asset(args.repo, release, name, archive_dir)
 
         outcome = shard_store.compact_shards(
             connection, layer, archive_dir, archive_dir, packs
         )
         connection.commit()
 
+        if outcome["superseded_assets"]:
+            raise RuntimeError(f"Missing source archives: {outcome['superseded_assets']}")
+        logger.info("%s: wrote %d shards, repointed %d rows", layer,
+                    len(outcome["shards_written"]), outcome["rows_repointed"])
         if args.upload:
             for name in outcome["shards_written"]:
                 release_store.upload_asset(args.repo, release, archive_dir / name)
@@ -153,6 +161,7 @@ def main() -> int:
             "packs": len(packs),
             "shards_written": outcome["shards_written"],
             "rows_repointed": outcome["rows_repointed"],
+            "unverified_assets": outcome["unverified_assets"],
         }
 
     summary = {"layers": report}
@@ -170,12 +179,22 @@ def main() -> int:
             expected_updated_at=catalog_updated_at,
         )
         catalog_uploaded = True
+        logger.info("Catalog uploaded with expected_updated_at=%s", catalog_updated_at)
 
     # Deleting a pack is only safe after the catalog that no longer names it
     # is on the release. A pack a row still references is never deleted.
     if args.prune and not catalog_uploaded:
         logger.warning("--prune needs a successful --upload; nothing is pruned")
-    elif args.prune:
+    elif args.prune and prune_candidates:
+        # Another catalog writer can run between the guarded upload and
+        # pruning. Only trust our local references while the release still
+        # holds the exact bytes we uploaded; uncertainty retains the packs.
+        current = release_store.find_asset(
+            args.repo, release_store.RELEASE_CATALOG, "lake_catalog.sqlite.gz"
+        )
+        uploaded = shard_store.sha256_file(workdir / "lake_catalog.sqlite.gz")
+        if not current or current.get("digest") != "sha256:" + uploaded:
+            raise RuntimeError("Cannot verify the uploaded catalog; refusing to prune")
         for layer, packs in prune_candidates.items():
             release = release_store.RELEASE_RAW if layer == "raw" else release_store.RELEASE_BUILT
             referenced = {

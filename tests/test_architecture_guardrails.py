@@ -300,6 +300,17 @@ class PipelineWorkflowContractTests(unittest.TestCase):
         document = yaml.safe_load(self._text("publish.yml"))
         jobs = document["jobs"]
         self.assertIn("compact", jobs)
+        compact = jobs["compact"]
+        strategy = compact["strategy"]
+        self.assertEqual(strategy["matrix"]["layer"], ["raw", "built"])
+        self.assertEqual(strategy["max-parallel"], 1, "catalog writers must be serial")
+        self.assertIs(strategy["fail-fast"], False, "one layer must not cancel the other")
+        self.assertGreater(compact["timeout-minutes"], 0)
+        step = compact["steps"][-1]
+        self.assertIn("matrix.layer", step["env"]["LAYER"])
+        self.assertIn('--layer "$LAYER"', step["run"])
+        self.assertIn("/usr/bin/time -v", step["run"])
+        self.assertIn("inputs.prune", compact["if"])
         self.assertTrue(jobs["publish"].get("needs"), "publish must wait for compact")
         needs = jobs["publish"]["needs"]
         self.assertEqual(needs, ["compact"] if isinstance(needs, list) else "compact")

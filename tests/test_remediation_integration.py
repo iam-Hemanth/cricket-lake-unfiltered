@@ -266,12 +266,19 @@ class CompactPruneTests(unittest.TestCase):
 
         deleted = []
         assets = [
+            {"name": "lake_catalog.sqlite.gz", "updated_at": "1",
+             "digest": "sha256:" + shard_store.sha256_file(self.work / "lake_catalog.sqlite.gz")},
             {"name": "raw_pack_good.tar.gz", "updated_at": "1"},
             {"name": "raw_pack_bad.tar.gz", "updated_at": "1"},
         ]
+        def record_upload(repo, release, path, **kwargs):
+            if path.name == "lake_catalog.sqlite.gz":
+                assets[0]["digest"] = "sha256:" + shard_store.sha256_file(path)
+                assets[0]["updated_at"] = "2"
+
         with mock.patch("src.release_store.list_assets", return_value=assets), \
                 mock.patch("src.release_store.download_asset"), \
-                mock.patch("src.release_store.upload_asset"), \
+                mock.patch("src.release_store.upload_asset", side_effect=record_upload) as upload, \
                 mock.patch("src.release_store.delete_asset",
                            side_effect=lambda repo, release, name: deleted.append(name) or True), \
                 mock.patch.object(sys, "argv", [
@@ -280,6 +287,7 @@ class CompactPruneTests(unittest.TestCase):
                 ]):
             self.assertEqual(pipeline_compact.main(), 0)
 
+        self.assertEqual(upload.call_args.kwargs["expected_updated_at"], "1")
         self.assertEqual(deleted, ["raw_pack_good.tar.gz"])
         connection = catalog_db.load_catalog_gz(self.work / "lake_catalog.sqlite.gz")
         self.addCleanup(connection.close)

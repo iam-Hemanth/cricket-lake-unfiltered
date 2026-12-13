@@ -34,9 +34,17 @@ concurrency:
 
 jobs:
   compact:
-    name: Compact the shards
-    if: ${{ inputs.compact || github.event_name == 'schedule' }}
+    name: Compact the ${{ matrix.layer }} shards
+    if: ${{ inputs.compact || inputs.prune || github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 150
+    # Each layer has its own job, but it must download the catalog left by
+    # the previous writer. Don't race the asset or cancel a healthy sibling.
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        layer: [raw, built]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,17 +55,20 @@ jobs:
       - name: Fold the packs into the shards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # A scheduled compaction also prunes the packs it folded in, once
-          # the catalog that no longer names them is on the release.
+          LAYER: ${{ matrix.layer }}
+          # The scheduled job respects the threshold. An explicit manual
+          # compaction or prune also works below the threshold.
           PRUNE: ${{ (inputs.prune || github.event_name == 'schedule') && '1' || '' }}
         run: |
-          set -o pipefail
-          EXTRA=""
-          if [ -n "$PRUNE" ]; then EXTRA="$EXTRA --prune"; fi
-          python scripts/pipeline_compact.py \
+          set -euo pipefail
+          extra=()
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then extra+=(--force); fi
+          if [[ -n "$PRUNE" ]]; then extra+=(--prune); fi
+          /usr/bin/time -v python -u scripts/pipeline_compact.py \
             --workdir compact_work \
-            --repo ${{ github.repository }} \
-            --upload $EXTRA \
+            --repo "$GITHUB_REPOSITORY" \
+            --layer "$LAYER" \
+            --upload "${extra[@]}" \
             | tee compact_summary.json
 
   publish:

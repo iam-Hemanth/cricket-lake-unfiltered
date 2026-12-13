@@ -19,11 +19,13 @@ import io
 import json
 import os
 import shutil
+import sqlite3
+from contextlib import closing
 import tarfile
 import tempfile
 import zlib
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, BinaryIO, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from src.catalog_db import NUM_SHARDS
 from src.commentary import bundle_sha256_from_members, raw_payload_files
@@ -119,6 +121,14 @@ def member_digest_for(layer: str, match_id: str, match_members: Dict[str, bytes]
     return member_digest(payload) if payload is not None else None
 
 
+def _add_member(archive: tarfile.TarFile, name: str, payload: bytes) -> None:
+    info = tarfile.TarInfo(name=name)
+    info.size = len(payload)
+    info.mtime = 0
+    info.mode = 0o644
+    archive.addfile(info, io.BytesIO(payload))
+
+
 def write_pack(
     out_path: str | Path,
     layer: str,
@@ -139,11 +149,7 @@ def write_pack(
         with tarfile.open(temp_path, "w:gz") as archive:
             for name in sorted(members):
                 payload = members[name]
-                info = tarfile.TarInfo(name=name)
-                info.size = len(payload)
-                info.mtime = 0
-                info.mode = 0o644
-                archive.addfile(info, io.BytesIO(payload))
+                _add_member(archive, name, payload)
         temp_path.replace(target)
     except Exception:
         temp_path.unlink(missing_ok=True)
@@ -284,6 +290,66 @@ def materialize_from_catalog(
     }
 
 
+def _index_archive(
+    source: Path,
+    layer: str,
+    wanted: Set[str],
+    index: sqlite3.Connection,
+    spool: BinaryIO,
+) -> None:
+    """Read a source tar once, spooling only its authoritative members.
+
+    A gzipped tar cannot cheaply seek to a decompressed offset. Independent
+    fast gzip frames let us jump straight to each member even when a pack
+    spans all 64 shards, without a second full lake's worth of *expanded*
+    bytes on the runner. The disposable index holds offsets, not payloads.
+    """
+    with gzip.open(source, "rb") as stream, tarfile.open(fileobj=stream, mode="r|") as archive:
+        for member in archive:
+            # Before Python 3.13, even stream mode retains every TarInfo.
+            archive.members.clear()
+            if not member.isfile():
+                continue
+            name = member.name
+            if layer == LAYER_RAW:
+                match_id, _, base = name.partition("/")
+                if not match_id or not base or base.startswith("._"):
+                    continue
+            else:
+                if "/" in name or not name.endswith(".json"):
+                    continue
+                match_id = name[:-5]
+            if match_id not in wanted:
+                continue
+            payload = archive.extractfile(member)
+            if payload is None:
+                continue
+            offset = spool.tell()
+            with payload, gzip.GzipFile(fileobj=spool, mode="wb", compresslevel=1) as frame:
+                shutil.copyfileobj(payload, frame, length=128 * 1024)
+            # As with read_pack(), the last occurrence of a name in this
+            # authoritative tar wins. Never pick a copy in a different tar.
+            index.execute(
+                "INSERT OR REPLACE INTO members VALUES (?, ?, ?, ?)",
+                (match_id, name, offset, member.size),
+            )
+
+
+def _read_indexed_match(index: sqlite3.Connection, spool: BinaryIO, match_id: str) -> Dict[str, bytes]:
+    """Materialize just one match for the shared raw/built digest check."""
+    members = {}
+    for name, offset, size in index.execute(
+        "SELECT name, offset, size FROM members WHERE match_id = ? ORDER BY name", (match_id,)
+    ):
+        spool.seek(offset)
+        with gzip.GzipFile(fileobj=spool, mode="rb") as frame:
+            data = frame.read(size)
+        if len(data) != size:
+            raise OSError(f"Truncated compaction spool for {name}")
+        members[name] = data
+    return members
+
+
 def compact_shards(
     connection,
     layer: str,
@@ -292,84 +358,85 @@ def compact_shards(
     pending_packs: Sequence[str],
     num_shards: int = NUM_SHARDS,
 ) -> Dict[str, Any]:
-    """Fold the pending packs into the shards and repoint the catalog.
+    """Fold verified matches into one output shard at a time.
 
-    Only the member the catalog names for a match survives compaction, so a
-    pack that still holds an older copy of a match cannot overwrite the
-    authoritative one. The catalog is updated in the same transaction, so a
-    catalog never points at an archive that does not exist.
+    Scan the catalog and every source before replacing anything: callers
+    can use the same input and output directory. RAM holds catalog keys,
+    bounded disk-index pages, and one match, not a shard or a pack.
     """
+    if layer not in (LAYER_RAW, LAYER_BUILT) or num_shards <= 0:
+        raise ValueError("Expected a raw or built layer and a positive shard count")
     archive_root = Path(archive_dir)
     output_root = Path(out_dir)
     output_root.mkdir(parents=True, exist_ok=True)
-
-    column = "raw_archive" if layer == LAYER_RAW else "built_archive"
-    digest_column = "raw_sha256" if layer == LAYER_RAW else "built_sha256"
-
-    # The authoritative member for every match, taken from the catalog.
-    authoritative: Dict[str, Tuple[str, str]] = {}
-    cursor = connection.execute(
-        f"SELECT match_id, {column} AS archive, {digest_column} AS digest FROM matches"
-        f" WHERE {column} IS NOT NULL"
-    )
-    for row in cursor:
-        authoritative[str(row["match_id"])] = (str(row["archive"]), row["digest"])
-
-    # Each distinct archive is read once, however many matches it holds. The
-    # old version reopened a shard inside the per-match loop and re-parsed it
-    # hundreds of times.
-    archive_cache: Dict[str, Dict[str, Dict[str, bytes]]] = {}
-    superseded: Set[str] = set()
-
-    def grouped_members(archive_name: str) -> Dict[str, Dict[str, bytes]]:
-        if archive_name not in archive_cache:
-            archive_path = archive_root / archive_name
-            if not archive_path.exists():
-                superseded.add(archive_name)
-                archive_cache[archive_name] = {}
-            else:
-                archive_cache[archive_name] = members_by_match(layer, read_pack(archive_path))
-        return archive_cache[archive_name]
-
-    # Group every match by the shard it belongs to.
-    shard_members: Dict[int, Dict[str, bytes]] = {index: {} for index in range(num_shards)}
-    placed: List[str] = []
-
-    for match_id, (archive_name, digest) in authoritative.items():
-        match_members = grouped_members(archive_name).get(match_id) or {}
-        if not has_payload(layer, match_id, match_members):
-            continue
-        if digest and member_digest_for(layer, match_id, match_members) != digest:
-            # The stored copy does not match the catalog; leave it alone
-            # rather than promote a corrupt member.
-            continue
-        index = shard_id(match_id, num_shards)
-        shard_members[index].update(match_members)
-        placed.append(match_id)
-
-    written: List[str] = []
-    for index in range(num_shards):
-        members = shard_members[index]
-        if not members:
-            continue
-        name = shard_name(layer, index, num_shards)
-        write_pack(output_root / name, layer, members)
-        written.append(name)
-        members.clear()
-
-    # Repoint only the rows whose verified payload was actually written.
-    for match_id in placed:
-        index = shard_id(match_id, num_shards)
-        name = shard_name(layer, index, num_shards)
-        connection.execute(
-            f"UPDATE matches SET {column} = ? WHERE match_id = ?",
-            (name, match_id),
+    column = f"{layer}_archive"
+    sources: Dict[str, Set[str]] = {}
+    targets: Dict[int, List[Tuple[str, str, Optional[str]]]] = {}
+    for row in connection.execute(
+        f"SELECT match_id, {column} AS archive, {layer}_sha256 AS digest"
+        f" FROM matches WHERE {column} IS NOT NULL"
+    ):
+        match_id, source = str(row["match_id"]), str(row["archive"])
+        sources.setdefault(source, set()).add(match_id)
+        targets.setdefault(shard_id(match_id, num_shards), []).append(
+            (match_id, source, row["digest"])
         )
 
+    missing: Set[str] = set()
+    invalid: Set[str] = set()
+    written: List[str] = []
+    placed: List[Tuple[str, str]] = []
+    with tempfile.TemporaryDirectory(dir=output_root, prefix=".compacting-") as work:
+        stage = Path(work)
+        with closing(sqlite3.connect(stage / "index.sqlite")) as index, \
+                tempfile.TemporaryFile(dir=stage) as spool:
+            # Only the private scratch index is disposable; never change the catalog pragmas.
+            index.execute("PRAGMA journal_mode=OFF")
+            index.execute("PRAGMA cache_size=-4096")
+            index.execute(
+                "CREATE TABLE members (match_id TEXT, name TEXT, offset INTEGER, size INTEGER,"
+                " PRIMARY KEY(match_id, name)) WITHOUT ROWID"
+            )
+            for source, wanted in sorted(sources.items()):
+                path = archive_root / source
+                if not path.is_file():
+                    missing.add(source)
+                    continue
+                _index_archive(path, layer, wanted, index, spool)
+            index.commit()
+            for number, rows in sorted(targets.items()):
+                name = shard_name(layer, number, num_shards)
+                before = len(placed)
+                with tarfile.open(stage / name, "w:gz") as archive:
+                    for match_id, source, digest in sorted(rows):
+                        members = _read_indexed_match(index, spool, match_id)
+                        if not has_payload(layer, match_id, members) or (
+                            digest and member_digest_for(layer, match_id, members) != digest
+                        ):
+                            # A bad pack must stay referenced. A bad shard must
+                            # not be overwritten with an incomplete replacement.
+                            invalid.add(source)
+                            del members
+                            continue
+                        for key, payload in members.items():
+                            _add_member(archive, key, payload)
+                        del members, payload
+                        placed.append((name, match_id))
+                if len(placed) > before:
+                    written.append(name)
+
+        unsafe = invalid.intersection(written)
+        if unsafe:
+            raise ValueError(f"Refusing to overwrite unverified shards: {sorted(unsafe)}")
+        for name in written:
+            (stage / name).replace(output_root / name)
+
+    connection.executemany(f"UPDATE matches SET {column} = ? WHERE match_id = ?", placed)
     return {
         "shards_written": written,
         "rows_repointed": len(placed),
-        "superseded_assets": sorted(superseded),
+        "superseded_assets": sorted(missing),
+        "unverified_assets": sorted(invalid),
         "pending_packs": list(pending_packs),
     }
 
