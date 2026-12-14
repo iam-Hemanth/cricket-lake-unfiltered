@@ -22,8 +22,8 @@ on:
         required: false
         type: boolean
   schedule:
-    # 02:30 UTC sits midway between the 6-hourly ingest runs.
-    - cron: "30 2 * * *"
+    # 11:00 UTC (16:30 IST): between ingest slots, outside 02:00–06:30 IST.
+    - cron: "0 11 * * *"
 
 permissions:
   contents: write

@@ -41,13 +41,15 @@ so a match always lands in the same place.
 
 ## The workflows
 
-There are four, and only four.
+Scheduled times are requests on `main`, not guaranteed start times. The
+20:30 UTC ingest is the next calendar day's 02:00 IST slot. Built changes
+dispatch Publish without waiting for daily compaction.
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `ingest.yml` | every 6 hours, or manual | Plans from the catalog, fetches in a matrix of 4-match chunks (20 chunks at a time), stores the raw payloads, builds, commits what changed |
+| `ingest.yml` | 02:30, 08:30, 14:30, 20:30 UTC (08:00, 14:00, 20:00, 02:00 IST), or manual | Plans from the catalog, fetches in a matrix of 4-match chunks (20 chunks at a time), stores the raw payloads, builds, commits what changed |
 | `reparse.yml` | manual | Rebuilds from the stored raw payloads, **with no network access at all** |
-| `publish.yml` | nightly, or manual | Copies the built matches into the published snapshot, builds the master archive, compacts the packs |
+| `publish.yml` | daily at 11:00 UTC (16:30 IST), or dispatched | Copies built matches into the snapshot and builds the master archive; scheduled runs also check compaction before publishing |
 | `ci.yml` | every pull request and push to `main` | The test suite, including the architectural guardrails |
 
 ## The commands

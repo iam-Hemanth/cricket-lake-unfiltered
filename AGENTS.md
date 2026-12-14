@@ -60,7 +60,8 @@ whether it is waiting for a refresh.
 
 **Case A — the match is not in the catalog.**
 It was never fetched. Trigger `ingest.yml` (with `match_ids` if you know
-them, or wait for the 6-hourly cron). **Do not create a queue file in git.**
+them, or wait for the next ingest at 02:00, 08:00, 14:00 or 20:00 IST).
+**Do not create a queue file in git.**
 
 **Case B — the raw payload exists (`raw_available = 1`) and either the
 output JSON is wrong, or you want to extract new/extra fields already
@@ -107,7 +108,11 @@ correct outcome.
 | New matches to fetch | `ingest.yml` (`workflow_dispatch`, or the cron) |
 | Parser changed or new fields added from stored raw payloads | Edit parser + bump `PARSER_VERSION` → `reparse.yml` (offline, updates existing catalog in place; future `ingest.yml` runs get it via `build_match()`) |
 | New built matches to publish | `publish.yml` |
-| Too many packs in a release | `publish.yml` (it runs `compact`) |
+| Too many packs in a release | `publish.yml` (scheduled compaction: 11:00 UTC / 16:30 IST) |
+
+Ingest slots are 02:30, 08:30, 14:30 and 20:30 UTC. Built changes still
+dispatch Publish immediately; they do not wait for scheduled compaction.
+GitHub can delay scheduled starts.
 
 ## Hard prohibitions
 

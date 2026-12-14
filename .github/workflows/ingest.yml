@@ -11,7 +11,8 @@ name: Ingest
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # 02:00, 08:00, 14:00 and 20:00 IST. GitHub may start runs late.
+    - cron: "30 2,8,14,20 * * *"
   workflow_dispatch:
     inputs:
       since:
