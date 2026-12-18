@@ -36,3 +36,8 @@ download_plan/
 downloads_out/
 catalog_out/
 fragments/
+
+# Docs and agent notes are kept privately, not published with the code
+*.md
+!README.md
+scripts/refresh_akamai_key.py
