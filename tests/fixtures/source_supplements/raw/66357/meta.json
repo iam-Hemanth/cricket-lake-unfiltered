@@ -1,0 +1,331 @@
+{
+  "scorecard.json": {
+    "url": "https://stats.espncricinfo.com/ci/engine/match/66357.html",
+    "status_code": 200,
+    "sha256": "d2a31af3ac9a95a9939fc3749a0705b7b80bd1c03c872ab17269a3e021ab22a5",
+    "bytes_length": 537796,
+    "fetched_at": "2026-10-06T14:07:42.635913+00:00"
+  },
+  "commentary_inn1_chunk0.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL",
+    "status_code": 200,
+    "sha256": "02659e4d4bdf94755f9ced26610a459b830ad7c1add994adb7c47aee3fd66321",
+    "bytes_length": 16942,
+    "fetched_at": "2026-10-06T14:07:43.192969+00:00"
+  },
+  "commentary_inn1_chunk1.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=48",
+    "status_code": 200,
+    "sha256": "952102231f537d6c2c59822fc900f33b7079c428342bd5fac76d4edfe45ace33",
+    "bytes_length": 24399,
+    "fetched_at": "2026-10-06T14:07:43.748115+00:00"
+  },
+  "commentary_inn1_chunk2.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=46",
+    "status_code": 200,
+    "sha256": "b29841124d72357eb70af9c259f61b9175a94c27f7b291a0ee3bef14dad36a87",
+    "bytes_length": 24617,
+    "fetched_at": "2026-10-06T14:07:44.296584+00:00"
+  },
+  "commentary_inn1_chunk3.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=44",
+    "status_code": 200,
+    "sha256": "81e9ff2a6a0a39230cdb5e48af10c29406a9b511452256329fcc6bfe23a4dfe3",
+    "bytes_length": 23286,
+    "fetched_at": "2026-10-06T14:07:44.833256+00:00"
+  },
+  "commentary_inn1_chunk4.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=42",
+    "status_code": 200,
+    "sha256": "ed89c3219125d46d4353b73ecf4f7e6ed3de3a0b8935d48c67130b6e82d1d6db",
+    "bytes_length": 24431,
+    "fetched_at": "2026-10-06T14:07:45.412944+00:00"
+  },
+  "commentary_inn1_chunk5.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=40",
+    "status_code": 200,
+    "sha256": "bb2ef6965d82ed85ef1aa7811099bf688c0b383c2f7a31e5d326c30804a106eb",
+    "bytes_length": 24334,
+    "fetched_at": "2026-10-06T14:07:45.981005+00:00"
+  },
+  "commentary_inn1_chunk6.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=38",
+    "status_code": 200,
+    "sha256": "2f1200002e830fcf4a2fcd918d1fc09470f57bbc3044205d0779521741297c95",
+    "bytes_length": 23622,
+    "fetched_at": "2026-10-06T14:07:46.563234+00:00"
+  },
+  "commentary_inn1_chunk7.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=36",
+    "status_code": 200,
+    "sha256": "1908e3405652ad501a25a234b9b39431cff6384b5641d8cf0edea9621ea8f678",
+    "bytes_length": 22702,
+    "fetched_at": "2026-10-06T14:07:47.163276+00:00"
+  },
+  "commentary_inn1_chunk8.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=34",
+    "status_code": 200,
+    "sha256": "fe110e77013021e40eaed27e833303bc9360400ddff42f77d157e538500e00de",
+    "bytes_length": 23194,
+    "fetched_at": "2026-10-06T14:07:47.707335+00:00"
+  },
+  "commentary_inn1_chunk9.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=32",
+    "status_code": 200,
+    "sha256": "679ee4f357213194200f16cb2dbb0ea38009eaec49e95b84fc2f5f6a4ac52a72",
+    "bytes_length": 23746,
+    "fetched_at": "2026-10-06T14:07:48.300136+00:00"
+  },
+  "commentary_inn1_chunk10.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=30",
+    "status_code": 200,
+    "sha256": "ac5777240c70ca362f533f0c2d7ce0720e73cd2a43766004e3bb2a67ed6aa84e",
+    "bytes_length": 23800,
+    "fetched_at": "2026-10-06T14:07:48.844152+00:00"
+  },
+  "commentary_inn1_chunk11.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=28",
+    "status_code": 200,
+    "sha256": "135c642bfa4b922bb21f88263e8e33d6d0ae1f3def019d258caea704d5d8a392",
+    "bytes_length": 23810,
+    "fetched_at": "2026-10-06T14:07:49.380718+00:00"
+  },
+  "commentary_inn1_chunk12.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=26",
+    "status_code": 200,
+    "sha256": "255831cc4574890a5789f03c99341b0b2d5826b70423c609bd380ca5a4699c90",
+    "bytes_length": 23979,
+    "fetched_at": "2026-10-06T14:07:49.928513+00:00"
+  },
+  "commentary_inn1_chunk13.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=24",
+    "status_code": 200,
+    "sha256": "a352c4b4c07f69dc3d81a929c629a1536e4e38ad489a6ba5ccee8d3b8a2427da",
+    "bytes_length": 24401,
+    "fetched_at": "2026-10-06T14:07:50.510416+00:00"
+  },
+  "commentary_inn1_chunk14.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=22",
+    "status_code": 200,
+    "sha256": "210710bf73c4a7def14f5da7ec938051671ec47371bb9955b39991c50fd5f38a",
+    "bytes_length": 23622,
+    "fetched_at": "2026-10-06T14:07:51.159365+00:00"
+  },
+  "commentary_inn1_chunk15.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=20",
+    "status_code": 200,
+    "sha256": "facaf640da799205843415ceaae9f1466135357acef6d9613d21c0f50a3bbef8",
+    "bytes_length": 23023,
+    "fetched_at": "2026-10-06T14:07:51.734834+00:00"
+  },
+  "commentary_inn1_chunk16.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=18",
+    "status_code": 200,
+    "sha256": "23dc2f84a23129df0f1966ea69b8aa11888a26102612a64caad79cfadb42382e",
+    "bytes_length": 23000,
+    "fetched_at": "2026-10-06T14:07:52.378353+00:00"
+  },
+  "commentary_inn1_chunk17.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=16",
+    "status_code": 200,
+    "sha256": "c3cc795262c37f59d628072db6d3612cb72f5178e3ddeca82a719a2fd3865a42",
+    "bytes_length": 23036,
+    "fetched_at": "2026-10-06T14:07:52.941864+00:00"
+  },
+  "commentary_inn1_chunk18.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=14",
+    "status_code": 200,
+    "sha256": "5e519c35716467aac9c5f1015bd8cf482f2c3e8417261a3fe8f9a678a5cbbb81",
+    "bytes_length": 22824,
+    "fetched_at": "2026-10-06T14:07:53.532523+00:00"
+  },
+  "commentary_inn1_chunk19.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=12",
+    "status_code": 200,
+    "sha256": "5d1f42ce17e7c4dceb963b7432e2e033bd68287b12b9b7cf20bdfdf34893cf08",
+    "bytes_length": 24620,
+    "fetched_at": "2026-10-06T14:07:54.084677+00:00"
+  },
+  "commentary_inn1_chunk20.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=10",
+    "status_code": 200,
+    "sha256": "dc41c329989476b3f0dc0be9c4b053c2a4e8244ebea5b98dd76436678d7b4a52",
+    "bytes_length": 23709,
+    "fetched_at": "2026-10-06T14:07:54.652624+00:00"
+  },
+  "commentary_inn1_chunk21.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=8",
+    "status_code": 200,
+    "sha256": "b39f226f7ac15e37af095392ac5a5bbcd4b5e927e1fd1abed26cf1b3a1615ca2",
+    "bytes_length": 23831,
+    "fetched_at": "2026-10-06T14:07:55.199863+00:00"
+  },
+  "commentary_inn1_chunk22.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=6",
+    "status_code": 200,
+    "sha256": "6a50ad950c3cdd9f9003fe1b4ae4159e08d7bfe055a2d32e1015ea77f1fa752f",
+    "bytes_length": 23571,
+    "fetched_at": "2026-10-06T14:07:55.785505+00:00"
+  },
+  "commentary_inn1_chunk23.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=4",
+    "status_code": 200,
+    "sha256": "160dc6746249b22d6710f19358ba9f99ebc96e736e4b678a7e99ba1deee7c072",
+    "bytes_length": 23623,
+    "fetched_at": "2026-10-06T14:07:56.397534+00:00"
+  },
+  "commentary_inn1_chunk24.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=1&commentType=ALL&fromInningOver=2",
+    "status_code": 200,
+    "sha256": "ee46967a41d4146d6757b521b5fc368848b7a403e337278712927faba1a7c83f",
+    "bytes_length": 22612,
+    "fetched_at": "2026-10-06T14:07:56.970442+00:00"
+  },
+  "commentary_inn2_chunk0.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL",
+    "status_code": 200,
+    "sha256": "ada1b2de0acebfeb87544a1b630f173402063e5bf23e0cf35439e1950c8ad57e",
+    "bytes_length": 35376,
+    "fetched_at": "2026-10-06T14:07:57.513403+00:00"
+  },
+  "commentary_inn2_chunk1.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=40",
+    "status_code": 200,
+    "sha256": "dc407bf800e7d4cd36739a9b85b82f376c5e19a3824b2008d6b90943a84e3af1",
+    "bytes_length": 23532,
+    "fetched_at": "2026-10-06T14:07:58.059112+00:00"
+  },
+  "commentary_inn2_chunk2.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=38",
+    "status_code": 200,
+    "sha256": "58c6ed588445e37891e51b37bfeea3a2162f9f1631bdcfeedd92dea2d19de382",
+    "bytes_length": 20952,
+    "fetched_at": "2026-10-06T14:07:58.649290+00:00"
+  },
+  "commentary_inn2_chunk3.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=36",
+    "status_code": 200,
+    "sha256": "b6c58ad1d8a59d325f27e356500eb87e06c5f4f7226e916d5d420ba1fd3fe283",
+    "bytes_length": 23433,
+    "fetched_at": "2026-10-06T14:07:59.190392+00:00"
+  },
+  "commentary_inn2_chunk4.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=34",
+    "status_code": 200,
+    "sha256": "ff47b05713efc59873275c1e059e2a9c368aefc2d239ba5b7830b5e8c4a6192b",
+    "bytes_length": 25196,
+    "fetched_at": "2026-10-06T14:07:59.839605+00:00"
+  },
+  "commentary_inn2_chunk5.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=32",
+    "status_code": 200,
+    "sha256": "176315346d1b005e8c8663ccc047528442d7b3e2eb03a04871adfa6c0be420f8",
+    "bytes_length": 24988,
+    "fetched_at": "2026-10-06T14:08:00.402797+00:00"
+  },
+  "commentary_inn2_chunk6.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=30",
+    "status_code": 200,
+    "sha256": "6e64e81d79dc512c3f92bfa100f09ae4347c94c79c5e8288efa367d05729191f",
+    "bytes_length": 24486,
+    "fetched_at": "2026-10-06T14:08:00.977498+00:00"
+  },
+  "commentary_inn2_chunk7.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=28",
+    "status_code": 200,
+    "sha256": "f4d723740926db3b6b4f02788bff4fdf5f34b2233ab62cb471e1567eae4baccd",
+    "bytes_length": 25025,
+    "fetched_at": "2026-10-06T14:08:01.535742+00:00"
+  },
+  "commentary_inn2_chunk8.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=26",
+    "status_code": 200,
+    "sha256": "0bc8f35aa7347eb691f010d97ecb86a35911ed7e047e5fa84b7ccc0a409b45ca",
+    "bytes_length": 25114,
+    "fetched_at": "2026-10-06T14:08:02.084836+00:00"
+  },
+  "commentary_inn2_chunk9.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=24",
+    "status_code": 200,
+    "sha256": "202c3290ccd8f3472859ac21dbe8727081dac8b4b4305f88103cec8dffaab245",
+    "bytes_length": 24388,
+    "fetched_at": "2026-10-06T14:08:02.654636+00:00"
+  },
+  "commentary_inn2_chunk10.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=22",
+    "status_code": 200,
+    "sha256": "1434c4d7793076ae087c50bde7205f67fcb09fb7a0fb09d7341531e0780cc25e",
+    "bytes_length": 24759,
+    "fetched_at": "2026-10-06T14:08:03.215237+00:00"
+  },
+  "commentary_inn2_chunk11.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=20",
+    "status_code": 200,
+    "sha256": "a2639111991147324a7f2fce6ef2379fbb83db10b52889bf1ac38fecacbb5133",
+    "bytes_length": 23893,
+    "fetched_at": "2026-10-06T14:08:04.077832+00:00"
+  },
+  "commentary_inn2_chunk12.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=18",
+    "status_code": 200,
+    "sha256": "ada77e8d83c991bb502d09dea23c0e472dee4455c93c67a586dee68866bf1dec",
+    "bytes_length": 23702,
+    "fetched_at": "2026-10-06T14:08:04.613003+00:00"
+  },
+  "commentary_inn2_chunk13.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=16",
+    "status_code": 200,
+    "sha256": "e0d2229ac7020088305d1f300f1f9d66ef52727358e67e564fb7991ed32342f3",
+    "bytes_length": 23659,
+    "fetched_at": "2026-10-06T14:08:05.148327+00:00"
+  },
+  "commentary_inn2_chunk14.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=14",
+    "status_code": 200,
+    "sha256": "d0733a6ab41291fd4932b21e2b7355f8e7eb20e4b22ee8a1977ca4e510d362ef",
+    "bytes_length": 24550,
+    "fetched_at": "2026-10-06T14:08:05.705779+00:00"
+  },
+  "commentary_inn2_chunk15.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=12",
+    "status_code": 200,
+    "sha256": "423e8b1d6b4883cb748fe589e5cb9a0aecf7593f9861deaf5b384d8b689b0ea1",
+    "bytes_length": 23605,
+    "fetched_at": "2026-10-06T14:08:06.342763+00:00"
+  },
+  "commentary_inn2_chunk16.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=10",
+    "status_code": 200,
+    "sha256": "6ef1cbd4a38cb9e19c10516cb3413e88d401bd8bf045d090583e1c35955f006e",
+    "bytes_length": 24472,
+    "fetched_at": "2026-10-06T14:08:06.943721+00:00"
+  },
+  "commentary_inn2_chunk17.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=8",
+    "status_code": 200,
+    "sha256": "0cbd0e31a2dc8081e165d340cc611c403e0cb82e605511825d5d356e40250cd7",
+    "bytes_length": 24568,
+    "fetched_at": "2026-10-06T14:08:07.543953+00:00"
+  },
+  "commentary_inn2_chunk18.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=6",
+    "status_code": 200,
+    "sha256": "4b5b9054a6654bede218634ce8f37a34ad59318d5df4c594efef25de6d05d253",
+    "bytes_length": 25416,
+    "fetched_at": "2026-10-06T14:08:08.121332+00:00"
+  },
+  "commentary_inn2_chunk19.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=4",
+    "status_code": 200,
+    "sha256": "d7f62fc345e4794e5fa0eef52b2c548d15b9f165736b1bb7e10429b0a60177e1",
+    "bytes_length": 24562,
+    "fetched_at": "2026-10-06T14:08:08.715729+00:00"
+  },
+  "commentary_inn2_chunk20.json": {
+    "url": "https://hs-consumer-api.cricinfo.com/v1/pages/match/comments?seriesId=61127&matchId=66357&inningNumber=2&commentType=ALL&fromInningOver=2",
+    "status_code": 200,
+    "sha256": "f0c4ac0f9e11cb7ea8c03927398e54104866af9140fa75eb9f1db2c3ed73edaa",
+    "bytes_length": 23277,
+    "fetched_at": "2026-10-06T14:08:09.282648+00:00"
+  }
+}
