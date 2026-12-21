@@ -347,6 +347,21 @@ def construct_match_v3(
             if b_id and fielders:
                 dismissal_fielders_map[(inn_num, b_id)] = fielders
 
+    # Card out batters by marker, so a card-not-out striker is not dropped
+    # when the card puts a different batter out on the same delivery.
+    card_out_ids_at_marker = {}
+    for item in numbered_innings:
+        inn_num = item["number"]
+        for out in held_rules.card_out_batters(item["source"], DISMISSAL_KIND_MAP):
+            out_id = out["internal_id"]
+            if out_id is None:
+                continue
+            for key in ("fow_overs", "ball_overs_actual"):
+                value = out.get(key)
+                if value is not None:
+                    card_out_ids_at_marker.setdefault(
+                        (inn_num, str(value)), set()).add(out_id)
+
     teams = [(t.get("team") or {}).get("name") for t in (match_info.get("teams") or []) if t.get("team")]
 
     # Process Innings & Deliveries
@@ -549,7 +564,14 @@ def construct_match_v3(
                         return None, f"Match {mid}: invalid source dismissal actor {ball.get('outPlayerId')!r}"
                     out_int_id = _id(ball.get("outPlayerId")) or b_int_id
                     dtype = ball.get("dismissalType")
-                    if held_rules.ignore_commentary_wicket(card_not_out, inn_num, out_int_id, dtype):
+                    card_out_at_marker = set()
+                    for marker in (ball.get("oversActual"), ball.get("oversUnique")):
+                        if marker is not None:
+                            card_out_at_marker.update(
+                                card_out_ids_at_marker.get((inn_num, str(marker)), ()))
+                    if held_rules.ignore_commentary_wicket(
+                            card_not_out, inn_num, out_int_id, dtype,
+                            b_int_id, card_out_at_marker):
                         pass
                     else:
                         kind = DISMISSAL_KIND_MAP.get(dtype, "unknown")

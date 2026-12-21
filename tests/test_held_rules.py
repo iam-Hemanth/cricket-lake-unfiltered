@@ -362,6 +362,48 @@ class HeldRuleNegativeTests(unittest.TestCase):
         self.assertEqual(delivery['runs']['batter'], 1)
         self.assertIsNone(delivery['boundary'])
 
+    def test_reconcile_refuses_striker_dismissal_on_another_batters_delivery(self):
+        deliveries = [{
+            'actual_delivery': '18.3', 'source_actual_delivery': '18.3',
+            'is_legal': True, 'batter_id': 'espn_2002', 'bowler_id': 'espn_1012',
+            'wickets': [],
+        }]
+        inn = {
+            'wickets': 1,
+            'inningBatsmen': [{
+                'player': {'id': 1, 'objectId': 1001, 'name': 'Player 1'},
+                'isOut': True, 'dismissalType': 2, 'fowOvers': 18.3,
+            }],
+        }
+        changed = held_rules.reconcile_scorecard_wickets(
+            deliveries, inn, 1, {1: 'espn_1001'}, {1: {'name': 'Player 1'}},
+            {'espn_1001': {}, 'espn_2002': {}, 'espn_1012': {}}, {},
+            {1: 'caught', 2: 'bowled'}, None,
+        )
+        self.assertFalse(changed)
+        self.assertEqual(deliveries[0]['wickets'], [])
+        # A non-striker dismissal (run out) is still allowed on the ball.
+        inn['inningBatsmen'][0]['dismissalType'] = 4
+        changed = held_rules.reconcile_scorecard_wickets(
+            deliveries, inn, 1, {1: 'espn_1001'}, {1: {'name': 'Player 1'}},
+            {'espn_1001': {}, 'espn_2002': {}, 'espn_1012': {}}, {},
+            {1: 'caught', 4: 'run out'}, None,
+        )
+        self.assertTrue(changed)
+        self.assertEqual(deliveries[0]['wickets'][0]['kind'], 'run out')
+
+    def test_ignore_keeps_not_out_striker_when_card_outs_another_batter_at_marker(self):
+        card_not_out = {(1, 7)}
+        self.assertTrue(held_rules.ignore_commentary_wicket(card_not_out, 1, 7, 12))
+        self.assertFalse(held_rules.ignore_commentary_wicket(
+            card_not_out, 1, 7, 12, delivery_batter_id=7,
+            card_out_ids_at_marker={8},
+        ))
+        self.assertTrue(held_rules.ignore_commentary_wicket(
+            card_not_out, 1, 7, 12, delivery_batter_id=9,
+            card_out_ids_at_marker={8},
+        ))
+
     def test_code_12_card_not_out_and_code_11_retirement_classification(self):
         entry = {'isOut': False, 'dismissalType': 12, 'dismissalText': {'short': 'not out'}}
         self.assertTrue(held_rules.card_marks_not_out(entry))

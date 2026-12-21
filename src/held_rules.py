@@ -12,6 +12,11 @@ DISMISSAL_KINDS = frozenset({
     "hit wicket", "handled the ball", "obstructing the field",
     "hit the ball twice", "timed out", "retired out",
 })
+#: Dismissals where the card out batter must be the striker on the delivery.
+STRIKER_DISMISSAL_KINDS = frozenset({
+    "caught", "caught and bowled", "bowled", "lbw", "stumped",
+    "hit wicket", "handled the ball", "hit the ball twice",
+})
 
 
 def _id(value):
@@ -37,17 +42,34 @@ def card_marks_not_out(entry):
     return source_facts.dismissal_text(entry) == "not out"
 
 
-def ignore_commentary_wicket(card_not_out, inn_num, out_internal_id, dismissal_type):
+def ignore_commentary_wicket(
+    card_not_out,
+    inn_num,
+    out_internal_id,
+    dismissal_type,
+    delivery_batter_id=None,
+    card_out_ids_at_marker=None,
+):
     """Ignore a commentary wicket event for a batter the card marks not out.
 
     Code 11 is left to the explicit retired-not-out rule, and code 13 is the
     card's own retired-hurt non-dismissal event.
+
+    When the ignored batter is the striker and the card records a different
+    out batter at the same delivery, keep the event so the innings is not
+    left with one fewer wicket if the card rebuild is refused.
     """
     if out_internal_id is None:
         return False
     if (inn_num, out_internal_id) not in card_not_out:
         return False
     if dismissal_type in (11, 13):
+        return False
+    if (delivery_batter_id is not None
+            and out_internal_id == delivery_batter_id
+            and card_out_ids_at_marker
+            and any(out_id != out_internal_id
+                    for out_id in card_out_ids_at_marker)):
         return False
     return True
 
@@ -400,6 +422,8 @@ def reconcile_scorecard_wickets(
             return False
         index = locate(out)
         if index is None:
+            return False
+        if kind in STRIKER_DISMISSAL_KINDS and deliveries[index].get("batter_id") != pid:
             return False
         located.append((index, out, pid))
 
