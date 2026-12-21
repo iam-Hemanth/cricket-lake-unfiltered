@@ -498,6 +498,104 @@
             null
           ],
           "description": "Set to schedule_only when the record was built from a series schedule entry, not a match bundle."
+        },
+        "close_of_play": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "X8: content.closeOfPlay.stats day-end entries as stored by ESPN. Null when the payload has no closeOfPlay.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "day_number": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "innings_number": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "team": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "player1_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "player1_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "player2_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "player2_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "player1_runs": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "player2_runs": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "overs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "runs": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "wickets": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "event": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ],
+                "description": "Raw ESPN event code, kept as served."
+              }
+            }
+          }
         }
       }
     },
@@ -905,6 +1003,53 @@
                           null
                         ],
                         "description": "Q1: the commentary ball's isFour/isSix flags, as four or six. Null when the source states neither, or when it states both (the conflict is recorded in meta.normalization_notes)."
+                      },
+                      "fielding_events": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "description": "X6: fielding chances on the delivery from comments[].events[] (DROPPED_CATCH, RUN_OUT_CHANCE, STUMPING_CHANCE). Null when the ball carries none.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "dropped_catch",
+                                "run_out_chance",
+                                "stumping_chance"
+                              ]
+                            },
+                            "fielders": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "player_id": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "source_timestamp": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "X7: the raw comments[].timestamp string exactly as served (2019 and later only). Null when absent."
                       }
                     }
                   }
@@ -1288,6 +1433,270 @@
           },
           "penalty_adjustment_source": {
             "type": "string"
+          },
+          "fielding_stats": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "X6: innings totals as stored by ESPN (catchesDropped, catches, runsSaved). Null when all three are absent; a raw 0 stays 0.",
+            "properties": {
+              "catches_dropped": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "catches": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "runs_saved": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "session_events": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "X9: session breaks parsed from content.notes lines with a documented prefix. The raw note text is kept; over is parsed only when the note states it.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "drinks",
+                    "lunch",
+                    "tea",
+                    "dinner",
+                    "innings_break",
+                    "end_of_day",
+                    "stumps",
+                    "rain",
+                    "bad_light",
+                    "strategic_timeout"
+                  ]
+                },
+                "day": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "innings_number": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "over": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "new_ball_events": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "X9: new-ball notes from content.notes ('New ball taken ...'). Over is parsed only when the note states it, else null.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "innings_number": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "over": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "drs_reviews": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "X10: content.innings[].inningDRSReviews as stored by ESPN, with review team name and resolved player ids. Raw codes and strings are kept.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "overs_actual": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "balls_actual": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "review_team": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "review_side": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "umpire_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "umpire_espn_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "batsman_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "bowler_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "decision_challenge_type": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "decision_challenge_sub_type": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "is_umpire_call": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "result_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "original_decision": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "drs_decision": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "remaining_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "phase_groups": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "X12: content.innings[].inningOverGroups raw powerplay, middle and final ranges and totals. Separate from phase_basis and delivery.phase.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "start_over": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "end_over": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "overs_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "overs_wickets": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_runs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "total_wickets": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "is_complete": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
           }
         }
       }
