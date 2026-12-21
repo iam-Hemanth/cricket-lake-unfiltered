@@ -6,6 +6,13 @@ name: Reparse
 # fetch is stored, so a parser change is applied offline by rebuilding from
 # those payloads. Re-fetching from ESPN to fix a parser bug would risk
 # losing data for no benefit.
+#
+# The run is split into three jobs so a full reparse uses 20 runners at once:
+# plan selects the targets and splits them into 20 chunks, the rebuild matrix
+# builds each chunk from the same catalog snapshot into its own built pack and
+# catalog-row delta, and merge applies every delta once before uploading the
+# packs and the catalog with the optimistic timestamp check. Only merge writes
+# the catalog, so parallel rebuilds cannot race each other.
 
 on:
   workflow_dispatch:
@@ -36,11 +43,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  reparse:
-    name: Rebuild
+  plan:
+    name: Plan the reparse
     runs-on: ubuntu-latest
     outputs:
-      has_changes: ${{ steps.reparse.outputs.has_changes }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      chunk_size: ${{ steps.plan.outputs.chunk_size }}
+      now_utc: ${{ steps.plan.outputs.now_utc }}
+      stamp: ${{ steps.plan.outputs.stamp }}
+      targeted: ${{ steps.plan.outputs.targeted }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,8 +59,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Rebuild the matches
-        id: reparse
+      - name: Plan the targets
+        id: plan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MATCH_IDS: ${{ inputs.match_ids }}
@@ -57,20 +68,137 @@ jobs:
           LIMIT: ${{ inputs.limit }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: |
-          set -o pipefail
+          set -euo pipefail
           EXTRA=""
           if [ -n "$FORCE_ALL" ]; then EXTRA="$EXTRA --force"; fi
           if [ -n "$LIMIT" ]; then EXTRA="$EXTRA --limit $LIMIT"; fi
-          if [ -n "$DRY_RUN" ]; then
-            EXTRA="$EXTRA --dry-run"
-          else
-            EXTRA="$EXTRA --upload"
-          fi
+          if [ -n "$DRY_RUN" ]; then EXTRA="$EXTRA --dry-run"; fi
           python scripts/pipeline_reparse.py \
+            --plan \
+            --chunks 20 \
             --workdir reparse_work \
             --repo ${{ github.repository }} \
             --match-ids "$MATCH_IDS" \
             $EXTRA \
+            | tee plan.json
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          plan = json.load(open("plan.json"))
+          print("chunks=" + json.dumps(plan["chunks"]))
+          print("chunk_size=" + str(plan["chunk_size"]))
+          print("now_utc=" + str(plan["now_utc"]))
+          print("stamp=" + str(plan["stamp"]))
+          print("targeted=" + str(plan["targeted"]))
+          PY
+      - name: Upload the plan
+        if: ${{ !inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reparse-plan
+          path: plan.json
+          retention-days: 7
+      - name: Upload the catalog snapshot
+        if: ${{ !inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reparse-catalog
+          path: reparse_work/lake_catalog.sqlite.gz
+          retention-days: 1
+
+  rebuild:
+    name: Rebuild chunk ${{ matrix.chunk }}
+    needs: plan
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: reparse-catalog
+          path: reparse_work
+      - name: Rebuild the chunk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATCH_IDS: ${{ inputs.match_ids }}
+          FORCE_ALL: ${{ inputs.force_all && '1' || '' }}
+          LIMIT: ${{ inputs.limit }}
+          CHUNK_INDEX: ${{ matrix.chunk }}
+          CHUNK_SIZE: ${{ needs.plan.outputs.chunk_size }}
+          RUN_NOW: ${{ needs.plan.outputs.now_utc }}
+        run: |
+          set -euo pipefail
+          EXTRA=""
+          if [ -n "$FORCE_ALL" ]; then EXTRA="$EXTRA --force"; fi
+          if [ -n "$LIMIT" ]; then EXTRA="$EXTRA --limit $LIMIT"; fi
+          python scripts/pipeline_reparse.py \
+            --workdir reparse_work \
+            --repo ${{ github.repository }} \
+            --catalog reparse_work/lake_catalog.sqlite.gz \
+            --match-ids "$MATCH_IDS" \
+            --chunk-index "$CHUNK_INDEX" \
+            --chunk-size "$CHUNK_SIZE" \
+            --now "$RUN_NOW" \
+            --delta-dir reparse_chunk \
+            $EXTRA
+      - name: Upload the chunk pack and delta
+        uses: actions/upload-artifact@v4
+        with:
+          name: reparse-chunk-${{ matrix.chunk }}
+          path: reparse_chunk/
+          retention-days: 1
+
+  merge:
+    name: Merge the rebuilt matches
+    needs: [plan, rebuild]
+    if: ${{ !inputs.dry_run && needs.plan.result == 'success' && needs.rebuild.result == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      has_changes: ${{ steps.merge.outputs.has_changes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: reparse-catalog
+          path: reparse_work
+      - uses: actions/download-artifact@v4
+        with:
+          name: reparse-plan
+          path: reparse_plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reparse-chunk-*
+          merge-multiple: true
+          path: reparse_deltas
+      - name: Merge the deltas and upload
+        id: merge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/pipeline_reparse.py \
+            --merge \
+            --workdir reparse_work \
+            --repo ${{ github.repository }} \
+            --catalog reparse_work/lake_catalog.sqlite.gz \
+            --plan-file reparse_plan/plan.json \
+            --deltas-dir reparse_deltas \
+            --upload \
             | tee reparse_summary.json
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
@@ -80,8 +208,8 @@ jobs:
 
   dispatch_publish:
     name: Publish the rebuilt snapshot
-    needs: reparse
-    if: ${{ needs.reparse.outputs.has_changes == 'true' && !inputs.dry_run }}
+    needs: merge
+    if: ${{ needs.merge.outputs.has_changes == 'true' && !inputs.dry_run }}
     runs-on: ubuntu-latest
     steps:
       - name: Dispatch the publish workflow
