@@ -609,6 +609,56 @@
               "null"
             ]
           },
+          "end_event": {
+            "type": "string",
+            "enum": [
+              "all_out",
+              "declared",
+              "target_reached",
+              "overs_complete",
+              "unknown"
+            ]
+          },
+          "powerplay_balls": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "batter_boundaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "player_id",
+                "fours",
+                "sixes"
+              ],
+              "properties": {
+                "player_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fours": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "sixes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          },
           "declared": {
             "type": "boolean"
           },
@@ -1154,6 +1204,8 @@
             "enum": [
               "nominal_conditions",
               "special_innings",
+              "powerplay_note",
+              "format_default",
               "unknown"
             ]
           },
