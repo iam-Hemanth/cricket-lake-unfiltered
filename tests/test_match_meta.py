@@ -7,7 +7,7 @@ import unittest
 from src import schedule_only
 from src.builder import References, build_match, build_schedule_only_match
 
-FIXTURES = Path(__file__).parent / "fixtures" / "future"
+FIXTURES = Path(__file__).parent / "fixtures" / "future_meta"
 
 
 def _load(mid):

@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 
-from src import held_rules, hundred, classification, source_facts, source_supplements, match_meta
+from src import held_rules, hundred, classification, innings_events, source_facts, source_supplements, match_meta
 from src.stage import (
     derive_player_of_match,
     derive_player_of_series,
@@ -301,6 +301,11 @@ def construct_match_v3(
                 for item in regulation_items[2:]:
                     if _id((((item["source"] or {}).get("team") or {}).get("id"))) == followon_second_team_id:
                         followon_paths.add(item["path"])
+    # Stream E: one call collects all new delivery, innings and match fields (X items 6-10, 12).
+    delivery_extras, innings_extras, close_of_play = innings_events.collect(
+        raw_details, commentary_chunks_by_inn, numbered_innings, id_map, players,
+        identity_issues, team_name_by_id,
+    )
 
     # Dismissal fielders map
     dismissal_fielders_map = {}
@@ -635,7 +640,9 @@ def construct_match_v3(
                     "total_inning_runs": ball.get("totalInningRuns"),
                     "phase": phase,
                     "tactical": tactical,
-                    "review": review_obj
+                    "review": review_obj,
+                    **(delivery_extras.get(id(ball)) or innings_events.delivery_fields(
+                        ball, inn_num, id_map, players, identity_issues)),
                 }
                 if is_hundred:
                     delivery_sequence += 1
@@ -699,7 +706,8 @@ def construct_match_v3(
                     source_counter_coverage={
                         "delivery_sequence":sum(type(b.get("ballsUnique")) is int for b in raw_balls),
                         "legal_position":sum(type(b.get("ballsActual")) is int for b in raw_balls)}) if is_hundred else {}),
-            **({"scorecard_only_details": scorecard_only_details(inn, id_map, players)} if scorecard_only else {})
+            **({"scorecard_only_details": scorecard_only_details(inn, id_map, players)} if scorecard_only else {}),
+            **innings_extras[id(inn)],
         })
 
     # Toss & Outcome
@@ -808,6 +816,7 @@ def construct_match_v3(
             "missing_non_striker_deliveries": missing_non_striker_deliveries,
             "is_super_over": bool(match_info.get("isSuperOver")),
             "status_text": status_text or None,
+            "close_of_play": close_of_play,
             **hundred_meta,
             **class_meta
         },
