@@ -1,0 +1,1042 @@
+{
+ "source_match_id": "1223869",
+ "source_archive": "raw_shard_61.tar.gz",
+ "source_member": "1223869/scorecard.json.gz",
+ "source_sha256": "d2a654e00ad1678bebf2fd8f5df4b69734f81cfe8eb27efaf72bc502fed90678",
+ "trimmed": "Raw scorecard trimmed to the match, roster, officials, debut and series-result fields; innings scorecard lines are reduced to zero-ball placeholders.",
+ "details": {
+  "match": {
+   "id": 96972,
+   "objectId": 1223869,
+   "slug": "australia-vs-india-1st-test",
+   "stage": "FINISHED",
+   "state": "POST",
+   "internationalClassId": 1,
+   "generalClassId": 4,
+   "season": "2020/21",
+   "finalType": 0,
+   "title": "1st Test",
+   "floodlit": "daynight",
+   "startDate": "2020-12-17T00:00:00.000Z",
+   "endDate": "2020-12-19T00:00:00.000Z",
+   "status": "RESULT",
+   "statusText": "Australia won by 8 wickets",
+   "statusEng": "RESULT",
+   "winnerTeamId": 2,
+   "tossWinnerTeamId": 6,
+   "tossWinnerChoice": 1,
+   "tiebreakerTeamId": null,
+   "ballsPerOver": null,
+   "dayType": "MULTI",
+   "format": "TEST",
+   "isSuperOver": false,
+   "scheduledDays": 5,
+   "scheduledOvers": 0,
+   "scheduledInnings": 2,
+   "actualDays": 3,
+   "statusData": {
+    "statusTextLangKey": "match_status_text_won_wickets",
+    "statusTextLangData": {
+     "firstBattingTeamId": 6,
+     "tossWinnerTeamId": 6,
+     "tiebreakerTeamId": null,
+     "winnerTeamId": 2,
+     "currentBattingTeamId": 2,
+     "wonByRuns": 4,
+     "wonByWickets": 8,
+     "wonByBalls": 0,
+     "day": null,
+     "session": null,
+     "crr": null,
+     "rrr": null,
+     "rpb": null,
+     "rrpb": null,
+     "requiredRuns": null,
+     "remainingBalls": null,
+     "remainingOvers": null,
+     "leadRuns": null,
+     "trailRuns": null,
+     "amountType": null,
+     "rainRuleType": null
+    }
+   },
+   "series": {
+    "id": 13666,
+    "objectId": 1223867,
+    "name": "India in Australia",
+    "longName": "India tour of Australia",
+    "season": "2020/21",
+    "slug": "india-in-australia-2020-21"
+   },
+   "ground": {
+    "name": "Adelaide Oval",
+    "smallName": "Adelaide",
+    "town": {
+     "id": 2,
+     "objectId": 56292,
+     "name": "Adelaide",
+     "area": "South Australia",
+     "timezone": "Australia/Adelaide"
+    }
+   },
+   "teams": [
+    {
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India",
+      "longName": "India"
+     },
+     "captain": {
+      "objectId": 253802
+     }
+    },
+    {
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia",
+      "longName": "Australia"
+     },
+     "captain": {
+      "objectId": 7252
+     }
+    }
+   ],
+   "umpires": [
+    {
+     "player": {
+      "id": 11535,
+      "objectId": 7029,
+      "name": "BNJ Oxenford",
+      "longName": "Bruce Oxenford",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1960,
+       "month": 3,
+       "date": 5
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "lbg"
+      ],
+      "longBowlingStyles": [
+       "legbreak googly"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    },
+    {
+     "player": {
+      "id": 2005,
+      "objectId": 7326,
+      "name": "PR Reiffel",
+      "longName": "Paul Reiffel",
+      "playingRoles": [
+       "bowler"
+      ],
+      "dateOfBirth": {
+       "year": 1966,
+       "month": 4,
+       "date": 19
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "rfm"
+      ],
+      "longBowlingStyles": [
+       "right-arm fast-medium"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "tvUmpires": [
+    {
+     "player": {
+      "id": 2756,
+      "objectId": 7986,
+      "name": "RJ Tucker",
+      "longName": "Rod Tucker",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1964,
+       "month": 8,
+       "date": 28
+      },
+      "longBattingStyles": [
+       "left-hand bat"
+      ],
+      "bowlingStyles": [
+       "rm"
+      ],
+      "longBowlingStyles": [
+       "right-arm medium"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "matchReferees": [
+    {
+     "player": {
+      "id": 1767,
+      "objectId": 4169,
+      "name": "DC Boon",
+      "longName": "David Boon",
+      "playingRoles": [
+       "top-order batter"
+      ],
+      "dateOfBirth": {
+       "year": 1960,
+       "month": 12,
+       "date": 29
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "ob"
+      ],
+      "longBowlingStyles": [
+       "right-arm offbreak"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "reserveUmpires": [
+    {
+     "player": {
+      "id": 48914,
+      "objectId": 226132,
+      "name": "GA Abood",
+      "longName": "Gerard Abood",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1972,
+       "month": 2,
+       "date": 28
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "debutPlayers": [
+    {
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     },
+     "player": {
+      "id": 96335,
+      "objectId": 1076713,
+      "name": "C Green",
+      "longName": "Cameron Green",
+      "playingRoles": [
+       "batting allrounder"
+      ],
+      "dateOfBirth": {
+       "year": 1999,
+       "month": 6,
+       "date": 3
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "rfm"
+      ],
+      "longBowlingStyles": [
+       "right-arm fast-medium"
+      ]
+     },
+     "classId": 1
+    }
+   ]
+  },
+  "content": {
+   "matchPlayers": {
+    "teamPlayers": [
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 6,
+       "objectId": 6,
+       "name": "India"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 95315,
+         "objectId": 1070168,
+         "name": "PP Shaw",
+         "longName": "Prithvi Shaw",
+         "playingRoles": [
+          "opening batter"
+         ],
+         "dateOfBirth": {
+          "year": 1999,
+          "month": 11,
+          "date": 9
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 59599,
+         "objectId": 398438,
+         "name": "MA Agarwal",
+         "longName": "Mayank Agarwal",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 2,
+          "date": 16
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 17752,
+         "objectId": 32540,
+         "name": "CA Pujara",
+         "longName": "Cheteshwar Pujara",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 1,
+          "date": 25
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 49752,
+         "objectId": 253802,
+         "name": "V Kohli",
+         "longName": "Virat Kohli",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 11,
+          "date": 5
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "C",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 51096,
+         "objectId": 277916,
+         "name": "AM Rahane",
+         "longName": "Ajinkya Rahane",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 6,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 62182,
+         "objectId": 452044,
+         "name": "GH Vihari",
+         "longName": "Hanuma Vihari",
+         "playingRoles": [
+          "batting allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 10,
+          "date": 13
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 51216,
+         "objectId": 279810,
+         "name": "WP Saha",
+         "longName": "Wriddhiman Saha",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 10,
+          "date": 24
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [],
+         "longBowlingStyles": []
+        },
+        "playerRoleType": "WK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 12894,
+         "objectId": 26421,
+         "name": "R Ashwin",
+         "longName": "Ravichandran Ashwin",
+         "playingRoles": [
+          "bowling allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1986,
+          "month": 9,
+          "date": 17
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 58274,
+         "objectId": 376116,
+         "name": "UT Yadav",
+         "longName": "Umesh Yadav",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 10,
+          "date": 25
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 70640,
+         "objectId": 625383,
+         "name": "JJ Bumrah",
+         "longName": "Jasprit Bumrah",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 12,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 63646,
+         "objectId": 481896,
+         "name": "Mohammed Shami",
+         "longName": "Mohammed Shami",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1990,
+          "month": 9,
+          "date": 3
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     },
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 2,
+       "objectId": 2,
+       "name": "Australia"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 49024,
+         "objectId": 230193,
+         "name": "MS Wade",
+         "longName": "Matthew Wade",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 12,
+          "date": 26
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 54337,
+         "objectId": 326632,
+         "name": "JA Burns",
+         "longName": "Joe Burns",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 9,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm",
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium",
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 78285,
+         "objectId": 787987,
+         "name": "M Labuschagne",
+         "longName": "Marnus Labuschagne",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1994,
+          "month": 6,
+          "date": 22
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rmf",
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast",
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 50281,
+         "objectId": 267192,
+         "name": "SPD Smith",
+         "longName": "Steven Smith",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 6,
+          "date": 2
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lbg"
+         ],
+         "longBowlingStyles": [
+          "legbreak googly"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 66190,
+         "objectId": 530011,
+         "name": "TM Head",
+         "longName": "Travis Head",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 12,
+          "date": 29
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 96335,
+         "objectId": 1076713,
+         "name": "C Green",
+         "longName": "Cameron Green",
+         "playingRoles": [
+          "batting allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1999,
+          "month": 6,
+          "date": 3
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 34747,
+         "objectId": 7252,
+         "name": "TD Paine",
+         "longName": "Tim Paine",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 12,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "CWK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 64244,
+         "objectId": 489889,
+         "name": "PJ Cummins",
+         "longName": "Pat Cummins",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 5,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 53330,
+         "objectId": 311592,
+         "name": "MA Starc",
+         "longName": "Mitchell Starc",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1990,
+          "month": 1,
+          "date": 30
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "lf"
+         ],
+         "longBowlingStyles": [
+          "left-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 50724,
+         "objectId": 272279,
+         "name": "NM Lyon",
+         "longName": "Nathan Lyon",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 11,
+          "date": 20
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 51367,
+         "objectId": 288284,
+         "name": "JR Hazlewood",
+         "longName": "Josh Hazlewood",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 1,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   "innings": [
+    {
+     "inningNumber": 1,
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 2,
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 3,
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 4,
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    }
+   ],
+   "supportInfo": {
+    "matchSeriesResult": {
+     "leadTeam": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia",
+      "longName": "Australia"
+     },
+     "leadType": 1,
+     "leadHowWon": 1,
+     "resultType": 6,
+     "matchesWonByLeadTeam": 1,
+     "matchesWonByLoserTeam": 0,
+     "matchNumber": 1,
+     "totalNumberOfMatches": 4,
+     "abondonedNumberOfMatches": 0,
+     "cancelledNumberOfMatches": 0,
+     "isLeadAbandoned": false,
+     "isLeadCancelled": false,
+     "groupTitle": ""
+    }
+   }
+  }
+ },
+ "commentary": {}
+}

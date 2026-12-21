@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from src import classification
+from src import classification, match_meta
 from src.stage import derive_stage
 
 
@@ -108,6 +108,7 @@ def build_schedule_only_match(match_id: str, entry: dict, venue_map: dict,
     if type(balls_per_over) is not int or balls_per_over <= 0:
         balls_per_over = 5 if class_meta["playing_format"] == "hundred_ball" else 6
 
+    day_night, floodlit = match_meta.day_night_fields(entry)
     return {
         "match_id": str(match_id),
         "meta": {
@@ -120,7 +121,8 @@ def build_schedule_only_match(match_id: str, entry: dict, venue_map: dict,
             "venue_country": venue_map.get(venue) if venue else None,
             "city": city,
             "teams": teams,
-            "day_night": "day/night" if entry.get("dayNight") else "day",
+            "day_night": day_night,
+            "floodlit": floodlit,
             **stage,
             # The lake keys series on the stats-engine series id that the
             # existing matches carry, not the consumer objectId; the

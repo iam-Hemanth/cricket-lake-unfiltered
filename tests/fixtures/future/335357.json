@@ -1,0 +1,940 @@
+{
+ "source_match_id": "335357",
+ "source_archive": "raw_shard_61.tar.gz",
+ "source_member": "335357/scorecard.json.gz",
+ "source_sha256": "17002ed1c1b433dfab08b28a4ea64a5a1367b5d473f277e50113a26873208673",
+ "trimmed": "Raw scorecard trimmed to the match, roster, officials, debut and series-result fields; innings scorecard lines are reduced to zero-ball placeholders.",
+ "details": {
+  "match": {
+   "id": 17793,
+   "objectId": 335357,
+   "slug": "pakistan-vs-bangladesh-12th-match-super-four",
+   "stage": "FINISHED",
+   "state": "POST",
+   "internationalClassId": 2,
+   "generalClassId": 5,
+   "season": "2008",
+   "finalType": 0,
+   "title": "12th Match, Super Four",
+   "floodlit": "night",
+   "startDate": "2008-07-04T00:00:00.000Z",
+   "endDate": "2008-07-04T00:00:00.000Z",
+   "status": "RESULT",
+   "statusText": "Pakistan won by 10 wickets (with 182 balls remaining)",
+   "statusEng": "RESULT",
+   "winnerTeamId": 7,
+   "tossWinnerTeamId": 25,
+   "tossWinnerChoice": 1,
+   "tiebreakerTeamId": null,
+   "ballsPerOver": null,
+   "dayType": "SINGLE",
+   "format": "ODI",
+   "isSuperOver": false,
+   "scheduledDays": 1,
+   "scheduledOvers": 50,
+   "scheduledInnings": 1,
+   "actualDays": 1,
+   "statusData": {
+    "statusTextLangKey": "match_status_text_won_wickets_balls",
+    "statusTextLangData": {
+     "firstBattingTeamId": 25,
+     "tossWinnerTeamId": 25,
+     "tiebreakerTeamId": null,
+     "winnerTeamId": 7,
+     "currentBattingTeamId": 7,
+     "wonByRuns": 1,
+     "wonByWickets": 10,
+     "wonByBalls": 182,
+     "day": null,
+     "session": null,
+     "crr": null,
+     "rrr": null,
+     "rpb": null,
+     "rrpb": null,
+     "requiredRuns": null,
+     "remainingBalls": null,
+     "remainingOvers": null,
+     "leadRuns": null,
+     "trailRuns": null,
+     "amountType": null,
+     "rainRuleType": null
+    }
+   },
+   "series": {
+    "id": 3260,
+    "objectId": 298014,
+    "name": "Asia Cup",
+    "longName": "Asia Cup",
+    "season": "2008",
+    "slug": "asia-cup-2008"
+   },
+   "ground": {
+    "name": "National Stadium, Karachi",
+    "smallName": "Karachi",
+    "town": {
+     "id": 867,
+     "objectId": 58943,
+     "name": "Karachi",
+     "area": "",
+     "timezone": "Asia/Karachi"
+    }
+   },
+   "teams": [
+    {
+     "team": {
+      "id": 25,
+      "objectId": 25,
+      "name": "Bangladesh",
+      "longName": "Bangladesh"
+     },
+     "captain": {
+      "objectId": 55988
+     }
+    },
+    {
+     "team": {
+      "id": 7,
+      "objectId": 7,
+      "name": "Pakistan",
+      "longName": "Pakistan"
+     },
+     "captain": {
+      "objectId": 42657
+     }
+    }
+   ],
+   "umpires": [
+    {
+     "player": {
+      "id": 1717,
+      "objectId": 13414,
+      "name": "IJ Gould",
+      "longName": "Ian Gould",
+      "playingRoles": [
+       "wicketkeeper"
+      ],
+      "dateOfBirth": {
+       "year": 1957,
+       "month": 8,
+       "date": 19
+      },
+      "longBattingStyles": [
+       "left-hand bat"
+      ],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 1,
+      "objectId": 1,
+      "name": "England"
+     }
+    },
+    {
+     "player": {
+      "id": 15374,
+      "objectId": 37274,
+      "name": "AL Hill",
+      "longName": "Tony Hill",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1951,
+       "month": 6,
+       "date": 26
+      },
+      "longBattingStyles": [],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 5,
+      "objectId": 5,
+      "name": "New Zealand"
+     }
+    }
+   ],
+   "tvUmpires": [
+    {
+     "player": {
+      "id": 21104,
+      "objectId": 50457,
+      "name": "MG Silva",
+      "longName": "Gamini Silva",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1960,
+       "month": 12,
+       "date": 19
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "rm"
+      ],
+      "longBowlingStyles": [
+       "right-arm medium"
+      ]
+     },
+     "team": {
+      "id": 8,
+      "objectId": 8,
+      "name": "Sri Lanka"
+     }
+    }
+   ],
+   "matchReferees": [
+    {
+     "player": {
+      "id": 1424,
+      "objectId": 5732,
+      "name": "AG Hurst",
+      "longName": "Alan Hurst",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1950,
+       "month": 7,
+       "date": 15
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "rf"
+      ],
+      "longBowlingStyles": [
+       "right-arm fast"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "reserveUmpires": [
+    {
+     "player": {
+      "id": 45384,
+      "objectId": 41226,
+      "name": "Khalid Mahmood",
+      "longName": "Khalid Mahmood",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1969,
+       "month": 2,
+       "date": 6
+      },
+      "longBattingStyles": [
+       "left-hand bat"
+      ],
+      "bowlingStyles": [
+       "ob"
+      ],
+      "longBowlingStyles": [
+       "right-arm offbreak"
+      ]
+     },
+     "team": {
+      "id": 7,
+      "objectId": 7,
+      "name": "Pakistan"
+     }
+    }
+   ],
+   "debutPlayers": null
+  },
+  "content": {
+   "matchPlayers": {
+    "teamPlayers": [
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 25,
+       "objectId": 25,
+       "name": "Bangladesh"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 48391,
+         "objectId": 56194,
+         "name": "Tamim Iqbal",
+         "longName": "Tamim Iqbal",
+         "playingRoles": [
+          "opening batter"
+         ],
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 3,
+          "date": 20
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [],
+         "longBowlingStyles": []
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 45156,
+         "objectId": 56059,
+         "name": "Nazimuddin",
+         "longName": "Nazimuddin",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1985,
+          "month": 10,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 24667,
+         "objectId": 55988,
+         "name": "Mohammad Ashraful",
+         "longName": "Mohammad Ashraful",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 7,
+          "date": 7
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob",
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak",
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "C",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 48394,
+         "objectId": 56093,
+         "name": "Raqibul Hasan",
+         "longName": "Raqibul Hasan",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 10,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 47986,
+         "objectId": 56029,
+         "name": "Mushfiqur Rahim",
+         "longName": "Mushfiqur Rahim",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 5,
+          "date": 9
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [],
+         "longBowlingStyles": []
+        },
+        "playerRoleType": "WK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 35501,
+         "objectId": 56251,
+         "name": "Alok Kapali",
+         "longName": "Alok Kapali",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 1,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 47352,
+         "objectId": 56025,
+         "name": "Mahmudullah",
+         "longName": "Mahmudullah",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1986,
+          "month": 2,
+          "date": 4
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 48384,
+         "objectId": 55894,
+         "name": "Farhad Reza",
+         "longName": "Farhad Reza",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 6,
+          "date": 16
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 24672,
+         "objectId": 56007,
+         "name": "Mashrafe Mortaza",
+         "longName": "Mashrafe Mortaza",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1983,
+          "month": 10,
+          "date": 5
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 45159,
+         "objectId": 56283,
+         "name": "Abdur Razzak",
+         "longName": "Abdur Razzak",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1982,
+          "month": 6,
+          "date": 15
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "sla"
+         ],
+         "longBowlingStyles": [
+          "slow left-arm orthodox"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 47353,
+         "objectId": 56149,
+         "name": "Shahadat Hossain",
+         "longName": "Shahadat Hossain",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1986,
+          "month": 8,
+          "date": 7
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     },
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 7,
+       "objectId": 7,
+       "name": "Pakistan"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 11647,
+         "objectId": 42683,
+         "name": "Salman Butt",
+         "longName": "Salman Butt",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 10,
+          "date": 7
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 48293,
+         "objectId": 42321,
+         "name": "Nasir Jamshed",
+         "longName": "Nasir Jamshed",
+         "playingRoles": [
+          "opening batter"
+         ],
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 12,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [],
+         "longBowlingStyles": []
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 10439,
+         "objectId": 43652,
+         "name": "Younis Khan",
+         "longName": "Younis Khan",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1977,
+          "month": 11,
+          "date": 29
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm",
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium",
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 6455,
+         "objectId": 43650,
+         "name": "Mohammad Yousuf",
+         "longName": "Mohammad Yousuf",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1974,
+          "month": 8,
+          "date": 27
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 19596,
+         "objectId": 41378,
+         "name": "Misbah-ul-Haq",
+         "longName": "Misbah-ul-Haq",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1974,
+          "month": 5,
+          "date": 28
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 8270,
+         "objectId": 42657,
+         "name": "Shoaib Malik",
+         "longName": "Shoaib Malik",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1982,
+          "month": 2,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "C",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 48983,
+         "objectId": 227760,
+         "name": "Sarfaraz Ahmed",
+         "longName": "Sarfaraz Ahmed",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 5,
+          "date": 22
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "WK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 19036,
+         "objectId": 39084,
+         "name": "Abdur Rauf",
+         "longName": "Abdur Rauf",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1978,
+          "month": 12,
+          "date": 9
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 48128,
+         "objectId": 43265,
+         "name": "Sohail Tanvir",
+         "longName": "Sohail Tanvir",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 12,
+          "date": 12
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "lmf"
+         ],
+         "longBowlingStyles": [
+          "left-arm medium-fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 19396,
+         "objectId": 40591,
+         "name": "Iftikhar Anjum",
+         "longName": "Iftikhar Anjum",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1980,
+          "month": 12,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 19930,
+         "objectId": 42699,
+         "name": "Saeed Ajmal",
+         "longName": "Saeed Ajmal",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1977,
+          "month": 10,
+          "date": 14
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   "innings": [
+    {
+     "inningNumber": 1,
+     "team": {
+      "id": 25,
+      "objectId": 25,
+      "name": "Bangladesh"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 2,
+     "team": {
+      "id": 7,
+      "objectId": 7,
+      "name": "Pakistan"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    }
+   ]
+  }
+ },
+ "commentary": {}
+}

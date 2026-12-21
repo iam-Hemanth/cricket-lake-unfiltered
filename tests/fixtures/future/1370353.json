@@ -1,0 +1,1030 @@
+{
+ "source_match_id": "1370353",
+ "source_archive": "raw_shard_49.tar.gz",
+ "source_member": "1370353/scorecard.json.gz",
+ "source_sha256": "bd9367e627b034954b8fa9161017dbfb1990e17ffe8f292040d449440b4cc85b",
+ "trimmed": "Raw scorecard trimmed to the match, roster, officials, debut and series-result fields; innings scorecard lines are reduced to zero-ball placeholders.",
+ "details": {
+  "match": {
+   "id": 109323,
+   "objectId": 1370353,
+   "slug": "gujarat-titans-vs-chennai-super-kings-final",
+   "stage": "FINISHED",
+   "state": "POST",
+   "internationalClassId": null,
+   "generalClassId": 6,
+   "season": "2023",
+   "finalType": 1,
+   "title": "Final",
+   "floodlit": "night",
+   "startDate": "2023-05-28T00:00:00.000Z",
+   "endDate": "2023-05-29T00:00:00.000Z",
+   "status": "RESULT",
+   "statusText": "CSK won by 5 wickets (with 0 balls remaining) (DLS method)",
+   "statusEng": "RESULT",
+   "winnerTeamId": 4343,
+   "tossWinnerTeamId": 4343,
+   "tossWinnerChoice": 2,
+   "tiebreakerTeamId": null,
+   "ballsPerOver": 6,
+   "dayType": "SINGLE",
+   "format": "T20",
+   "isSuperOver": false,
+   "scheduledDays": 1,
+   "scheduledOvers": 20,
+   "scheduledInnings": 1,
+   "actualDays": 2,
+   "statusData": {
+    "statusTextLangKey": "match_status_text_won_wickets_balls",
+    "statusTextLangData": {
+     "firstBattingTeamId": 6904,
+     "tossWinnerTeamId": 4343,
+     "tiebreakerTeamId": null,
+     "winnerTeamId": 4343,
+     "currentBattingTeamId": 4343,
+     "wonByRuns": 43,
+     "wonByWickets": 5,
+     "wonByBalls": 0,
+     "day": null,
+     "session": null,
+     "crr": null,
+     "rrr": null,
+     "rpb": null,
+     "rrpb": null,
+     "requiredRuns": null,
+     "remainingBalls": null,
+     "remainingOvers": null,
+     "leadRuns": null,
+     "trailRuns": null,
+     "amountType": null,
+     "rainRuleType": 9
+    }
+   },
+   "series": {
+    "id": 15129,
+    "objectId": 1345038,
+    "name": "Indian Premier League",
+    "longName": "Indian Premier League",
+    "season": "2023",
+    "slug": "indian-premier-league-2023"
+   },
+   "ground": {
+    "name": "Narendra Modi Stadium, Ahmedabad",
+    "smallName": "Ahmedabad",
+    "town": {
+     "id": 534,
+     "objectId": 57847,
+     "name": "Ahmedabad",
+     "area": "",
+     "timezone": "Asia/Kolkata"
+    }
+   },
+   "teams": [
+    {
+     "team": {
+      "id": 6904,
+      "objectId": 1298769,
+      "name": "GT",
+      "longName": "Gujarat Titans"
+     },
+     "captain": {
+      "objectId": 625371
+     }
+    },
+    {
+     "team": {
+      "id": 4343,
+      "objectId": 335974,
+      "name": "CSK",
+      "longName": "Chennai Super Kings"
+     },
+     "captain": {
+      "objectId": 28081
+     }
+    }
+   ],
+   "umpires": [
+    {
+     "player": {
+      "id": 8538,
+      "objectId": 30988,
+      "name": "Nitin Menon",
+      "longName": "Nitin Menon",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1983,
+       "month": 11,
+       "date": 2
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India"
+     }
+    },
+    {
+     "player": {
+      "id": 2756,
+      "objectId": 7986,
+      "name": "RJ Tucker",
+      "longName": "Rod Tucker",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1964,
+       "month": 8,
+       "date": 28
+      },
+      "longBattingStyles": [
+       "left-hand bat"
+      ],
+      "bowlingStyles": [
+       "rm"
+      ],
+      "longBowlingStyles": [
+       "right-arm medium"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "tvUmpires": [
+    {
+     "player": {
+      "id": 7516,
+      "objectId": 26241,
+      "name": "KN Ananthapadmanabhan",
+      "longName": "KN Ananthapadmanabhan",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1969,
+       "month": 9,
+       "date": 8
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "lbg"
+      ],
+      "longBowlingStyles": [
+       "legbreak googly"
+      ]
+     },
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India"
+     }
+    }
+   ],
+   "matchReferees": [
+    {
+     "player": {
+      "id": 1997,
+      "objectId": 34105,
+      "name": "J Srinath",
+      "longName": "Javagal Srinath",
+      "playingRoles": [
+       "bowler"
+      ],
+      "dateOfBirth": {
+       "year": 1969,
+       "month": 8,
+       "date": 31
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "rfm"
+      ],
+      "longBowlingStyles": [
+       "right-arm fast-medium"
+      ]
+     },
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India"
+     }
+    }
+   ],
+   "reserveUmpires": [
+    {
+     "player": {
+      "id": 7829,
+      "objectId": 31282,
+      "name": "J Madanagopal",
+      "longName": "Jayaraman Madanagopal",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1974,
+       "month": 11,
+       "date": 7
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "ob"
+      ],
+      "longBowlingStyles": [
+       "right-arm offbreak"
+      ]
+     },
+     "team": {
+      "id": 6,
+      "objectId": 6,
+      "name": "India"
+     }
+    }
+   ],
+   "debutPlayers": null
+  },
+  "content": {
+   "matchPlayers": {
+    "teamPlayers": [
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 6904,
+       "objectId": 1298769,
+       "name": "GT"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 85975,
+         "objectId": 928067,
+         "name": "JB Little",
+         "longName": "Josh Little",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1999,
+          "month": 11,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lfm"
+         ],
+         "longBowlingStyles": [
+          "left-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 51216,
+         "objectId": 279810,
+         "name": "WP Saha",
+         "longName": "Wriddhiman Saha",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 10,
+          "date": 24
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [],
+         "longBowlingStyles": []
+        },
+        "playerRoleType": "WK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 95316,
+         "objectId": 1070173,
+         "name": "Shubman Gill",
+         "longName": "Shubman Gill",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1999,
+          "month": 9,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 102753,
+         "objectId": 1151288,
+         "name": "B Sai Sudharsan",
+         "longName": "Sai Sudharsan",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 2001,
+          "month": 10,
+          "date": 15
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 70633,
+         "objectId": 625371,
+         "name": "HH Pandya",
+         "longName": "Hardik Pandya",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 10,
+          "date": 11
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "playerRoleType": "C",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 79159,
+         "objectId": 793463,
+         "name": "Rashid Khan",
+         "longName": "Rashid Khan",
+         "playingRoles": [
+          "bowling allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1998,
+          "month": 9,
+          "date": 20
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lbg"
+         ],
+         "longBowlingStyles": [
+          "legbreak googly"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 63509,
+         "objectId": 477021,
+         "name": "V Shankar",
+         "longName": "Vijay Shankar",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 1,
+          "date": 26
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 53891,
+         "objectId": 321777,
+         "name": "DA Miller",
+         "longName": "David Miller",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 6,
+          "date": 10
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 60628,
+         "objectId": 423838,
+         "name": "R Tewatia",
+         "longName": "Rahul Tewatia",
+         "playingRoles": [
+          "bowling allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 5,
+          "date": 20
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 66722,
+         "objectId": 537119,
+         "name": "MM Sharma",
+         "longName": "Mohit Sharma",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 9,
+          "date": 18
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 105215,
+         "objectId": 1182529,
+         "name": "Noor Ahmad",
+         "longName": "Noor Ahmad",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 2005,
+          "month": 1,
+          "date": 3
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lws"
+         ],
+         "longBowlingStyles": [
+          "left-arm wrist-spin"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 63646,
+         "objectId": 481896,
+         "name": "Mohammed Shami",
+         "longName": "Mohammed Shami",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1990,
+          "month": 9,
+          "date": 3
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     },
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 4343,
+       "objectId": 335974,
+       "name": "CSK"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 105938,
+         "objectId": 1194795,
+         "name": "M Pathirana",
+         "longName": "Matheesha Pathirana",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 2002,
+          "month": 12,
+          "date": 18
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 95094,
+         "objectId": 1060380,
+         "name": "RD Gaikwad",
+         "longName": "Ruturaj Gaikwad",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1997,
+          "month": 1,
+          "date": 31
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 58403,
+         "objectId": 379140,
+         "name": "DP Conway",
+         "longName": "Devon Conway",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 7,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 74975,
+         "objectId": 714451,
+         "name": "S Dube",
+         "longName": "Shivam Dube",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1993,
+          "month": 6,
+          "date": 26
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 51096,
+         "objectId": 277916,
+         "name": "AM Rahane",
+         "longName": "Ajinkya Rahane",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 6,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 8999,
+         "objectId": 33141,
+         "name": "AT Rayudu",
+         "longName": "Ambati Rayudu",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1985,
+          "month": 9,
+          "date": 23
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 7593,
+         "objectId": 28081,
+         "name": "MS Dhoni",
+         "longName": "MS Dhoni",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1981,
+          "month": 7,
+          "date": 7
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "CWK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 49247,
+         "objectId": 234675,
+         "name": "RA Jadeja",
+         "longName": "Ravindra Jadeja",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 12,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "sla"
+         ],
+         "longBowlingStyles": [
+          "slow left-arm orthodox"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 46597,
+         "objectId": 8917,
+         "name": "MM Ali",
+         "longName": "Moeen Ali",
+         "playingRoles": [
+          "batting allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1987,
+          "month": 6,
+          "date": 18
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 62022,
+         "objectId": 447261,
+         "name": "DL Chahar",
+         "longName": "Deepak Chahar",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1992,
+          "month": 8,
+          "date": 7
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 80607,
+         "objectId": 822553,
+         "name": "TU Deshpande",
+         "longName": "Tushar Deshpande",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1995,
+          "month": 5,
+          "date": 15
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 101991,
+         "objectId": 1138316,
+         "name": "M Theekshana",
+         "longName": "Maheesh Theekshana",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 2000,
+          "month": 8,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   "innings": [
+    {
+     "inningNumber": 1,
+     "team": {
+      "id": 6904,
+      "objectId": 1298769,
+      "name": "GT"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 2,
+     "team": {
+      "id": 4343,
+      "objectId": 335974,
+      "name": "CSK"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    }
+   ],
+   "supportInfo": {
+    "matchSeriesResult": {
+     "leadTeam": {
+      "id": 4343,
+      "objectId": 335974,
+      "name": "CSK",
+      "longName": "Chennai Super Kings"
+     },
+     "leadType": 3,
+     "leadHowWon": 1,
+     "resultType": 1,
+     "matchesWonByLeadTeam": 0,
+     "matchesWonByLoserTeam": 0,
+     "matchNumber": 0,
+     "totalNumberOfMatches": 0,
+     "abondonedNumberOfMatches": 0,
+     "cancelledNumberOfMatches": 0,
+     "isLeadAbandoned": false,
+     "isLeadCancelled": false,
+     "groupTitle": ""
+    }
+   }
+  }
+ },
+ "commentary": {}
+}

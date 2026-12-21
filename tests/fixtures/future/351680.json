@@ -1,0 +1,986 @@
+{
+ "source_match_id": "351680",
+ "source_archive": "raw_shard_00.tar.gz",
+ "source_member": "351680/scorecard.json.gz",
+ "source_sha256": "262b7dff302347a2e06933aa3e697b515b399090d2e4495fd3160bb1e3b9fe2c",
+ "trimmed": "Raw scorecard trimmed to the match, roster, officials, debut and series-result fields; innings scorecard lines are reduced to zero-ball placeholders.",
+ "details": {
+  "match": {
+   "id": 18361,
+   "objectId": 351680,
+   "slug": "australia-vs-new-zealand-2nd-test",
+   "stage": "FINISHED",
+   "state": "POST",
+   "internationalClassId": 1,
+   "generalClassId": 4,
+   "season": "2008/09",
+   "finalType": 0,
+   "title": "2nd Test",
+   "floodlit": "day",
+   "startDate": "2008-11-28T00:00:00.000Z",
+   "endDate": "2008-12-01T00:00:00.000Z",
+   "status": "RESULT",
+   "statusText": "Australia won by an innings and 62 runs",
+   "statusEng": "RESULT",
+   "winnerTeamId": 2,
+   "tossWinnerTeamId": 5,
+   "tossWinnerChoice": 1,
+   "tiebreakerTeamId": null,
+   "ballsPerOver": null,
+   "dayType": "MULTI",
+   "format": "TEST",
+   "isSuperOver": false,
+   "scheduledDays": 5,
+   "scheduledOvers": 0,
+   "scheduledInnings": 2,
+   "actualDays": 4,
+   "statusData": {
+    "statusTextLangKey": "match_status_text_won_innings",
+    "statusTextLangData": {
+     "firstBattingTeamId": 5,
+     "tossWinnerTeamId": 5,
+     "tiebreakerTeamId": null,
+     "winnerTeamId": 2,
+     "currentBattingTeamId": 5,
+     "wonByRuns": 62,
+     "wonByWickets": 0,
+     "wonByBalls": 0,
+     "day": null,
+     "session": null,
+     "crr": null,
+     "rrr": null,
+     "rpb": null,
+     "rrpb": null,
+     "requiredRuns": null,
+     "remainingBalls": null,
+     "remainingOvers": null,
+     "leadRuns": null,
+     "trailRuns": null,
+     "amountType": null,
+     "rainRuleType": null
+    }
+   },
+   "series": {
+    "id": 4318,
+    "objectId": 351616,
+    "name": "New Zealand tour of Australia",
+    "longName": "New Zealand tour of Australia",
+    "season": "2008/09",
+    "slug": "new-zealand-tour-of-australia-2008-09"
+   },
+   "ground": {
+    "name": "Adelaide Oval",
+    "smallName": "Adelaide",
+    "town": {
+     "id": 2,
+     "objectId": 56292,
+     "name": "Adelaide",
+     "area": "South Australia",
+     "timezone": "Australia/Adelaide"
+    }
+   },
+   "teams": [
+    {
+     "team": {
+      "id": 5,
+      "objectId": 5,
+      "name": "New Zealand",
+      "longName": "New Zealand"
+     },
+     "captain": {
+      "objectId": 38710
+     }
+    },
+    {
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia",
+      "longName": "Australia"
+     },
+     "captain": {
+      "objectId": 7133
+     }
+    }
+   ],
+   "umpires": [
+    {
+     "player": {
+      "id": 7180,
+      "objectId": 51662,
+      "name": "BR Doctrove",
+      "longName": "Billy Doctrove",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1955,
+       "month": 7,
+       "date": 3
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 4,
+      "objectId": 4,
+      "name": "West Indies"
+     }
+    },
+    {
+     "player": {
+      "id": 7068,
+      "objectId": 45830,
+      "name": "RE Koertzen",
+      "longName": "Rudi Koertzen",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1949,
+       "month": 3,
+       "date": 26
+      },
+      "longBattingStyles": [],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 3,
+      "objectId": 3,
+      "name": "South Africa"
+     }
+    }
+   ],
+   "tvUmpires": [
+    {
+     "player": {
+      "id": 11535,
+      "objectId": 7029,
+      "name": "BNJ Oxenford",
+      "longName": "Bruce Oxenford",
+      "playingRoles": [],
+      "dateOfBirth": {
+       "year": 1960,
+       "month": 3,
+       "date": 5
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [
+       "lbg"
+      ],
+      "longBowlingStyles": [
+       "legbreak googly"
+      ]
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "matchReferees": [
+    {
+     "player": {
+      "id": 1758,
+      "objectId": 9230,
+      "name": "BC Broad",
+      "longName": "Chris Broad",
+      "playingRoles": [
+       "opening batter"
+      ],
+      "dateOfBirth": {
+       "year": 1957,
+       "month": 9,
+       "date": 29
+      },
+      "longBattingStyles": [
+       "left-hand bat"
+      ],
+      "bowlingStyles": [
+       "rm"
+      ],
+      "longBowlingStyles": [
+       "right-arm medium"
+      ]
+     },
+     "team": {
+      "id": 1,
+      "objectId": 1,
+      "name": "England"
+     }
+    }
+   ],
+   "reserveUmpires": [
+    {
+     "player": {
+      "id": 48886,
+      "objectId": 225510,
+      "name": "AR Collins",
+      "longName": "Andy Collins",
+      "playingRoles": [
+       "batter"
+      ],
+      "dateOfBirth": {
+       "year": 1962,
+       "month": 2,
+       "date": 14
+      },
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "bowlingStyles": [],
+      "longBowlingStyles": []
+     },
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     }
+    }
+   ],
+   "debutPlayers": null
+  },
+  "content": {
+   "matchPlayers": {
+    "teamPlayers": [
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 5,
+       "objectId": 5,
+       "name": "New Zealand"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 11279,
+         "objectId": 38264,
+         "name": "AJ Redmond",
+         "longName": "Aaron Redmond",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1979,
+          "month": 9,
+          "date": 23
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 10381,
+         "objectId": 37265,
+         "name": "JM How",
+         "longName": "Jamie How",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1981,
+          "month": 5,
+          "date": 19
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm",
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium",
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 44946,
+         "objectId": 38373,
+         "name": "JD Ryder",
+         "longName": "Jesse Ryder",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 8,
+          "date": 6
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 44930,
+         "objectId": 38699,
+         "name": "LRPL Taylor",
+         "longName": "Ross Taylor",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1984,
+          "month": 3,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 35647,
+         "objectId": 37091,
+         "name": "PG Fulton",
+         "longName": "Peter Fulton",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1979,
+          "month": 2,
+          "date": 1
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 47488,
+         "objectId": 37095,
+         "name": "DR Flynn",
+         "longName": "Daniel Flynn",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1985,
+          "month": 4,
+          "date": 16
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "ls"
+         ],
+         "longBowlingStyles": [
+          "left-arm slow"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 10384,
+         "objectId": 37737,
+         "name": "BB McCullum",
+         "longName": "Brendon McCullum",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1981,
+          "month": 9,
+          "date": 27
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm",
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium",
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "WK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 4380,
+         "objectId": 38710,
+         "name": "DL Vettori",
+         "longName": "Daniel Vettori",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1979,
+          "month": 1,
+          "date": 27
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "sla"
+         ],
+         "longBowlingStyles": [
+          "slow left-arm orthodox"
+         ]
+        },
+        "playerRoleType": "C",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 49108,
+         "objectId": 232364,
+         "name": "TG Southee",
+         "longName": "Tim Southee",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1988,
+          "month": 12,
+          "date": 11
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 35652,
+         "objectId": 38108,
+         "name": "IE O'Brien",
+         "longName": "Iain O'Brien",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1976,
+          "month": 7,
+          "date": 10
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 9711,
+         "objectId": 37700,
+         "name": "CS Martin",
+         "longName": "Chris Martin",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1974,
+          "month": 12,
+          "date": 10
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     },
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 2,
+       "objectId": 2,
+       "name": "Australia"
+      },
+      "players": [
+       {
+        "player": {
+         "id": 2119,
+         "objectId": 5616,
+         "name": "ML Hayden",
+         "longName": "Matthew Hayden",
+         "playingRoles": [
+          "opening batter"
+         ],
+         "dateOfBirth": {
+          "year": 1971,
+          "month": 10,
+          "date": 29
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 6259,
+         "objectId": 6128,
+         "name": "SM Katich",
+         "longName": "Simon Katich",
+         "playingRoles": [
+          "batter"
+         ],
+         "dateOfBirth": {
+          "year": 1975,
+          "month": 8,
+          "date": 21
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "lws"
+         ],
+         "longBowlingStyles": [
+          "left-arm wrist-spin"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 2230,
+         "objectId": 7133,
+         "name": "RT Ponting",
+         "longName": "Ricky Ponting",
+         "playingRoles": [
+          "top-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1974,
+          "month": 12,
+          "date": 19
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "C",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 6256,
+         "objectId": 5939,
+         "name": "MEK Hussey",
+         "longName": "Michael Hussey",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1975,
+          "month": 5,
+          "date": 27
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 8876,
+         "objectId": 4578,
+         "name": "MJ Clarke",
+         "longName": "Michael Clarke",
+         "playingRoles": [
+          "middle-order batter"
+         ],
+         "dateOfBirth": {
+          "year": 1981,
+          "month": 4,
+          "date": 2
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "sla"
+         ],
+         "longBowlingStyles": [
+          "slow left-arm orthodox"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 4382,
+         "objectId": 7702,
+         "name": "A Symonds",
+         "longName": "Andrew Symonds",
+         "playingRoles": [
+          "allrounder"
+         ],
+         "dateOfBirth": {
+          "year": 1975,
+          "month": 6,
+          "date": 9
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rm",
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium",
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 6426,
+         "objectId": 5560,
+         "name": "BJ Haddin",
+         "longName": "Brad Haddin",
+         "playingRoles": [
+          "wicketkeeper batter"
+         ],
+         "dateOfBirth": {
+          "year": 1977,
+          "month": 10,
+          "date": 23
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [],
+         "longBowlingStyles": []
+        },
+        "playerRoleType": "WK",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 5966,
+         "objectId": 6278,
+         "name": "B Lee",
+         "longName": "Brett Lee",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1976,
+          "month": 11,
+          "date": 8
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 10130,
+         "objectId": 6033,
+         "name": "MG Johnson",
+         "longName": "Mitchell Johnson",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1981,
+          "month": 11,
+          "date": 2
+         },
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "bowlingStyles": [
+          "lf"
+         ],
+         "longBowlingStyles": [
+          "left-arm fast"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 10122,
+         "objectId": 5593,
+         "name": "NM Hauritz",
+         "longName": "Nathan Hauritz",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1981,
+          "month": 10,
+          "date": 18
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "player": {
+         "id": 6973,
+         "objectId": 4582,
+         "name": "SR Clark",
+         "longName": "Stuart Clark",
+         "playingRoles": [
+          "bowler"
+         ],
+         "dateOfBirth": {
+          "year": 1975,
+          "month": 9,
+          "date": 28
+         },
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "playerRoleType": "P",
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   "innings": [
+    {
+     "inningNumber": 1,
+     "team": {
+      "id": 5,
+      "objectId": 5,
+      "name": "New Zealand"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 2,
+     "team": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    },
+    {
+     "inningNumber": 3,
+     "team": {
+      "id": 5,
+      "objectId": 5,
+      "name": "New Zealand"
+     },
+     "isSuperOver": false,
+     "runs": 0,
+     "wickets": 0,
+     "balls": 0,
+     "inningBatsmen": [],
+     "inningBowlers": [],
+     "inningDidNotBats": [],
+     "ballsPerOver": 6
+    }
+   ],
+   "supportInfo": {
+    "matchSeriesResult": {
+     "leadTeam": {
+      "id": 2,
+      "objectId": 2,
+      "name": "Australia",
+      "longName": "Australia"
+     },
+     "leadType": 1,
+     "leadHowWon": 1,
+     "resultType": 1,
+     "matchesWonByLeadTeam": 2,
+     "matchesWonByLoserTeam": 0,
+     "matchNumber": 2,
+     "totalNumberOfMatches": 2,
+     "abondonedNumberOfMatches": 0,
+     "cancelledNumberOfMatches": 0,
+     "isLeadAbandoned": false,
+     "isLeadCancelled": false,
+     "groupTitle": ""
+    }
+   }
+  }
+ },
+ "commentary": {}
+}
