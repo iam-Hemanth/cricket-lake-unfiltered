@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 from src import hundred, classification, source_facts
 import re
 
-NON_DISMISSAL_KINDS = {"retired hurt", "retired not out"}
+NON_DISMISSAL_KINDS = {"retired hurt", "retired not out", "not out"}
 DISMISSAL_KINDS = {
     "caught", "caught and bowled", "bowled", "lbw", "run out", "stumped",
     "hit wicket", "handled the ball", "obstructing the field",

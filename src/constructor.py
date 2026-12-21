@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 
-from src import hundred, classification, source_facts
+from src import held_rules, hundred, classification, source_facts
 from src.stage import (
     derive_player_of_match,
     derive_player_of_series,
@@ -28,6 +28,7 @@ DISMISSAL_KIND_MAP = {
     9: "hit the ball twice",
     10: "timed out",
     11: "retired out",
+    12: "not out",
     13: "retired hurt"
 }
 
@@ -305,14 +306,20 @@ def construct_match_v3(
     dismissal_fielders_map = {}
     retirement_kinds = {}
     retirement_refs = {}
+    card_not_out = set()
     for item in numbered_innings:
         inn = item["source"]
         inn_num = item["number"]
         for batter_index,b in enumerate(inn.get("inningBatsmen") or []):
             b_id = _id((b.get("player") or {}).get("id"))
+            if held_rules.card_marks_not_out(b) and b_id is not None:
+                card_not_out.add((inn_num, b_id))
             if source_facts.dismissal_text(b)=='retired not out':
                 retirement_kinds[(inn_num,b_id)]='retired not out'
                 retirement_refs[(inn_num,b_id)]=f'{item["path"]}/inningBatsmen/{batter_index}/dismissalText'
+            elif b.get('isOut') is False and b.get('dismissalType')==12 and b_id is not None:
+                retirement_kinds[(inn_num,b_id)]='retired not out'
+                retirement_refs[(inn_num,b_id)]=f'{item["path"]}/inningBatsmen/{batter_index}/dismissalType'
             fielders = []
             if b.get("dismissalFielders"):
                 for f in (b.get("dismissalFielders") or []):
@@ -374,6 +381,8 @@ def construct_match_v3(
                 )
             )
         ))
+        raw_balls = held_rules.drop_trailing_deliveries(raw_balls, inn, normalization_notes)
+        raw_balls = held_rules.normalize_single_phantom_no_ball(raw_balls, inn, normalization_notes)
 
         overs_dict = {}
         for b in raw_balls:
@@ -518,38 +527,41 @@ def construct_match_v3(
                         return None, f"Match {mid}: invalid source dismissal actor {ball.get('outPlayerId')!r}"
                     out_int_id = _id(ball.get("outPlayerId")) or b_int_id
                     dtype = ball.get("dismissalType")
-                    kind = DISMISSAL_KIND_MAP.get(dtype, "unknown")
-                    if dtype==11 and (inn_num,out_int_id) in retirement_kinds:
-                        kind=retirement_kinds[(inn_num,out_int_id)]
-                        normalization_notes.append({'source_ball_id':ball.get('id'),'field':'wickets.kind',
-                            'source_value':dtype,'normalized_value':kind,'rule_id':'explicit_retired_not_out',
-                            'source_ref':retirement_refs[(inn_num,out_int_id)]})
-
-                    # Deduplicate accidental duplicate wicket entries for the same batter in an innings
-                    if out_int_id and out_int_id in seen_dismissed_batters and kind not in {"retired hurt", "retired not out"}:
+                    if held_rules.ignore_commentary_wicket(card_not_out, inn_num, out_int_id, dtype):
                         pass
                     else:
-                        if out_int_id and kind not in {"retired hurt", "retired not out"}:
-                            seen_dismissed_batters.add(out_int_id)
-                        out_info = player_map.get(out_int_id) or {}
-                        out_obj_id = out_info.get("objectId")
-                        out_pid = id_map.get(out_int_id)
-                        if out_pid is None:
-                            return None, f"Match {mid}: unresolved dismissal actor {out_int_id}"
-                        out_name = out_info.get("name") or b_info.get("name")
+                        kind = DISMISSAL_KIND_MAP.get(dtype, "unknown")
+                        if dtype==11 and (inn_num,out_int_id) in retirement_kinds:
+                            kind=retirement_kinds[(inn_num,out_int_id)]
+                            normalization_notes.append({'source_ball_id':ball.get('id'),'field':'wickets.kind',
+                                'source_value':dtype,'normalized_value':kind,'rule_id':'explicit_retired_not_out',
+                                'source_ref':retirement_refs[(inn_num,out_int_id)]})
 
-                        fielders = dismissal_fielders_map.get((inn_num, out_int_id), [])
+                        # Deduplicate accidental duplicate wicket entries for the same batter in an innings
+                        if out_int_id and out_int_id in seen_dismissed_batters and kind not in held_rules.NON_DISMISSAL_KINDS:
+                            pass
+                        else:
+                            if out_int_id and kind not in held_rules.NON_DISMISSAL_KINDS:
+                                seen_dismissed_batters.add(out_int_id)
+                            out_info = player_map.get(out_int_id) or {}
+                            out_obj_id = out_info.get("objectId")
+                            out_pid = id_map.get(out_int_id)
+                            if out_pid is None:
+                                return None, f"Match {mid}: unresolved dismissal actor {out_int_id}"
+                            out_name = out_info.get("name") or b_info.get("name")
 
-                        if kind == "caught" and fielders:
-                            if fielders[0].get("player_id") == bw_pid:
-                                kind = "caught and bowled"
+                            fielders = dismissal_fielders_map.get((inn_num, out_int_id), [])
 
-                        wickets_list.append({
-                            "player_out_id": out_pid,
-                            "player_out_name": out_name,
-                            "kind": kind,
-                            "fielders": fielders
-                        })
+                            if kind == "caught" and fielders:
+                                if fielders[0].get("player_id") == bw_pid:
+                                    kind = "caught and bowled"
+
+                            wickets_list.append({
+                                "player_out_id": out_pid,
+                                "player_out_name": out_name,
+                                "kind": kind,
+                                "fielders": fielders
+                            })
 
                 # Tactical traits (Clean sentinels: null over fake zeros)
                 wx = ball.get("wagonX")
@@ -629,6 +641,11 @@ def construct_match_v3(
             })
 
         all_deliveries=[d for ov in enriched_overs for d in ov['deliveries']]
+        held_rules.final_delivery_overshoot(all_deliveries, inn, normalization_notes)
+        held_rules.reconcile_scorecard_wickets(
+            all_deliveries, inn, inn_num, id_map, player_map, players,
+            dismissal_fielders_map, DISMISSAL_KIND_MAP, normalization_notes,
+        )
         source_snapshot=source_facts.scorecard_snapshot(inn)
         scorecard_only = is_so and not raw_balls
         if scorecard_only:

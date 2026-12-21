@@ -1,0 +1,3623 @@
+{
+ "source_match_id": "1494256",
+ "projection": "Images, narrative commentary and unrelated match metadata removed; scoring, actor, clock and dismissal fields retained. Member SHA-256 values are over the uncompressed archive member payload stored in lake-raw.",
+ "provenance": {
+  "release": "lake-raw",
+  "archive": "raw_shard_48.tar.gz",
+  "catalog_raw_sha256": "7ce9c5f2de4b4ccede9e800a851ab8d2c5eb9c250adeadf69802d7e53205256e",
+  "members": [
+   {
+    "member": "1494256/commentary_inn1_chunk0.json.gz",
+    "sha256": "c607a6477ccde4969eeab918f6267c4874d5496b1484ea407f60e03217ffaefb"
+   },
+   {
+    "member": "1494256/commentary_inn1_chunk1.json.gz",
+    "sha256": "509a4e6977836a614e2311218bc233ac7f934e08909bfe055d9af5db4539fc1d"
+   },
+   {
+    "member": "1494256/meta.json",
+    "sha256": "c71ad4bc346a06c33d4f6ccf6c3d31252a11eddbc2a6c5acd11ac74a4e06ccea"
+   },
+   {
+    "member": "1494256/scorecard.json.gz",
+    "sha256": "55f9d49e29fad4438c2303180df3f9f4b3c25def558063674bf0c822df72e462"
+   }
+  ]
+ },
+ "details": {
+  "match": {
+   "id": 121372,
+   "objectId": 1494256,
+   "state": "POST",
+   "internationalClassId": null,
+   "generalClassId": 6,
+   "season": "2025/26",
+   "title": "4th Match",
+   "finalType": 0,
+   "startDate": "2025-12-28T00:00:00.000Z",
+   "statusText": "No result",
+   "statusData": {
+    "statusTextLangKey": "match_status_text_no_result",
+    "statusTextLangData": {
+     "firstBattingTeamId": 6989,
+     "tossWinnerTeamId": 6960,
+     "tiebreakerTeamId": null,
+     "winnerTeamId": null,
+     "currentBattingTeamId": 6989,
+     "wonByRuns": null,
+     "wonByWickets": null,
+     "wonByBalls": null,
+     "day": null,
+     "session": null,
+     "crr": null,
+     "rrr": null,
+     "rpb": null,
+     "rrpb": null,
+     "requiredRuns": null,
+     "remainingBalls": null,
+     "remainingOvers": null,
+     "leadRuns": null,
+     "trailRuns": null,
+     "amountType": null,
+     "rainRuleType": null
+    }
+   },
+   "winnerTeamId": null,
+   "tossWinnerTeamId": 6960,
+   "tossWinnerChoice": 2,
+   "tiebreakerTeamId": null,
+   "ballsPerOver": 6,
+   "series": {
+    "id": 17404,
+    "objectId": 1494252,
+    "scribeId": 21275,
+    "slug": "sa20-2025-26",
+    "name": "SA20",
+    "longName": "SA20",
+    "alternateName": "SA20",
+    "longAlternateName": null,
+    "unofficialName": null,
+    "broadcastName": null,
+    "seoName": "SA20 2026",
+    "year": 2025,
+    "typeId": 3,
+    "trophyId": 987,
+    "isTrophy": true,
+    "description": "in South Africa",
+    "season": "2025/26",
+    "startDate": "2025-12-12T00:00:00.000Z",
+    "endDate": "2026-01-25T00:00:00.000Z",
+    "hasStandings": true,
+    "standingsType": 2,
+    "classSubClasses": [
+     {
+      "classId": 6,
+      "subClassId": null
+     }
+    ],
+    "totalVideos": 8,
+    "totalSquads": 6,
+    "gamePlayWatch": false
+   },
+   "ground": {
+    "id": 302,
+    "objectId": 59089,
+    "name": "Kingsmead, Durban",
+    "smallName": "Durban",
+    "longName": "Kingsmead, Durban",
+    "slug": "kingsmead-durban",
+    "location": "",
+    "image": {
+     "id": 50670,
+     "objectId": 209597,
+     "slug": "general-view-of-kingsmead-durban",
+     "url": "/lsci/db/PICTURES/CMS/50600/50670.jpg",
+     "width": 500,
+     "height": 328,
+     "caption": "General view of Kingsmead, Durban",
+     "longCaption": "General view of Kingsmead, Durban",
+     "credit": "Getty Images",
+     "photographer": null,
+     "peerUrls": null
+    },
+    "town": {
+     "id": 897,
+     "objectId": 59085,
+     "name": "Durban",
+     "area": "",
+     "timezone": "Africa/Johannesburg"
+    },
+    "country": {
+     "id": 3,
+     "objectId": 3,
+     "name": "South Africa",
+     "shortName": "South Africa",
+     "abbreviation": "SA",
+     "slug": "south-africa"
+    },
+    "capacity": "25000"
+   },
+   "teams": [
+    {
+     "team": {
+      "id": 6989,
+      "objectId": 1335272,
+      "scribeId": 1335272,
+      "slug": "durban-s-super-giants",
+      "name": "Super Giants",
+      "longName": "Durban's Super Giants",
+      "abbreviation": "DSG",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/348900/348948.png",
+      "isCountry": false,
+      "primaryColor": "#FA8C16",
+      "image": {
+       "id": 348948,
+       "objectId": 1343978,
+       "slug": "durban-super-giants-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/348900/348948.png",
+       "width": 500,
+       "height": 500,
+       "caption": "Durban Super Giants team logo",
+       "longCaption": "Durban Super Giants team logo",
+       "credit": "SA20",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "isHome": true,
+     "isLive": false,
+     "score": "37/0",
+     "scoreInfo": "4/20 ov",
+     "inningNumbers": [
+      1
+     ],
+     "points": 2,
+     "sidePlayers": 11,
+     "sideBatsmen": 11,
+     "sideFielders": 11,
+     "captain": {
+      "id": 70277,
+      "objectId": 600498,
+      "name": "AK Markram",
+      "longName": "Aiden Markram",
+      "mobileName": "Markram",
+      "indexName": "Markram, AK",
+      "battingName": "AK Markram",
+      "fieldingName": "Markram",
+      "slug": "aiden-markram",
+      "imageUrl": "/lsci/db/PICTURES/CMS/322000/322067.1.png",
+      "headshotImageUrl": "/lsci/db/PICTURES/CMS/322000/322067.png",
+      "dateOfBirth": {
+       "year": 1994,
+       "month": 10,
+       "date": 4
+      },
+      "dateOfDeath": null,
+      "gender": "M",
+      "battingStyles": [
+       "rhb"
+      ],
+      "bowlingStyles": [
+       "ob"
+      ],
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "longBowlingStyles": [
+       "right-arm offbreak"
+      ],
+      "image": {
+       "id": 322067,
+       "objectId": 1264436,
+       "slug": "aiden-markram-player-page-headshot-cutout-2021",
+       "url": "/lsci/db/PICTURES/CMS/322000/322067.1.png",
+       "width": 160,
+       "height": 136,
+       "caption": "Aiden Markram player page headshot cutout, 2021",
+       "longCaption": "Aiden Markram player page headshot cutout, 2021",
+       "credit": null,
+       "photographer": null,
+       "peerUrls": null
+      },
+      "countryTeamId": 3,
+      "playerRoleTypeIds": [
+       3
+      ],
+      "playingRoles": [
+       "middle-order batter"
+      ],
+      "headshotImage": {
+       "id": 322067,
+       "objectId": 1264436,
+       "slug": "aiden-markram-player-page-headshot-cutout-2021",
+       "url": "/lsci/db/PICTURES/CMS/322000/322067.png",
+       "width": 600,
+       "height": 436,
+       "caption": "Aiden Markram player page headshot cutout, 2021",
+       "longCaption": "Aiden Markram player page headshot cutout, 2021",
+       "credit": null,
+       "photographer": null,
+       "peerUrls": {
+        "FILM": null,
+        "WIDE": null,
+        "SQUARE": "/lsci/db/PICTURES/CMS/322000/322067.square.png"
+       }
+      }
+     },
+     "teamOdds": null
+    },
+    {
+     "team": {
+      "id": 6960,
+      "objectId": 1328786,
+      "scribeId": 1328786,
+      "slug": "mi-cape-town",
+      "name": "MI Cape Town",
+      "longName": "MI Cape Town",
+      "abbreviation": "MICT",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/344000/344076.png",
+      "isCountry": false,
+      "primaryColor": "#0860C4",
+      "image": {
+       "id": 344076,
+       "objectId": 1328816,
+       "slug": "mumbai-indians-cape-town-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/344000/344076.png",
+       "width": 500,
+       "height": 500,
+       "caption": "Mumbai Indians Cape Town team logo",
+       "longCaption": "Mumbai Indians Cape Town team logo",
+       "credit": "Mumbai Indians",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "isHome": false,
+     "isLive": false,
+     "score": null,
+     "scoreInfo": null,
+     "inningNumbers": [],
+     "points": 2,
+     "sidePlayers": 11,
+     "sideBatsmen": 11,
+     "sideFielders": 11,
+     "captain": {
+      "id": 79159,
+      "objectId": 793463,
+      "name": "Rashid Khan",
+      "longName": "Rashid Khan",
+      "mobileName": "Rashid Khan",
+      "indexName": "Rashid Khan",
+      "battingName": "Rashid Khan",
+      "fieldingName": "Rashid Khan",
+      "slug": "rashid-khan",
+      "imageUrl": "/lsci/db/PICTURES/CMS/383200/383228.1.png",
+      "headshotImageUrl": "/lsci/db/PICTURES/CMS/383200/383228.png",
+      "dateOfBirth": {
+       "year": 1998,
+       "month": 9,
+       "date": 20
+      },
+      "dateOfDeath": null,
+      "gender": "M",
+      "battingStyles": [
+       "rhb"
+      ],
+      "bowlingStyles": [
+       "lbg"
+      ],
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "longBowlingStyles": [
+       "legbreak googly"
+      ],
+      "image": {
+       "id": 383228,
+       "objectId": 1439520,
+       "slug": "rashid-khan-player-page-headshot-cutout-2024",
+       "url": "/lsci/db/PICTURES/CMS/383200/383228.1.png",
+       "width": 160,
+       "height": 136,
+       "caption": "Rashid Khan player page headshot cutout, 2024",
+       "longCaption": "Rashid Khan player page headshot cutout, 2024",
+       "credit": "Getty Images",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "countryTeamId": 40,
+      "playerRoleTypeIds": [
+       11
+      ],
+      "playingRoles": [
+       "bowling allrounder"
+      ],
+      "headshotImage": {
+       "id": 383228,
+       "objectId": 1439520,
+       "slug": "rashid-khan-player-page-headshot-cutout-2024",
+       "url": "/lsci/db/PICTURES/CMS/383200/383228.png",
+       "width": 600,
+       "height": 436,
+       "caption": "Rashid Khan player page headshot cutout, 2024",
+       "longCaption": "Rashid Khan player page headshot cutout, 2024",
+       "credit": "Getty Images",
+       "photographer": null,
+       "peerUrls": {
+        "FILM": null,
+        "WIDE": null,
+        "SQUARE": "/lsci/db/PICTURES/CMS/383200/383228.square.png"
+       }
+      }
+     },
+     "teamOdds": null
+    }
+   ],
+   "format": "T20",
+   "isSuperOver": false,
+   "actualDays": 1,
+   "scheduledDays": 1,
+   "hasFollowon": false,
+   "umpires": [
+    {
+     "team": {
+      "id": 3,
+      "objectId": 3,
+      "scribeId": 3,
+      "slug": "south-africa",
+      "name": "South Africa",
+      "longName": "South Africa",
+      "abbreviation": "SA",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/382700/382733.png",
+      "isCountry": true,
+      "primaryColor": "#ace411",
+      "image": {
+       "id": 382733,
+       "objectId": 1438445,
+       "slug": "south-africa-flag-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/382700/382733.png",
+       "width": 500,
+       "height": 500,
+       "caption": "South Africa flag team logo",
+       "longCaption": "South Africa flag team logo",
+       "credit": "Getty Images",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "player": {
+      "id": 4110,
+      "objectId": 47205,
+      "name": "DJ Smith",
+      "longName": "Dennis Smith",
+      "mobileName": "Smith",
+      "indexName": "Smith, DJ",
+      "battingName": "DJ Smith",
+      "fieldingName": "Smith",
+      "slug": "dennis-smith",
+      "imageUrl": null,
+      "headshotImageUrl": null,
+      "dateOfBirth": {
+       "year": 1971,
+       "month": 11,
+       "date": 26
+      },
+      "dateOfDeath": null,
+      "gender": "M",
+      "battingStyles": [
+       "rhb"
+      ],
+      "bowlingStyles": [],
+      "longBattingStyles": [
+       "right-hand bat"
+      ],
+      "longBowlingStyles": [],
+      "image": null,
+      "countryTeamId": 3,
+      "playerRoleTypeIds": [],
+      "playingRoles": [],
+      "headshotImage": null
+     }
+    },
+    {
+     "team": {
+      "id": 3,
+      "objectId": 3,
+      "scribeId": 3,
+      "slug": "south-africa",
+      "name": "South Africa",
+      "longName": "South Africa",
+      "abbreviation": "SA",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/382700/382733.png",
+      "isCountry": true,
+      "primaryColor": "#ace411",
+      "image": {
+       "id": 382733,
+       "objectId": 1438445,
+       "slug": "south-africa-flag-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/382700/382733.png",
+       "width": 500,
+       "height": 500,
+       "caption": "South Africa flag team logo",
+       "longCaption": "South Africa flag team logo",
+       "credit": "Getty Images",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "player": {
+      "id": 70273,
+      "objectId": 600493,
+      "name": "S Gasa",
+      "longName": "Siphelele Gasa",
+      "mobileName": "Gasa",
+      "indexName": "Gasa, S",
+      "battingName": "S Gasa",
+      "fieldingName": "Gasa",
+      "slug": "siphelele-gasa",
+      "imageUrl": null,
+      "headshotImageUrl": null,
+      "dateOfBirth": {
+       "year": 1984,
+       "month": 2,
+       "date": 29
+      },
+      "dateOfDeath": null,
+      "gender": "M",
+      "battingStyles": [],
+      "bowlingStyles": [],
+      "longBattingStyles": [],
+      "longBowlingStyles": [],
+      "image": null,
+      "countryTeamId": 3,
+      "playerRoleTypeIds": [],
+      "playingRoles": [],
+      "headshotImage": null
+     }
+    }
+   ],
+   "tvUmpires": [
+    {
+     "team": {
+      "id": 3,
+      "objectId": 3,
+      "scribeId": 3,
+      "slug": "south-africa",
+      "name": "South Africa",
+      "longName": "South Africa",
+      "abbreviation": "SA",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/382700/382733.png",
+      "isCountry": true,
+      "primaryColor": "#ace411",
+      "image": {
+       "id": 382733,
+       "objectId": 1438445,
+       "slug": "south-africa-flag-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/382700/382733.png",
+       "width": 500,
+       "height": 500,
+       "caption": "South Africa flag team logo",
+       "longCaption": "South Africa flag team logo",
+       "credit": "Getty Images",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "player": {
+      "id": 50268,
+      "objectId": 267070,
+      "name": "LB Gcuma",
+      "longName": "Lubabalo Gcuma",
+      "mobileName": "Gcuma",
+      "indexName": "Gcuma, LB",
+      "battingName": "LB Gcuma",
+      "fieldingName": "Gcuma",
+      "slug": "lubabalo-gcuma",
+      "imageUrl": null,
+      "headshotImageUrl": null,
+      "dateOfBirth": {
+       "year": 1976,
+       "month": 5,
+       "date": 13
+      },
+      "dateOfDeath": null,
+      "gender": "M",
+      "battingStyles": [],
+      "bowlingStyles": [],
+      "longBattingStyles": [],
+      "longBowlingStyles": [],
+      "image": null,
+      "countryTeamId": 3,
+      "playerRoleTypeIds": [],
+      "playingRoles": [],
+      "headshotImage": null
+     }
+    }
+   ],
+   "matchReferees": [
+    {
+     "team": {
+      "id": 3,
+      "objectId": 3,
+      "scribeId": 3,
+      "slug": "south-africa",
+      "name": "South Africa",
+      "longName": "South Africa",
+      "abbreviation": "SA",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/382700/382733.png",
+      "isCountry": true,
+      "primaryColor": "#ace411",
+      "image": {
+       "id": 382733,
+       "objectId": 1438445,
+       "slug": "south-africa-flag-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/382700/382733.png",
+       "width": 500,
+       "height": 500,
+       "caption": "South Africa flag team logo",
+       "longCaption": "South Africa flag team logo",
+       "credit": "Getty Images",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "player": {
+      "id": 48101,
+      "objectId": 46941,
+      "name": "GH Pienaar",
+      "longName": "Gerrie Pienaar",
+      "mobileName": "Pienaar",
+      "indexName": "Pienaar, GH",
+      "battingName": "GH Pienaar",
+      "fieldingName": "Pienaar",
+      "slug": "gerrie-pienaar",
+      "imageUrl": null,
+      "headshotImageUrl": null,
+      "dateOfBirth": {
+       "year": 1959,
+       "month": 4,
+       "date": 28
+      },
+      "dateOfDeath": null,
+      "gender": "M",
+      "battingStyles": [],
+      "bowlingStyles": [],
+      "longBattingStyles": [],
+      "longBowlingStyles": [],
+      "image": null,
+      "countryTeamId": 3,
+      "playerRoleTypeIds": [],
+      "playingRoles": [],
+      "headshotImage": null
+     }
+    }
+   ]
+  },
+  "content": {
+   "matchPlayers": {
+    "teamPlayers": [
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 6989,
+       "objectId": 1335272,
+       "scribeId": 1335272,
+       "slug": "durban-s-super-giants",
+       "name": "Super Giants",
+       "longName": "Durban's Super Giants",
+       "abbreviation": "DSG",
+       "unofficialName": "",
+       "imageUrl": "/lsci/db/PICTURES/CMS/348900/348948.png",
+       "isCountry": false,
+       "primaryColor": null,
+       "image": {
+        "id": 348948,
+        "objectId": 1343978,
+        "slug": "durban-super-giants-team-logo",
+        "url": "/lsci/db/PICTURES/CMS/348900/348948.png",
+        "width": 500,
+        "height": 500,
+        "caption": "Durban Super Giants team logo",
+        "longCaption": "Durban Super Giants team logo",
+        "credit": "SA20",
+        "photographer": null,
+        "peerUrls": null
+       },
+       "country": {
+        "id": 3,
+        "objectId": 3,
+        "name": "South Africa",
+        "shortName": "South Africa",
+        "abbreviation": "SA",
+        "slug": "south-africa"
+       }
+      },
+      "players": [
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 58403,
+         "objectId": 379140,
+         "name": "DP Conway",
+         "longName": "Devon Conway",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 7,
+          "date": 8
+         },
+         "battingStyles": [
+          "lhb"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 51088,
+         "objectId": 277906,
+         "name": "KS Williamson",
+         "longName": "Kane Williamson",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1990,
+          "month": 8,
+          "date": 8
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 53271,
+         "objectId": 308967,
+         "name": "JC Buttler",
+         "longName": "Jos Buttler",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1990,
+          "month": 9,
+          "date": 8
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": []
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "C",
+        "player": {
+         "id": 70277,
+         "objectId": 600498,
+         "name": "AK Markram",
+         "longName": "Aiden Markram",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1994,
+          "month": 10,
+          "date": 4
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "WK",
+        "player": {
+         "id": 61634,
+         "objectId": 436757,
+         "name": "H Klaasen",
+         "longName": "Heinrich Klaasen",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 7,
+          "date": 30
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 70518,
+         "objectId": 605681,
+         "name": "E Jones",
+         "longName": "Evan Jones",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1996,
+          "month": 8,
+          "date": 5
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 48777,
+         "objectId": 221140,
+         "name": "D Wiese",
+         "longName": "David Wiese",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1985,
+          "month": 5,
+          "date": 18
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 74505,
+         "objectId": 698343,
+         "name": "E Bosch",
+         "longName": "Eathan Bosch",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1998,
+          "month": 4,
+          "date": 27
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rf"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 61484,
+         "objectId": 432960,
+         "name": "SR Harmer",
+         "longName": "Simon Harmer",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 2,
+          "date": 10
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 111116,
+         "objectId": 1294342,
+         "name": "KT Maphaka",
+         "longName": "Kwena Maphaka",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 2006,
+          "month": 4,
+          "date": 8
+         },
+         "battingStyles": [
+          "lhb"
+         ],
+         "bowlingStyles": [
+          "lf"
+         ],
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "longBowlingStyles": [
+          "left-arm fast"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 105215,
+         "objectId": 1182529,
+         "name": "Noor Ahmad",
+         "longName": "Noor Ahmad",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 2005,
+          "month": 1,
+          "date": 3
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "lws"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "left-arm wrist-spin"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     },
+     {
+      "type": "PLAYING",
+      "team": {
+       "id": 6960,
+       "objectId": 1328786,
+       "scribeId": 1328786,
+       "slug": "mi-cape-town",
+       "name": "MI Cape Town",
+       "longName": "MI Cape Town",
+       "abbreviation": "MICT",
+       "unofficialName": "",
+       "imageUrl": "/lsci/db/PICTURES/CMS/344000/344076.png",
+       "isCountry": false,
+       "primaryColor": null,
+       "image": {
+        "id": 344076,
+        "objectId": 1328816,
+        "slug": "mumbai-indians-cape-town-team-logo",
+        "url": "/lsci/db/PICTURES/CMS/344000/344076.png",
+        "width": 500,
+        "height": 500,
+        "caption": "Mumbai Indians Cape Town team logo",
+        "longCaption": "Mumbai Indians Cape Town team logo",
+        "credit": "Mumbai Indians",
+        "photographer": null,
+        "peerUrls": null
+       },
+       "country": {
+        "id": 3,
+        "objectId": 3,
+        "name": "South Africa",
+        "shortName": "South Africa",
+        "abbreviation": "SA",
+        "slug": "south-africa"
+       }
+      },
+      "players": [
+       {
+        "playerRoleType": "WK",
+        "player": {
+         "id": 70498,
+         "objectId": 605661,
+         "name": "RD Rickelton",
+         "longName": "Ryan Rickelton",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1996,
+          "month": 7,
+          "date": 11
+         },
+         "battingStyles": [
+          "lhb"
+         ],
+         "bowlingStyles": [],
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "longBowlingStyles": []
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 55398,
+         "objectId": 337790,
+         "name": "HE van der Dussen",
+         "longName": "Rassie van der Dussen",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 2,
+          "date": 7
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "lb"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "legbreak"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 50416,
+         "objectId": 269280,
+         "name": "RR Hendricks",
+         "longName": "Reeza Hendricks",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 8,
+          "date": 14
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 64530,
+         "objectId": 498582,
+         "name": "JF Smith",
+         "longName": "Jason Smith",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1994,
+          "month": 10,
+          "date": 11
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 70405,
+         "objectId": 604302,
+         "name": "N Pooran",
+         "longName": "Nicholas Pooran",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1995,
+          "month": 10,
+          "date": 2
+         },
+         "battingStyles": [
+          "lhb"
+         ],
+         "bowlingStyles": [
+          "ob"
+         ],
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm offbreak"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 54430,
+         "objectId": 327830,
+         "name": "D Pretorius",
+         "longName": "Dwaine Pretorius",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 3,
+          "date": 29
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rmf"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium-fast"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 63642,
+         "objectId": 481875,
+         "name": "GF Linde",
+         "longName": "George Linde",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1991,
+          "month": 12,
+          "date": 4
+         },
+         "battingStyles": [
+          "lhb"
+         ],
+         "bowlingStyles": [
+          "sla"
+         ],
+         "longBattingStyles": [
+          "left-hand bat"
+         ],
+         "longBowlingStyles": [
+          "slow left-arm orthodox"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 69308,
+         "objectId": 594322,
+         "name": "C Bosch",
+         "longName": "Corbin Bosch",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1994,
+          "month": 9,
+          "date": 10
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rfm"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm fast-medium"
+         ]
+        },
+        "isOverseas": false,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 79163,
+         "objectId": 793467,
+         "name": "Karim Janat",
+         "longName": "Karim Janat",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1998,
+          "month": 8,
+          "date": 11
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "rm"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "right-arm medium"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "C",
+        "player": {
+         "id": 79159,
+         "objectId": 793463,
+         "name": "Rashid Khan",
+         "longName": "Rashid Khan",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1998,
+          "month": 9,
+          "date": 20
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "lbg"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "legbreak googly"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       },
+       {
+        "playerRoleType": "P",
+        "player": {
+         "id": 51092,
+         "objectId": 277912,
+         "name": "TA Boult",
+         "longName": "Trent Boult",
+         "gender": "M",
+         "dateOfBirth": {
+          "year": 1989,
+          "month": 7,
+          "date": 22
+         },
+         "battingStyles": [
+          "rhb"
+         ],
+         "bowlingStyles": [
+          "lfm"
+         ],
+         "longBattingStyles": [
+          "right-hand bat"
+         ],
+         "longBowlingStyles": [
+          "left-arm fast-medium"
+         ]
+        },
+        "isOverseas": true,
+        "isWithdrawn": false,
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   "innings": [
+    {
+     "inningNumber": 1,
+     "isCurrent": true,
+     "team": {
+      "id": 6989,
+      "objectId": 1335272,
+      "scribeId": 1335272,
+      "slug": "durban-s-super-giants",
+      "name": "Super Giants",
+      "longName": "Durban's Super Giants",
+      "abbreviation": "DSG",
+      "unofficialName": "",
+      "imageUrl": "/lsci/db/PICTURES/CMS/348900/348948.png",
+      "isCountry": false,
+      "primaryColor": null,
+      "image": {
+       "id": 348948,
+       "objectId": 1343978,
+       "slug": "durban-super-giants-team-logo",
+       "url": "/lsci/db/PICTURES/CMS/348900/348948.png",
+       "width": 500,
+       "height": 500,
+       "caption": "Durban Super Giants team logo",
+       "longCaption": "Durban Super Giants team logo",
+       "credit": "SA20",
+       "photographer": null,
+       "peerUrls": null
+      },
+      "country": {
+       "id": 3,
+       "objectId": 3,
+       "name": "South Africa",
+       "shortName": "South Africa",
+       "abbreviation": "SA",
+       "slug": "south-africa"
+      }
+     },
+     "isBatted": true,
+     "runs": 37,
+     "wickets": 0,
+     "lead": 37,
+     "target": 0,
+     "overs": 4,
+     "balls": 24,
+     "totalOvers": 20,
+     "totalBalls": 120,
+     "minutes": null,
+     "extras": 1,
+     "byes": 0,
+     "legbyes": 0,
+     "wides": 1,
+     "noballs": 0,
+     "penalties": 0,
+     "event": null,
+     "ballsPerOver": 6,
+     "fours": 3,
+     "sixes": 2,
+     "inningBatsmen": [
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 58403,
+        "objectId": 379140,
+        "name": "DP Conway",
+        "longName": "Devon Conway",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1991,
+         "month": 7,
+         "date": 8
+        },
+        "battingStyles": [
+         "lhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "left-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "battedType": "yes",
+       "runs": 24,
+       "balls": 13,
+       "minutes": null,
+       "fours": 1,
+       "sixes": 2,
+       "strikerate": 184.61,
+       "isOut": false,
+       "dismissalType": 12,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": {
+        "short": "not out",
+        "long": "not out ",
+        "commentary": "Devon Conway not out 24 (13b 1x4 2x6) SR: 184.61",
+        "fielderText": null,
+        "bowlerText": null
+       },
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 51088,
+        "objectId": 277906,
+        "name": "KS Williamson",
+        "longName": "Kane Williamson",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1990,
+         "month": 8,
+         "date": 8
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "battedType": "yes",
+       "runs": 12,
+       "balls": 11,
+       "minutes": null,
+       "fours": 2,
+       "sixes": 0,
+       "strikerate": 109.09,
+       "isOut": false,
+       "dismissalType": 12,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": {
+        "short": "not out",
+        "long": "not out ",
+        "commentary": "Kane Williamson not out 12 (11b 2x4 0x6) SR: 109.09",
+        "fielderText": null,
+        "bowlerText": null
+       },
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 53271,
+        "objectId": 308967,
+        "name": "JC Buttler",
+        "longName": "Jos Buttler",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1990,
+         "month": 9,
+         "date": 8
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": []
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "C",
+       "player": {
+        "id": 70277,
+        "objectId": 600498,
+        "name": "AK Markram",
+        "longName": "Aiden Markram",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1994,
+         "month": 10,
+         "date": 4
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "WK",
+       "player": {
+        "id": 61634,
+        "objectId": 436757,
+        "name": "H Klaasen",
+        "longName": "Heinrich Klaasen",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1991,
+         "month": 7,
+         "date": 30
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 70518,
+        "objectId": 605681,
+        "name": "E Jones",
+        "longName": "Evan Jones",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1996,
+         "month": 8,
+         "date": 5
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rmf"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium-fast"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 48777,
+        "objectId": 221140,
+        "name": "D Wiese",
+        "longName": "David Wiese",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1985,
+         "month": 5,
+         "date": 18
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rmf"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium-fast"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 74505,
+        "objectId": 698343,
+        "name": "E Bosch",
+        "longName": "Eathan Bosch",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1998,
+         "month": 4,
+         "date": 27
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rf"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm fast"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 61484,
+        "objectId": 432960,
+        "name": "SR Harmer",
+        "longName": "Simon Harmer",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1989,
+         "month": 2,
+         "date": 10
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 111116,
+        "objectId": 1294342,
+        "name": "KT Maphaka",
+        "longName": "Kwena Maphaka",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 2006,
+         "month": 4,
+         "date": 8
+        },
+        "battingStyles": [
+         "lhb"
+        ],
+        "bowlingStyles": [
+         "lf"
+        ],
+        "longBattingStyles": [
+         "left-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm fast"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      },
+      {
+       "playerRoleType": "P",
+       "player": {
+        "id": 105215,
+        "objectId": 1182529,
+        "name": "Noor Ahmad",
+        "longName": "Noor Ahmad",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 2005,
+         "month": 1,
+         "date": 3
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "lws"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm wrist-spin"
+        ]
+       },
+       "battedType": "DNB",
+       "runs": null,
+       "balls": null,
+       "minutes": null,
+       "fours": null,
+       "sixes": null,
+       "strikerate": null,
+       "isOut": false,
+       "dismissalType": null,
+       "dismissalBatsman": null,
+       "dismissalBowler": null,
+       "dismissalFielders": null,
+       "dismissalText": null,
+       "dismissalComment": null,
+       "fowOrder": null,
+       "fowWicketNum": null,
+       "fowRuns": null,
+       "fowBalls": null,
+       "fowOvers": null,
+       "fowOverNumber": null,
+       "ballOversActual": null,
+       "ballOversUnique": null,
+       "ballTotalRuns": null,
+       "ballBatsmanRuns": null
+      }
+     ],
+     "inningBowlers": [
+      {
+       "player": {
+        "id": 51092,
+        "objectId": 277912,
+        "name": "TA Boult",
+        "longName": "Trent Boult",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1989,
+         "month": 7,
+         "date": 22
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "lfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm fast-medium"
+        ]
+       },
+       "bowledType": "yes",
+       "overs": 2,
+       "balls": 12,
+       "maidens": 0,
+       "conceded": 22,
+       "wickets": 0,
+       "economy": 11,
+       "runsPerBall": 1.83,
+       "dots": 5,
+       "fours": 1,
+       "sixes": 2,
+       "wides": 1,
+       "noballs": 0,
+       "inningWickets": []
+      },
+      {
+       "player": {
+        "id": 79163,
+        "objectId": 793467,
+        "name": "Karim Janat",
+        "longName": "Karim Janat",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1998,
+         "month": 8,
+         "date": 11
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "bowledType": "yes",
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 10,
+       "wickets": 0,
+       "economy": 10,
+       "runsPerBall": 1.66,
+       "dots": 2,
+       "fours": 2,
+       "sixes": 0,
+       "wides": 0,
+       "noballs": 0,
+       "inningWickets": []
+      },
+      {
+       "player": {
+        "id": 69308,
+        "objectId": 594322,
+        "name": "C Bosch",
+        "longName": "Corbin Bosch",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1994,
+         "month": 9,
+         "date": 10
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm fast-medium"
+        ]
+       },
+       "bowledType": "yes",
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 5,
+       "wickets": 0,
+       "economy": 5,
+       "runsPerBall": 0.83,
+       "dots": 1,
+       "fours": 0,
+       "sixes": 0,
+       "wides": 0,
+       "noballs": 0,
+       "inningWickets": []
+      }
+     ],
+     "inningFallOfWickets": []
+    }
+   ],
+   "superOverInnings": [],
+   "matchPlayerAwards": [],
+   "supportInfo": {
+    "playersOfTheMatch": null,
+    "playersOfTheSeries": null
+   }
+  }
+ },
+ "commentary": {
+  "1": [
+   {
+    "_uid": 53685787,
+    "id": 53685787,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 4.01,
+    "oversActual": 4.1,
+    "overNumber": 5,
+    "ballNumber": 1,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 0,
+    "wagonY": 0,
+    "wagonZone": 0,
+    "pitchLine": null,
+    "pitchLength": null,
+    "shotType": "LEFT_ALONE",
+    "shotControl": null,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 38,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344529,
+    "id": 51344529,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 3.06,
+    "oversActual": 3.6,
+    "overNumber": 4,
+    "ballNumber": 6,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 73,
+    "wagonY": 75,
+    "wagonZone": 7,
+    "pitchLine": "DOWN_LEG",
+    "pitchLength": "FULL",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 69308,
+    "outPlayerId": null,
+    "totalInningRuns": 37,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {
+     "overEndBatsmen": [
+      {
+       "player": {
+        "id": 58403,
+        "objectId": 379140,
+        "name": "DP Conway",
+        "longName": "Devon Conway",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1991,
+         "month": 7,
+         "date": 8
+        },
+        "battingStyles": [
+         "lhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "left-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "runs": 24,
+       "balls": 13,
+       "fours": 1,
+       "sixes": 2
+      },
+      {
+       "player": {
+        "id": 51088,
+        "objectId": 277906,
+        "name": "KS Williamson",
+        "longName": "Kane Williamson",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1990,
+         "month": 8,
+         "date": 8
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "runs": 12,
+       "balls": 11,
+       "fours": 2,
+       "sixes": 0
+      }
+     ],
+     "overEndBowlers": [
+      {
+       "player": {
+        "id": 69308,
+        "objectId": 594322,
+        "name": "C Bosch",
+        "longName": "Corbin Bosch",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1994,
+         "month": 9,
+         "date": 10
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm fast-medium"
+        ]
+       },
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 5,
+       "wickets": 0,
+       "currentType": 1
+      },
+      {
+       "player": {
+        "id": 51092,
+        "objectId": 277912,
+        "name": "TA Boult",
+        "longName": "Trent Boult",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1989,
+         "month": 7,
+         "date": 22
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "lfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm fast-medium"
+        ]
+       },
+       "overs": 2,
+       "balls": 12,
+       "maidens": 0,
+       "conceded": 22,
+       "wickets": 0,
+       "currentType": 2
+      }
+     ]
+    }
+   },
+   {
+    "_uid": 51344527,
+    "id": 51344527,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 3.05,
+    "oversActual": 3.5,
+    "overNumber": 4,
+    "ballNumber": 5,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 271,
+    "wagonY": 111,
+    "wagonZone": 2,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "PULL",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 69308,
+    "outPlayerId": null,
+    "totalInningRuns": 36,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344525,
+    "id": 51344525,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 3.04,
+    "oversActual": 3.4,
+    "overNumber": 4,
+    "ballNumber": 4,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 158,
+    "wagonY": 194,
+    "wagonZone": 5,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DAB",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 69308,
+    "outPlayerId": null,
+    "totalInningRuns": 35,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344523,
+    "id": 51344523,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 3.03,
+    "oversActual": 3.3,
+    "overNumber": 4,
+    "ballNumber": 3,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 255,
+    "wagonY": 67,
+    "wagonZone": 1,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "CUT_SHOT",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 69308,
+    "outPlayerId": null,
+    "totalInningRuns": 35,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344522,
+    "id": 51344522,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 3.02,
+    "oversActual": 3.2,
+    "overNumber": 4,
+    "ballNumber": 2,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 142,
+    "wagonY": 122,
+    "wagonZone": 8,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DAB",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 69308,
+    "outPlayerId": null,
+    "totalInningRuns": 34,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344520,
+    "id": 51344520,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 3.01,
+    "oversActual": 3.1,
+    "overNumber": 4,
+    "ballNumber": 1,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 67,
+    "wagonY": 78,
+    "wagonZone": 7,
+    "pitchLine": "DOWN_LEG",
+    "pitchLength": "FULL",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 69308,
+    "outPlayerId": null,
+    "totalInningRuns": 33,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344517,
+    "id": 51344517,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.07,
+    "oversActual": 2.6,
+    "overNumber": 3,
+    "ballNumber": 7,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 119,
+    "wagonY": 139,
+    "wagonZone": 7,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "DAB",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 32,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {
+     "overEndBatsmen": [
+      {
+       "player": {
+        "id": 51088,
+        "objectId": 277906,
+        "name": "KS Williamson",
+        "longName": "Kane Williamson",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1990,
+         "month": 8,
+         "date": 8
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "runs": 10,
+       "balls": 8,
+       "fours": 2,
+       "sixes": 0
+      },
+      {
+       "player": {
+        "id": 58403,
+        "objectId": 379140,
+        "name": "DP Conway",
+        "longName": "Devon Conway",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1991,
+         "month": 7,
+         "date": 8
+        },
+        "battingStyles": [
+         "lhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "left-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "runs": 21,
+       "balls": 10,
+       "fours": 1,
+       "sixes": 2
+      }
+     ],
+     "overEndBowlers": [
+      {
+       "player": {
+        "id": 51092,
+        "objectId": 277912,
+        "name": "TA Boult",
+        "longName": "Trent Boult",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1989,
+         "month": 7,
+         "date": 22
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "lfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm fast-medium"
+        ]
+       },
+       "overs": 2,
+       "balls": 12,
+       "maidens": 0,
+       "conceded": 22,
+       "wickets": 0,
+       "currentType": 1
+      },
+      {
+       "player": {
+        "id": 79163,
+        "objectId": 793467,
+        "name": "Karim Janat",
+        "longName": "Karim Janat",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1998,
+         "month": 8,
+         "date": 11
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 10,
+       "wickets": 0,
+       "currentType": 2
+      }
+     ]
+    }
+   },
+   {
+    "_uid": 51344515,
+    "id": 51344515,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.06,
+    "oversActual": 2.5,
+    "overNumber": 3,
+    "ballNumber": 6,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 203,
+    "wagonY": 188,
+    "wagonZone": 3,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DAB",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 32,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344513,
+    "id": 51344513,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.05,
+    "oversActual": 2.4,
+    "overNumber": 3,
+    "ballNumber": 5,
+    "totalRuns": 4,
+    "batsmanRuns": 4,
+    "isFour": true,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 111,
+    "wagonY": 21,
+    "wagonZone": 8,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 31,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344511,
+    "id": 51344511,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.04,
+    "oversActual": 2.4,
+    "overNumber": 3,
+    "ballNumber": 4,
+    "totalRuns": 1,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 1,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 0,
+    "wagonY": 0,
+    "wagonZone": 0,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT",
+    "shotType": "RAMP",
+    "shotControl": 2,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 27,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344509,
+    "id": 51344509,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.03,
+    "oversActual": 2.3,
+    "overNumber": 3,
+    "ballNumber": 3,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 234,
+    "wagonY": 127,
+    "wagonZone": 2,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "CUT_SHOT",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 26,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344507,
+    "id": 51344507,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.02,
+    "oversActual": 2.2,
+    "overNumber": 3,
+    "ballNumber": 2,
+    "totalRuns": 2,
+    "batsmanRuns": 2,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 75,
+    "wagonY": 224,
+    "wagonZone": 6,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 26,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344505,
+    "id": 51344505,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 2.01,
+    "oversActual": 2.1,
+    "overNumber": 3,
+    "ballNumber": 1,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 218,
+    "wagonY": 205,
+    "wagonZone": 4,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DEFENDED",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 24,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344502,
+    "id": 51344502,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 1.06,
+    "oversActual": 1.6,
+    "overNumber": 2,
+    "ballNumber": 6,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 217,
+    "wagonY": 196,
+    "wagonZone": 3,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DEFENDED",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 79163,
+    "outPlayerId": null,
+    "totalInningRuns": 24,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {
+     "overEndBatsmen": [
+      {
+       "player": {
+        "id": 51088,
+        "objectId": 277906,
+        "name": "KS Williamson",
+        "longName": "Kane Williamson",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1990,
+         "month": 8,
+         "date": 8
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "runs": 10,
+       "balls": 7,
+       "fours": 2,
+       "sixes": 0
+      },
+      {
+       "player": {
+        "id": 58403,
+        "objectId": 379140,
+        "name": "DP Conway",
+        "longName": "Devon Conway",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1991,
+         "month": 7,
+         "date": 8
+        },
+        "battingStyles": [
+         "lhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "left-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "runs": 14,
+       "balls": 5,
+       "fours": 0,
+       "sixes": 2
+      }
+     ],
+     "overEndBowlers": [
+      {
+       "player": {
+        "id": 79163,
+        "objectId": 793467,
+        "name": "Karim Janat",
+        "longName": "Karim Janat",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1998,
+         "month": 8,
+         "date": 11
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 10,
+       "wickets": 0,
+       "currentType": 1
+      },
+      {
+       "player": {
+        "id": 51092,
+        "objectId": 277912,
+        "name": "TA Boult",
+        "longName": "Trent Boult",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1989,
+         "month": 7,
+         "date": 22
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "lfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm fast-medium"
+        ]
+       },
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 14,
+       "wickets": 0,
+       "currentType": 2
+      }
+     ]
+    }
+   },
+   {
+    "_uid": 51344500,
+    "id": 51344500,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 1.05,
+    "oversActual": 1.5,
+    "overNumber": 2,
+    "ballNumber": 5,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 215,
+    "wagonY": 155,
+    "wagonZone": 2,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DAB",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 79163,
+    "outPlayerId": null,
+    "totalInningRuns": 24,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344498,
+    "id": 51344498,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 1.04,
+    "oversActual": 1.4,
+    "overNumber": 2,
+    "ballNumber": 4,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 82,
+    "wagonY": 77,
+    "wagonZone": 7,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "CUT_SHOT",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 79163,
+    "outPlayerId": null,
+    "totalInningRuns": 23,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344496,
+    "id": 51344496,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 1.03,
+    "oversActual": 1.3,
+    "overNumber": 2,
+    "ballNumber": 3,
+    "totalRuns": 4,
+    "batsmanRuns": 4,
+    "isFour": true,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 97,
+    "wagonY": 24,
+    "wagonZone": 8,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "UPPER_CUT",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 79163,
+    "outPlayerId": null,
+    "totalInningRuns": 22,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344494,
+    "id": 51344494,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 1.02,
+    "oversActual": 1.2,
+    "overNumber": 2,
+    "ballNumber": 2,
+    "totalRuns": 4,
+    "batsmanRuns": 4,
+    "isFour": true,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 8,
+    "wagonY": 239,
+    "wagonZone": 6,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "COVER_DRIVE",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 79163,
+    "outPlayerId": null,
+    "totalInningRuns": 18,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344492,
+    "id": 51344492,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 1.01,
+    "oversActual": 1.1,
+    "overNumber": 2,
+    "ballNumber": 1,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 163,
+    "wagonY": 249,
+    "wagonZone": 5,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "PUSH",
+    "shotControl": 2,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 79163,
+    "outPlayerId": null,
+    "totalInningRuns": 14,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344489,
+    "id": 51344489,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 0.06,
+    "oversActual": 0.6,
+    "overNumber": 1,
+    "ballNumber": 6,
+    "totalRuns": 6,
+    "batsmanRuns": 6,
+    "isFour": false,
+    "isSix": true,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 11,
+    "wagonY": 248,
+    "wagonZone": 6,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 14,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {
+     "overEndBatsmen": [
+      {
+       "player": {
+        "id": 58403,
+        "objectId": 379140,
+        "name": "DP Conway",
+        "longName": "Devon Conway",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1991,
+         "month": 7,
+         "date": 8
+        },
+        "battingStyles": [
+         "lhb"
+        ],
+        "bowlingStyles": [
+         "rm"
+        ],
+        "longBattingStyles": [
+         "left-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm medium"
+        ]
+       },
+       "runs": 13,
+       "balls": 4,
+       "fours": 0,
+       "sixes": 2
+      },
+      {
+       "player": {
+        "id": 51088,
+        "objectId": 277906,
+        "name": "KS Williamson",
+        "longName": "Kane Williamson",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1990,
+         "month": 8,
+         "date": 8
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "ob"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "right-arm offbreak"
+        ]
+       },
+       "runs": 1,
+       "balls": 2,
+       "fours": 0,
+       "sixes": 0
+      }
+     ],
+     "overEndBowlers": [
+      {
+       "player": {
+        "id": 51092,
+        "objectId": 277912,
+        "name": "TA Boult",
+        "longName": "Trent Boult",
+        "gender": "M",
+        "dateOfBirth": {
+         "year": 1989,
+         "month": 7,
+         "date": 22
+        },
+        "battingStyles": [
+         "rhb"
+        ],
+        "bowlingStyles": [
+         "lfm"
+        ],
+        "longBattingStyles": [
+         "right-hand bat"
+        ],
+        "longBowlingStyles": [
+         "left-arm fast-medium"
+        ]
+       },
+       "overs": 1,
+       "balls": 6,
+       "maidens": 0,
+       "conceded": 14,
+       "wickets": 0,
+       "currentType": 1
+      }
+     ]
+    }
+   },
+   {
+    "_uid": 51344488,
+    "id": 51344488,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 0.05,
+    "oversActual": 0.5,
+    "overNumber": 1,
+    "ballNumber": 5,
+    "totalRuns": 6,
+    "batsmanRuns": 6,
+    "isFour": false,
+    "isSix": true,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 363,
+    "wagonY": 192,
+    "wagonZone": 3,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "COVER_DRIVE",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 8,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344486,
+    "id": 51344486,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 0.04,
+    "oversActual": 0.4,
+    "overNumber": 1,
+    "ballNumber": 4,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 219,
+    "wagonY": 140,
+    "wagonZone": 2,
+    "pitchLine": "OUTSIDE_OFFSTUMP",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "DAB",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 2,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344484,
+    "id": 51344484,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 0.03,
+    "oversActual": 0.3,
+    "overNumber": 1,
+    "ballNumber": 3,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 238,
+    "wagonY": 200,
+    "wagonZone": 3,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "GOOD_LENGTH",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 2,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344482,
+    "id": 51344482,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 0.02,
+    "oversActual": 0.2,
+    "overNumber": 1,
+    "ballNumber": 2,
+    "totalRuns": 0,
+    "batsmanRuns": 0,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 0,
+    "wagonY": 0,
+    "wagonZone": 0,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "SHORT_OF_A_GOOD_LENGTH",
+    "shotType": "DEFENDED",
+    "shotControl": 2,
+    "batsmanPlayerId": 51088,
+    "nonStrikerPlayerId": 58403,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 1,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   },
+   {
+    "_uid": 51344480,
+    "id": 51344480,
+    "inningNumber": 1,
+    "ballsActual": null,
+    "ballsUnique": null,
+    "oversUnique": 0.01,
+    "oversActual": 0.1,
+    "overNumber": 1,
+    "ballNumber": 1,
+    "totalRuns": 1,
+    "batsmanRuns": 1,
+    "isFour": false,
+    "isSix": false,
+    "isWicket": false,
+    "dismissalType": null,
+    "byes": 0,
+    "legbyes": 0,
+    "wides": 0,
+    "noballs": 0,
+    "penalties": 0,
+    "wagonX": 81,
+    "wagonY": 122,
+    "wagonZone": 7,
+    "pitchLine": "ON_THE_STUMPS",
+    "pitchLength": "FULL",
+    "shotType": "FLICK",
+    "shotControl": 1,
+    "batsmanPlayerId": 58403,
+    "nonStrikerPlayerId": 51088,
+    "bowlerPlayerId": 51092,
+    "outPlayerId": null,
+    "totalInningRuns": 1,
+    "totalInningWickets": 0,
+    "dismissalText": null,
+    "events": [],
+    "over": {}
+   }
+  ]
+ }
+}
