@@ -99,7 +99,219 @@
           ]
         },
         "day_night": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "day",
+            "day/night",
+            null
+          ],
+          "description": "Day/night state mapped from match.floodlit: day stays day, night and daynight become day/night, absent or unrecognised is null."
+        },
+        "floodlit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Raw source match.floodlit value (day, night, daynight); null when absent."
+        },
+        "officials": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Match officials from match.umpires, tvUmpires, matchReferees and reserveUmpires; null when the source carries no official lists.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "umpire",
+                  "tv_umpire",
+                  "match_referee",
+                  "reserve_umpire"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "espn_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "source_internal_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "country_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "debut_players": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Debut entries from match.debutPlayers resolved to registered players; null when the raw field is absent.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "player_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^espn_[0-9]+$"
+              },
+              "espn_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "team": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "class_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "series_match_number": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Match number within the series from supportInfo.matchSeriesResult.matchNumber; null when absent or zero (not applicable)."
+        },
+        "series_total_matches": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Series length from supportInfo.matchSeriesResult.totalNumberOfMatches; null when absent or zero."
+        },
+        "series_result": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Raw series result codes and counts from supportInfo.matchSeriesResult; numeric codes are preserved without label mapping.",
+          "properties": {
+            "lead_team_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "lead_team_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lead_type": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "lead_how_won": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "result_type": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "matches_won_by_lead_team": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "matches_won_by_loser_team": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "abandoned_matches": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "cancelled_matches": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "is_lead_abandoned": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "is_lead_cancelled": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "group_title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "rain_rule_type": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Raw statusTextLangData.rainRuleType code; null when absent."
         },
         "match_stage": {
           "type": [
@@ -527,6 +739,14 @@
             "integer",
             "null"
           ]
+        },
+        "win_by_balls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Structured statusTextLangData.wonByBalls when positive; null when absent or zero."
         },
         "result": {
           "type": [
@@ -1392,6 +1612,20 @@
               "string",
               "null"
             ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source playingRoles value from content.matchPlayers; null when absent or conflicting."
+          },
+          "is_overseas": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Source isOverseas flag from content.matchPlayers; null when absent or conflicting."
           },
           "date_of_birth": {
             "type": [

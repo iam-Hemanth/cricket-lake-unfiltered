@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 
-from src import hundred, classification, source_facts
+from src import hundred, classification, source_facts, match_meta
 from src.stage import (
     derive_player_of_match,
     derive_player_of_series,
@@ -695,7 +695,6 @@ def construct_match_v3(
             "venue_country": venue_country,
             "city": city,
             "gender": "male",
-            "day_night": "day/night" if match_info.get("dayNight") else "day",
             **derive_stage(match_info),
             **derive_player_of_match(content),
             **derive_player_of_series(content),
@@ -732,4 +731,5 @@ def construct_match_v3(
         "innings": enriched_innings
     }
 
+    match_meta.apply_match_meta(match_v3, match_info, content, id_map, players)
     return match_v3, None
