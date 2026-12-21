@@ -318,7 +318,11 @@ def phase_context(format_bucket, playing_format, allocated_balls, powerplay_ball
     """The legal-ball clock context for non-Hundred delivery phases."""
     if playing_format == "multi_day":
         return {"mode": "neutral"}
-    if format_bucket not in LIMITED_OVERS_BUCKETS or powerplay_balls is None:
+    # Outside the four Q6 limited-overs buckets keep the old fixed-overs
+    # fallback value (`neutral`); only their metadata stays unknown.
+    if format_bucket not in LIMITED_OVERS_BUCKETS:
+        return {"mode": "neutral"}
+    if powerplay_balls is None:
         return {"mode": "unknown"}
     allocation = allocated_balls if allocated_balls else FORMAT_FULL_QUOTA[format_bucket]
     # Keep the current full-innings split: T20 death starts after 15 of 20

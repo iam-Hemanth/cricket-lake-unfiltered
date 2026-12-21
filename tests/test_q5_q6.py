@@ -307,6 +307,24 @@ class Q6NegativeAndContractTests(unittest.TestCase):
     def test_parser_version_bumped(self):
         self.assertEqual(PARSER_VERSION, "3.5.0-unified")
 
+    def test_other_limited_overs_buckets_keep_neutral_phase_with_unknown_metadata(self):
+        raw = details()
+        raw["match"].update(
+            format="T20", generalClassId=13, internationalClassId=None,
+            series={"name": "Other T20 league", "season": "2023"},
+        )
+        raw["content"]["innings"][0].update(
+            runs=0, wickets=0, balls=1, penalties=0, wides=0, noballs=0,
+            byes=0, legbyes=0,
+        )
+        result = build_match("q6-other-t20", raw, {1: [ball()]}, References())
+        self.assertTrue(result.ok, result.error)
+        self.assertEqual(result.match["meta"]["format_bucket"], "OtherT20")
+        inn = result.match["innings"][0]
+        self.assertIsNone(inn["powerplay_balls"])
+        self.assertEqual(inn["phase_basis"], "unknown")
+        self.assertEqual({d["phase"] for d in _deliveries(inn)}, {"neutral"})
+
 
 if __name__ == "__main__":
     unittest.main()
