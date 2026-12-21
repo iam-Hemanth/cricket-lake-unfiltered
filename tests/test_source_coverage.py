@@ -89,7 +89,9 @@ class SourceCoverageTests(unittest.TestCase):
     def test_plain_not_out_does_not_invent_a_retirement_reason(self):
         raw=details();raw['content']['innings'][0]['inningBatsmen'][0]['dismissalText']={'short':'not out'}
         b=ball();b.update(isWicket=True,dismissalType=12,outPlayerId=1)
-        m=build(raw,[b]);self.assertTrue(validator.validate_match_data(m))
+        m=build(raw,[b]);self.assertEqual(validator.validate_match_data(m),[])
+        events=[w['kind'] for d in m['innings'][0]['overs'][0]['deliveries'] for w in d['wickets']]
+        self.assertEqual(events,[])
 
     def test_downgrade_cannot_bypass_new_classification_and_adjustment_gates(self):
         raw,bs=raw_and_balls();m=build(raw,bs);m['meta']['schema_version']='3.1.0'
