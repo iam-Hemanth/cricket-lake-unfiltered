@@ -276,6 +276,31 @@ def construct_match_v3(
                                  "commentary_key": ("super", idx),
                                  "path": f"/content/superOverInnings/{idx}"})
 
+    # Q6: Powerplay 1 notes are matched to the regulation innings in order
+    # before the numbered innings (which include Super Overs) are walked.
+    regulation_powerplay_ends = source_facts.powerplay_note_ends(
+        content.get("innings") or [], content.get("notes"),
+        balls_per_over=5 if is_hundred else 6,
+    )
+    regulation_innings_by_number = {}
+    for item in numbered_innings:
+        if not item["super_listing"]:
+            regulation_innings_by_number.setdefault(item["number"], item["index"])
+    followon_paths = set()
+    if match_info.get("hasFollowon") is True:
+        regulation_order = sorted(
+            numbered_innings,
+            key=lambda item: (item["number"], item["index"]),
+        )
+        regulation_items = [item for item in regulation_order if not item["is_super_over"]]
+        if len(regulation_items) > 1:
+            followon_second_team_id = _id(
+                ((regulation_items[1]["source"] or {}).get("team") or {}).get("id"))
+            if followon_second_team_id is not None:
+                for item in regulation_items[2:]:
+                    if _id((((item["source"] or {}).get("team") or {}).get("id"))) == followon_second_team_id:
+                        followon_paths.add(item["path"])
+
     # Dismissal fielders map
     dismissal_fielders_map = {}
     retirement_kinds = {}
@@ -369,15 +394,52 @@ def construct_match_v3(
         seen_dismissed_batters = set()
         prev_inning_cricinfo_total = 0
 
+        # Q6: innings metadata for the non-Hundred path. The Hundred keeps
+        # its own hundred.innings_metadata() fields unchanged below.
+        raw_event = source_facts.end_event(inn)
+        raw_declared = inn.get("isDeclared") is True
+        q6_meta = {
+            "end_event": raw_event,
+            "declared": raw_event == "declared" or raw_declared,
+            "follow_on": item["path"] in followon_paths,
+            "batter_boundaries": source_facts.batter_boundaries(inn),
+        }
+        if not is_hundred:
+            q6_meta.update({
+                "allocated_legal_balls": source_facts.allocated_legal_balls(inn),
+                "allocation_source": source_facts.allocation_source(inn),
+            })
+            if class_meta["playing_format"] == "multi_day":
+                q6_meta.update(powerplay_balls=None, phase_basis="unknown")
+                phase_context = source_facts.phase_context(
+                    db_fmt_bucket, class_meta["playing_format"], None, None)
+            elif db_fmt_bucket in source_facts.LIMITED_OVERS_BUCKETS:
+                note_end = None
+                if not is_so:
+                    source_index = regulation_innings_by_number.get(inn_num)
+                    note_end = regulation_powerplay_ends.get(source_index)
+                if note_end is not None:
+                    q6_meta.update(powerplay_balls=note_end, phase_basis="powerplay_note")
+                else:
+                    q6_meta.update(
+                        powerplay_balls=source_facts.FORMAT_POWERPLAY_BALLS[db_fmt_bucket],
+                        phase_basis="format_default",
+                    )
+                phase_context = source_facts.phase_context(
+                    db_fmt_bucket, class_meta["playing_format"],
+                    q6_meta["allocated_legal_balls"], q6_meta["powerplay_balls"])
+            else:
+                q6_meta.update(powerplay_balls=None, phase_basis="unknown")
+                phase_context = source_facts.phase_context(
+                    db_fmt_bucket, class_meta["playing_format"], None, None)
+        else:
+            q6_meta["powerplay_balls"] = None
+
         for ov_num in sorted(overs_dict.keys()):
             ov_balls = overs_dict[ov_num]
 
-            if db_fmt_bucket in ("T20", "T20I", "IPL"):
-                phase = "powerplay" if ov_num <= 5 else ("middle" if ov_num <= 14 else "death")
-            elif db_fmt_bucket == "ODI":
-                phase = "powerplay" if ov_num <= 9 else ("middle" if ov_num <= 39 else "death")
-            else:
-                phase = "neutral"
+            if not is_hundred:
+                phase = source_facts.delivery_phase(legal_balls, phase_context)
 
             enriched_deliveries = []
             for b_idx, ball in enumerate(ov_balls, 1):
@@ -520,6 +582,8 @@ def construct_match_v3(
                             "type": "drs"
                         }
 
+                if is_hundred:
+                    phase = hundred.delivery_phase(legal_balls, hundred_innings)
                 deliv_obj = {
                     "ball_number": b_idx,
                     "actual_delivery": actual,
@@ -554,6 +618,9 @@ def construct_match_v3(
                                      phase=hundred.delivery_phase(legal_balls, hundred_innings),
                                      nominal_phase=hundred.nominal_phase(legal_balls, hundred_innings))
                     legal_balls += int(is_legal)
+                else:
+                    # Q6: the phase follows the legal-ball clock, not over numbers.
+                    legal_balls += int(is_legal)
                 enriched_deliveries.append(deliv_obj)
 
             enriched_overs.append({
@@ -584,8 +651,6 @@ def construct_match_v3(
             "batting_team": batting_team,
             "bowling_team": bowling_team,
             "target": inn.get("target"),
-            "declared": bool(inn.get("isDeclared")),
-            "follow_on": bool(inn.get("isFollowOn")),
             "super_over": is_so,
             "overs": enriched_overs,
             "innings_kind": ("super_five" if (is_hundred and is_so)
@@ -594,6 +659,7 @@ def construct_match_v3(
             'source_scorecard':source_snapshot,'source_legal_balls':inn.get('balls'),
             'penalty_adjustment_source':f'{item["path"]}/penalties',
             **penalty_facts,
+            **q6_meta,
             **(dict(hundred_innings, legal_balls=legal_balls, delivered_balls=delivery_sequence,
                     source_counter_coverage={
                         "delivery_sequence":sum(type(b.get("ballsUnique")) is int for b in raw_balls),
