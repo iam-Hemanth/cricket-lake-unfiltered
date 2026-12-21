@@ -1,0 +1,132 @@
+{
+  "match_id": "65252",
+  "innings": 2,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:65252:2:1",
+      "overNumber": 10,
+      "ballNumber": 7,
+      "oversActual": 9.6,
+      "oversUnique": 9.07,
+      "batterPlayerId": 36568,
+      "bowlerPlayerId": 10829,
+      "nonStrikerPlayerId": 10365,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "LJ Burger",
+      "source_bowler": "JM Anderson",
+      "source_non_striker": "AJ Burger"
+    },
+    {
+      "id": "supp:65252:2:2",
+      "overNumber": 45,
+      "ballNumber": 6,
+      "oversActual": 44.6,
+      "oversUnique": 44.06,
+      "batterPlayerId": 5527,
+      "bowlerPlayerId": 2359,
+      "nonStrikerPlayerId": 5525,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "RJ van Vuuren",
+      "source_bowler": "RC Irani",
+      "source_non_striker": "M van Schoor"
+    }
+  ],
+  "player_map": {
+    "LJ Burger": 36568,
+    "JM Anderson": 10829,
+    "AJ Burger": 10365,
+    "RJ van Vuuren": 5527,
+    "RC Irani": 2359,
+    "M van Schoor": 5525
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/scorecard?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=3887&lang=en",
+    "icc_game_id": 3887,
+    "quoted_text": {
+      "card": "ICC scorecard 3887: Namibia 217/9 in 50 overs (300 balls), b 0, lb 5, w 6, nb 3; Anderson 48 balls/44 conceded/wd 3/nb 0; Irani 48 balls/30 conceded/wd 0/nb 0; LJ Burger 5(25), AJ Burger 85(86), van Vuuren 12(12).",
+      "ball": "3.4 commentary legal 0, text \"well outside off\"; 3.5 first ball commentary bat 4 + no-ball 1 (total 5), text \"drives ... to the fine leg boundary\".",
+      "sequence": "3.4 reclassified wide 1, 3.5 reclassified legal 4 (ICC card Anderson wd 3/nb 0); 9.5 AJ Burger 3 runs -> LJ Burger on strike 9.6; 10.1 AJ Burger confirms; 44.5 van Vuuren 0 -> 44.6; 45.1 M van Schoor confirms."
+    },
+    "extract": {
+      "card": "ICC scorecard 3887: Namibia 217/9 in 50 overs (300 balls), b 0, lb 5, w 6, nb 3; Anderson 48 balls/44 conceded/wd 3/nb 0; Irani 48 balls/30 conceded/wd 0/nb 0; LJ Burger 5(25), AJ Burger 85(86), van Vuuren 12(12).",
+      "ball": "3.4 commentary legal 0, text \"well outside off\"; 3.5 first ball commentary bat 4 + no-ball 1 (total 5), text \"drives ... to the fine leg boundary\".",
+      "sequence": "3.4 reclassified wide 1, 3.5 reclassified legal 4 (ICC card Anderson wd 3/nb 0); 9.5 AJ Burger 3 runs -> LJ Burger on strike 9.6; 10.1 AJ Burger confirms; 44.5 van Vuuren 0 -> 44.6; 45.1 M van Schoor confirms."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "9a0a84c8b3828f6cc3e63a503b7ce884a7d7d45843317241e81e267501ec777b",
+    "espn_scorecard_snapshot": {
+      "runs": 217,
+      "wickets": 9,
+      "balls": 300,
+      "penalties": 0,
+      "wides": 6,
+      "noballs": 3,
+      "byes": 0,
+      "legbyes": 5,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "5817d7b5b8dba587b9e454f5f801d4886c53fd2fa8ddc26c6b80db9eb70233bb"
+  },
+  "disclosed_residuals": [
+    {
+      "key": "batter.36568.balls",
+      "card": 25,
+      "derived": 26,
+      "reason": "3.4 is a legal dot to LJ Burger in ESPN commentary; ICC scorecard 3887/Anderson wd 3 and app evidence entry reclassify 3.4 as a wide, which is not a ball faced."
+    },
+    {
+      "key": "batter.5527.balls",
+      "card": 12,
+      "derived": 13,
+      "reason": "Card per-batter ball column is off by one (van Vuuren card 12 v sequence 13; disclosed in H6(b))."
+    },
+    {
+      "key": "bowler.10829.noballs",
+      "card": 0,
+      "derived": 1,
+      "reason": "3.5 first entry is a no-ball in ESPN commentary; ICC scorecard 3887 has Anderson nb 0 and app evidence entry reclassifies 3.5 as legal bat 4."
+    },
+    {
+      "key": "bowler.10829.wides",
+      "card": 3,
+      "derived": 2,
+      "reason": "3.4 is a legal dot in ESPN commentary; ICC scorecard 3887 has Anderson wd 3 and app evidence entry reclassifies 3.4 as wide 1."
+    },
+    {
+      "key": "innings.noballs",
+      "card": 3,
+      "derived": 4,
+      "reason": "3.5 first entry is a no-ball in ESPN commentary; ICC scorecard 3887 has noballs 3 and app evidence entry reclassifies 3.5 as legal bat 4."
+    },
+    {
+      "key": "innings.wides",
+      "card": 6,
+      "derived": 5,
+      "reason": "3.4 is legal in ESPN commentary; ICC scorecard 3887 has wides 6 and app evidence entry reclassifies 3.4 as wide 1."
+    }
+  ]
+}

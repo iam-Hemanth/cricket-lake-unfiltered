@@ -1,0 +1,138 @@
+{
+  "match_id": "223335",
+  "innings": 1,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:223335:1:1",
+      "overNumber": 17,
+      "ballNumber": 6,
+      "oversActual": 16.6,
+      "oversUnique": 16.06,
+      "batterPlayerId": 2347,
+      "bowlerPlayerId": 9570,
+      "nonStrikerPlayerId": 2232,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "HH Gibbs",
+      "source_bowler": "SB Styris",
+      "source_non_striker": "JH Kallis"
+    },
+    {
+      "id": "supp:223335:1:2",
+      "overNumber": 46,
+      "ballNumber": 5,
+      "oversActual": 45.5,
+      "oversUnique": 45.05,
+      "batterPlayerId": 3947,
+      "bowlerPlayerId": 10316,
+      "nonStrikerPlayerId": 2232,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "MV Boucher",
+      "source_bowler": "AR Adams",
+      "source_non_striker": "JH Kallis"
+    },
+    {
+      "id": "supp:223335:1:3",
+      "overNumber": 46,
+      "ballNumber": 6,
+      "oversActual": 45.6,
+      "oversUnique": 45.06,
+      "batterPlayerId": 3947,
+      "bowlerPlayerId": 10316,
+      "nonStrikerPlayerId": 2232,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "MV Boucher",
+      "source_bowler": "AR Adams",
+      "source_non_striker": "JH Kallis"
+    }
+  ],
+  "player_map": {
+    "HH Gibbs": 2347,
+    "SB Styris": 9570,
+    "JH Kallis": 2232,
+    "MV Boucher": 3947,
+    "AR Adams": 10316
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/scorecard?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=4216&lang=en",
+    "icc_game_id": 4216,
+    "quoted_text": {
+      "card": "ICC scorecard 4216: South Africa 201/9 in 50 overs (300 balls), b 0, lb 1, w 6, nb 2; Styris 60 balls/29 conceded v comm 59; Adams 36 balls/39 conceded v comm 34; Gibbs 33(53), Kallis 51(94), Boucher 40(47).",
+      "ball": "Archived Cricinfo commentary (2011-04-17): 16.5 Styris to Gibbs no run then 17.1 Mills to Kallis 1 run; 45.4 Adams to Kallis 1 run then 46.1 Mills to Kallis 1 run - same gaps as current ESPN API.",
+      "sequence": "16.5 Gibbs 0 -> Gibbs faces 16.6; next over 17.1 is Kallis. 45.4 Kallis 1 run -> Boucher on strike 45.5; dot -> Boucher 45.6; next over 46.1 is Kallis. Card per-batter ball column inconsistent with strike sequence (Kallis 94 v comm 92, Gibbs 53 v 54, Boucher 47 v 49)."
+    },
+    "extract": {
+      "card": "ICC scorecard 4216: South Africa 201/9 in 50 overs (300 balls), b 0, lb 1, w 6, nb 2; Styris 60 balls/29 conceded v comm 59; Adams 36 balls/39 conceded v comm 34; Gibbs 33(53), Kallis 51(94), Boucher 40(47).",
+      "ball": "Archived Cricinfo commentary (2011-04-17): 16.5 Styris to Gibbs no run then 17.1 Mills to Kallis 1 run; 45.4 Adams to Kallis 1 run then 46.1 Mills to Kallis 1 run - same gaps as current ESPN API.",
+      "sequence": "16.5 Gibbs 0 -> Gibbs faces 16.6; next over 17.1 is Kallis. 45.4 Kallis 1 run -> Boucher on strike 45.5; dot -> Boucher 45.6; next over 46.1 is Kallis. Card per-batter ball column inconsistent with strike sequence (Kallis 94 v comm 92, Gibbs 53 v 54, Boucher 47 v 49)."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "ab6c22c29d41e6886e203ee0066de7734a592553ffe123c83c9d98f90d4495a6",
+    "espn_scorecard_snapshot": {
+      "runs": 201,
+      "wickets": 9,
+      "balls": 300,
+      "penalties": 0,
+      "wides": 6,
+      "noballs": 2,
+      "byes": 0,
+      "legbyes": 1,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "c482335e0e63bf5d3a7c5c22ed9460bc0822f900bd5541236a45889afb1f972f"
+  },
+  "disclosed_residuals": [
+    {
+      "key": "batter.2232.balls",
+      "card": 94,
+      "derived": 92,
+      "reason": "Card per-batter ball column is inconsistent with the strike sequence (Kallis card 94 v sequence 92; disclosed in H6(b))."
+    },
+    {
+      "key": "batter.2347.balls",
+      "card": 53,
+      "derived": 54,
+      "reason": "Card per-batter ball column is inconsistent with the strike sequence (Gibbs card 53 v sequence 54; disclosed in H6(b))."
+    },
+    {
+      "key": "batter.3947.balls",
+      "card": 47,
+      "derived": 49,
+      "reason": "Card per-batter ball column is inconsistent with the strike sequence (Boucher card 47 v sequence 49; disclosed in H6(b))."
+    }
+  ]
+}

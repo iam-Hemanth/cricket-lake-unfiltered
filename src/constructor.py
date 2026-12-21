@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 
-from src import hundred, classification, source_facts
+from src import hundred, classification, source_facts, source_supplements
 from src.stage import (
     derive_player_of_match,
     derive_player_of_series,
@@ -350,6 +350,23 @@ def construct_match_v3(
             )
         ))
 
+        # H6: reviewed per-match source supplement, after raw-commentary
+        # dedupe/sort and before the over loop. Raises on any failure.
+        supplement = source_supplements.apply_supplement(
+            match_id=str(mid),
+            innings_number=inn_num,
+            raw_balls=raw_balls,
+            scorecard_innings=inn,
+            raw_details=raw_details,
+            match_meta={
+                "competition": comp_name,
+                "dates": dates,
+                "season": match_info.get("season"),
+            },
+        )
+        raw_balls = supplement.deliveries
+        supplement_provenance = supplement.provenance
+
         overs_dict = {}
         for b in raw_balls:
             if is_hundred and not re.fullmatch(r"[0-9]+\.[0-9]+", str(b.get("oversActual"))):
@@ -593,6 +610,7 @@ def construct_match_v3(
             "include_in_standard_stats": (not is_so),
             'source_scorecard':source_snapshot,'source_legal_balls':inn.get('balls'),
             'penalty_adjustment_source':f'{item["path"]}/penalties',
+            **({"source_supplement": supplement_provenance} if supplement_provenance else {}),
             **penalty_facts,
             **(dict(hundred_innings, legal_balls=legal_balls, delivered_balls=delivery_sequence,
                     source_counter_coverage={

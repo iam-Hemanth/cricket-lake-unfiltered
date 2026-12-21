@@ -1,0 +1,84 @@
+{
+  "match_id": "1539736",
+  "innings": 1,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:1539736:1:1",
+      "overNumber": 20,
+      "ballNumber": 4,
+      "oversActual": 19.4,
+      "oversUnique": 19.04,
+      "batterPlayerId": 122762,
+      "bowlerPlayerId": 111514,
+      "nonStrikerPlayerId": 83533,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": true,
+      "dismissalType": 1,
+      "outPlayerId": 122762,
+      "source_batter": "Miguel Silva",
+      "source_bowler": "Festus Benn",
+      "source_non_striker": "Gabriel Oliveira",
+      "source_out_batter": "Miguel Silva"
+    }
+  ],
+  "player_map": {
+    "Miguel Silva": 122762,
+    "Festus Benn": 111514,
+    "Gabriel Oliveira": 83533
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/over-by-over?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=271710&lang=en&inning=1",
+    "icc_game_id": 271710,
+    "quoted_text": {
+      "over": "ICC over-by-over 271710 innings 1 over 20: Thisover: \"1,2,w,w,0,w\", Runs: 3, Wickets: 3.",
+      "fow": "ICC scorecard 271710 FOW 9 at 19.4, ball 118: Miguel Silva 0 (1), c & b Festus Benn.",
+      "card": "Brazil 111/10 in 20 overs (120 balls; byes 4, legbyes 1, wides 9, noballs 2); Festus Benn 4 overs, 24 balls, 22 runs, 3 wickets.",
+      "ball": "Cricbuzz match 161538 ball 19.4, ballNbr 118: \"Festus Benn to Miguel Silva, Caught&Bowled!!\"; dismissal Miguel Silva c and b Festus Benn 0(1); score 111/9."
+    },
+    "extract": {
+      "over": "ICC over-by-over 271710 innings 1 over 20: Thisover: \"1,2,w,w,0,w\", Runs: 3, Wickets: 3.",
+      "fow": "ICC scorecard 271710 FOW 9 at 19.4, ball 118: Miguel Silva 0 (1), c & b Festus Benn.",
+      "card": "Brazil 111/10 in 20 overs (120 balls; byes 4, legbyes 1, wides 9, noballs 2); Festus Benn 4 overs, 24 balls, 22 runs, 3 wickets.",
+      "ball": "Cricbuzz match 161538 ball 19.4, ballNbr 118: \"Festus Benn to Miguel Silva, Caught&Bowled!!\"; dismissal Miguel Silva c and b Festus Benn 0(1); score 111/9."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "69ba7acea4a4116b67bc3367d1f50782ba209f540dd6dbfd99c21f52fc04324d",
+    "espn_scorecard_snapshot": {
+      "runs": 111,
+      "wickets": 10,
+      "balls": 120,
+      "penalties": 0,
+      "wides": 9,
+      "noballs": 2,
+      "byes": 4,
+      "legbyes": 1,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "87717e05a9a3004dcb14a9ec13425a5ac43be85b593a55edb089545cd460ad12",
+    "additional_sources": [
+      {
+        "source_name": "Cricbuzz",
+        "source_url": "https://www.cricbuzz.com/api/mcenter/161538/full-commentary/1",
+        "cricbuzz_match_id": 161538,
+        "quoted_text": {
+          "ball": "Cricbuzz match 161538 ball 19.4, ballNbr 118: \"Festus Benn to Miguel Silva, Caught&Bowled!!\"; dismissal Miguel Silva c and b Festus Benn 0(1); score 111/9."
+        },
+        "extract": {
+          "cricbuzz_161538_ball_19_4": "Cricbuzz match 161538 ball 19.4, ballNbr 118: \"Festus Benn to Miguel Silva, Caught&Bowled!!\"; dismissal Miguel Silva c and b Festus Benn 0(1); score 111/9."
+        },
+        "read_date": "2026-12-19",
+        "extract_sha256": "d3305515e11a3395450c0eb261eeac928deb75de08e844de670058c407ef55b9"
+      }
+    ]
+  }
+}

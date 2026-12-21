@@ -1,0 +1,69 @@
+{
+  "match_id": "1321305",
+  "innings": 1,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:1321305:1:1",
+      "overNumber": 15,
+      "ballNumber": 5,
+      "oversActual": 14.5,
+      "oversUnique": 14.05,
+      "batterPlayerId": 112350,
+      "bowlerPlayerId": 109448,
+      "nonStrikerPlayerId": 112207,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": true,
+      "dismissalType": 2,
+      "outPlayerId": 112350,
+      "source_batter": "Anoop Orsu",
+      "source_bowler": "Jaweed Zadran",
+      "source_non_striker": "Shiv Karan Gill",
+      "source_out_batter": "Anoop Orsu"
+    }
+  ],
+  "player_map": {
+    "Anoop Orsu": 112350,
+    "Jaweed Zadran": 109448,
+    "Shiv Karan Gill": 112207
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/over-by-over?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=213625&lang=en&inning=1",
+    "icc_game_id": 213625,
+    "quoted_text": {
+      "over": "ICC over-by-over 213625 innings 1 over 15: Thisover: \"0,1,w,0,w,1\", Runs: 2, Wickets: 2, byes 0, legbyes 0, wides 0, noballs 0.",
+      "fow": "ICC scorecard 213625 FOW 5 at 14.5, ball 89: Anoop Orsu 0 (2) bowled Jaweed Zadran.",
+      "card": "Luxembourg 119/5 in 20 overs (120 balls); Jaweed Zadran 4 overs, 24 balls, 17 runs, 3 wickets.",
+      "ball": "ESPN 14.4 dot to Anoop Orsu (78/4), 14.5 absent, 14.6 James Barker 1 run (79/5)."
+    },
+    "extract": {
+      "over": "ICC over-by-over 213625 innings 1 over 15: Thisover: \"0,1,w,0,w,1\", Runs: 2, Wickets: 2, byes 0, legbyes 0, wides 0, noballs 0.",
+      "fow": "ICC scorecard 213625 FOW 5 at 14.5, ball 89: Anoop Orsu 0 (2) bowled Jaweed Zadran.",
+      "card": "Luxembourg 119/5 in 20 overs (120 balls); Jaweed Zadran 4 overs, 24 balls, 17 runs, 3 wickets.",
+      "ball": "ESPN 14.4 dot to Anoop Orsu (78/4), 14.5 absent, 14.6 James Barker 1 run (79/5)."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "7bac2272dc3a013957c19d818a86da926a479b4fa70b669080c83d6261a7490e",
+    "espn_scorecard_snapshot": {
+      "runs": 119,
+      "wickets": 5,
+      "balls": 120,
+      "penalties": 0,
+      "wides": 10,
+      "noballs": 1,
+      "byes": 1,
+      "legbyes": 5,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "7c1effd4b944de90d65c0dd1977aa5e83eee0098695b0cac1c5c57e9fadce62a"
+  }
+}
