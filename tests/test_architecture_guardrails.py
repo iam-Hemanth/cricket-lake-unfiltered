@@ -330,6 +330,185 @@ class PipelineWorkflowContractTests(unittest.TestCase):
             self.assertIn(token, text, f"publish.yml does not mention {token!r}.")
 
 
+SUPPLEMENTS_DIR = REPO_ROOT / "src" / "source_supplements"
+
+#: The reviewed allow-list (H6(b), owner decision 21 Dec 2026).
+SUPPLEMENT_MATCH_IDS = {
+    "1162727", "1321305", "1539736", "1449663", "1212541",
+    "1174238", "66357", "65252", "238194", "256615", "223335",
+}
+
+#: The only documented card/commentary residuals approved with H6(b).
+SUPPLEMENT_RESIDUAL_KEYS = {
+    "1162727": set(),
+    "1321305": set(),
+    "1539736": set(),
+    "1449663": set(),
+    "1212541": set(),
+    "66357": {"batter.5649.runs", "bowler.2041.conceded", "innings.legbyes"},
+    "65252": {
+        "batter.36568.balls", "batter.5527.balls",
+        "bowler.10829.noballs", "bowler.10829.wides",
+        "innings.noballs", "innings.wides",
+    },
+    "238194": {
+        "batter.8107.balls", "bowler.10671.noballs",
+        "bowler.10671.wides", "innings.noballs", "innings.wides",
+    },
+    "256615": {
+        "batter.6405.balls", "bowler.7445.balls",
+        "bowler.7445.conceded", "bowler.7445.wides",
+        "fow.3.overs", "innings.balls", "innings.legbyes", "innings.wides",
+    },
+    "223335": {
+        "batter.2232.balls", "batter.2347.balls", "batter.3947.balls",
+    },
+    "1174238": {
+        "batter.53546.runs", "bowler.58435.conceded", "innings.legbyes",
+    },
+}
+
+
+class SourceSupplementGuardrailTests(unittest.TestCase):
+    """The H6(a) source-supplement shape, enforced on every pull request."""
+
+    def _supplements(self):
+        return sorted(SUPPLEMENTS_DIR.glob("*.json"))
+
+    def test_supplements_live_only_in_the_named_directory(self):
+        from src import source_supplements
+        self.assertEqual(SUPPLEMENTS_DIR, REPO_ROOT / "src" / "source_supplements")
+        self.assertTrue(SUPPLEMENTS_DIR.is_dir(), "src/source_supplements/ is missing")
+        self.assertEqual(source_supplements.SUPPLEMENTS_DIR, SUPPLEMENTS_DIR)
+        for other in (REPO_ROOT / "config" / "source_supplements",
+                      REPO_ROOT / "source_supplements"):
+            self.assertFalse(other.exists(), f"{other} must not exist; supplements live in src/source_supplements/")
+        # No supplement-shaped JSON file may live outside the named directory.
+        for path in REPO_ROOT.rglob("*.json"):
+            relative = path.relative_to(REPO_ROOT)
+            if relative.parts[:2] in (("src", "source_supplements"), ("tests", "fixtures")):
+                continue
+            if ".venv" in relative.parts:
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(data, dict) and {"match_id", "innings", "mode", "deliveries", "evidence"} <= set(data):
+                self.fail(f"supplement-shaped file outside src/source_supplements/: {relative}")
+
+    def test_only_allow_listed_match_ids_may_have_supplements(self):
+        from src import source_supplements
+        self.assertEqual(source_supplements.ALLOWED_MATCH_IDS, SUPPLEMENT_MATCH_IDS)
+        found = {}
+        for path in self._supplements():
+            data = json.loads(_read(path))
+            self.assertEqual(data.get("match_id"), path.stem, f"{path.name}: match_id must match the file name")
+            found[path.stem] = data
+        self.assertEqual(set(found), SUPPLEMENT_MATCH_IDS,
+                         "supplement files must match the reviewed allow-list exactly")
+
+    def test_every_supplement_carries_the_required_evidence_fields(self):
+        from src import source_supplements
+        for path in self._supplements():
+            data = json.loads(_read(path))
+            mid = path.stem
+            evidence = data.get("evidence")
+            self.assertIsInstance(evidence, dict, f"{mid}: evidence is missing")
+            for field in source_supplements.REQUIRED_EVIDENCE_FIELDS:
+                self.assertIn(field, evidence, f"{mid}: evidence missing {field!r}")
+            self.assertTrue(evidence.get("source_name"), f"{mid}: source_name is empty")
+            self.assertTrue(str(evidence.get("source_url", "")).startswith(("http://", "https://")),
+                            f"{mid}: source_url is missing")
+            self.assertTrue(evidence.get("read_date"), f"{mid}: read_date is missing")
+            self.assertTrue(
+                isinstance(evidence.get("icc_game_id"), int)
+                or isinstance(evidence.get("cricbuzz_match_id"), int),
+                f"{mid}: evidence needs icc_game_id and/or cricbuzz_match_id",
+            )
+            self.assertTrue(evidence.get("quoted_text"), f"{mid}: quoted_text is missing")
+            self.assertEqual(
+                evidence.get("extract_sha256"),
+                source_supplements.sha256_hex(evidence.get("extract")),
+                f"{mid}: extract_sha256 does not match extract",
+            )
+            self.assertIsInstance(evidence.get("espn_scorecard_snapshot"), dict,
+                                  f"{mid}: espn_scorecard_snapshot is missing")
+            self.assertRegex(str(evidence.get("espn_scorecard_sha256")), r"^[0-9a-f]{64}$",
+                             f"{mid}: espn_scorecard_sha256 is missing")
+            for index, extra in enumerate(evidence.get("additional_sources") or []):
+                for field in source_supplements.REQUIRED_SOURCE_FIELDS:
+                    self.assertIn(field, extra, f"{mid}: additional_sources[{index}] missing {field!r}")
+                self.assertEqual(
+                    extra.get("extract_sha256"),
+                    source_supplements.sha256_hex(extra.get("extract")),
+                    f"{mid}: additional_sources[{index}] extract_sha256 mismatch",
+                )
+            self.assertIsInstance(data.get("player_map"), dict, f"{mid}: player_map is missing")
+            deliveries = data.get("deliveries")
+            self.assertIsInstance(deliveries, list, f"{mid}: deliveries is missing")
+            self.assertTrue(deliveries, f"{mid}: deliveries is empty")
+            for index, delivery in enumerate(deliveries):
+                self.assertIn("batterPlayerId", delivery,
+                              f"{mid}: delivery {index + 1} missing batterPlayerId")
+                for field in source_supplements.REQUIRED_DELIVERY_FIELDS:
+                    self.assertIn(field, delivery, f"{mid}: delivery {index + 1} missing {field!r}")
+
+    def test_replace_innings_commentary_is_allowed_only_for_1449663(self):
+        from src import source_supplements
+        self.assertEqual(source_supplements.REPLACE_ALLOWED_MATCH_IDS, {"1449663"})
+        for path in self._supplements():
+            data = json.loads(_read(path))
+            mid = path.stem
+            self.assertIn(data.get("mode"), source_supplements.MODES, f"{mid}: invalid mode")
+            if mid == "1449663":
+                self.assertEqual(data.get("mode"), "replace_innings_commentary")
+            else:
+                self.assertEqual(data.get("mode"), "fill_missing_deliveries",
+                                 f"{mid}: only 1449663 may replace innings commentary")
+
+    def test_disclosed_residuals_are_bounded_and_explained(self):
+        for path in self._supplements():
+            data = json.loads(_read(path))
+            mid = path.stem
+            residuals = data.get("disclosed_residuals") or []
+            self.assertEqual(
+                {item.get("key") for item in residuals},
+                SUPPLEMENT_RESIDUAL_KEYS[mid],
+                f"{mid}: disclosed_residuals keys changed; a new residual needs owner review",
+            )
+            for item in residuals:
+                self.assertTrue(item.get("reason"), f"{mid}: residual {item.get('key')} has no reason")
+                self.assertIn("card", item, f"{mid}: residual {item.get('key')} has no card value")
+                self.assertIn("derived", item, f"{mid}: residual {item.get('key')} has no derived value")
+
+    def test_the_parser_raises_on_a_tampered_supplement(self):
+        import shutil
+        import tempfile
+        from src import source_supplements
+        from src.builder import build_match
+        from src.commentary import load_raw_match_payloads
+
+        fixture = REPO_ROOT / "tests" / "fixtures" / "source_supplements" / "raw" / "1162727"
+        raw, chunks, error = load_raw_match_payloads(fixture)
+        self.assertIsNone(error)
+        original = source_supplements.SUPPLEMENTS_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            temp_dir = Path(tmp)
+            shutil.copy(SUPPLEMENTS_DIR / "1162727.json", temp_dir / "1162727.json")
+            data = json.loads(_read(temp_dir / "1162727.json"))
+            data["deliveries"][0]["totalRuns"] = 1
+            data["deliveries"][0]["batsmanRuns"] = 1
+            (temp_dir / "1162727.json").write_text(json.dumps(data), encoding="utf-8")
+            try:
+                source_supplements.SUPPLEMENTS_DIR = temp_dir
+                result = build_match("1162727", raw, chunks)
+            finally:
+                source_supplements.SUPPLEMENTS_DIR = original
+        self.assertFalse(result.ok)
+        self.assertIn("reconciliation mismatch", result.error or "")
+
+
 @unittest.skipUnless(
     (REPO_ROOT / "AGENTS.md").exists(),
     "agent instructions are local-only and not tracked in the repository",
@@ -353,8 +532,17 @@ class AgentInstructionTests(unittest.TestCase):
         for token in ("queues/", "corrections/", "raw_available", "failure_kind"):
             self.assertIn(token, text, f"AGENTS.md does not mention {token!r}.")
 
+    def test_the_agent_instructions_carry_the_source_supplement_exception(self):
+        text = _read(REPO_ROOT / "AGENTS.md")
+        for token in ("src/source_supplements/", "H6(a)", "replace_innings_commentary",
+                      "1449663", "ESPN-only rule"):
+            self.assertIn(token, text, f"AGENTS.md does not mention {token!r}.")
+
     def test_the_copilot_instructions_carry_the_bans(self):
-        text = _read(REPO_ROOT / ".github" / "copilot-instructions.md")
+        path = REPO_ROOT / ".github" / "copilot-instructions.md"
+        if not path.exists():
+            self.skipTest("copilot instructions are local-only and not tracked in the repository")
+        text = _read(path)
         for token in ("queues/", "corrections/", "reparse", "PARSER_VERSION"):
             self.assertIn(token, text, f"copilot-instructions.md does not mention {token!r}.")
 
