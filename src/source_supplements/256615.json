@@ -1,0 +1,116 @@
+{
+  "match_id": "256615",
+  "innings": 2,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:256615:2:1",
+      "overNumber": 29,
+      "ballNumber": 8,
+      "oversActual": 28.6,
+      "oversUnique": 28.08,
+      "batterPlayerId": 6405,
+      "bowlerPlayerId": 10125,
+      "nonStrikerPlayerId": 45554,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "RR Sarwan",
+      "source_bowler": "SR Watson",
+      "source_non_striker": "DR Smith"
+    }
+  ],
+  "player_map": {
+    "RR Sarwan": 6405,
+    "SR Watson": 10125,
+    "DR Smith": 45554
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/scorecard?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=4350&lang=en",
+    "icc_game_id": 4350,
+    "quoted_text": {
+      "card": "ICC scorecard 4350: West Indies 113/10 in 34.2 overs (206 balls), b 2, lb 7, w 3, nb 7; Bracken 42 balls/16 conceded/wd 1/nb 0; Watson 36 balls/30 conceded/wd 1/nb 3; Sarwan 36(64), Morton 0(31).",
+      "ball": "9.5 (id 875221) commentary RR Sarwan v NW Bracken, legbyes 1, total 1, legal; text \"plays forward, raps him on the pad\". ICC card Bracken wd 1 v comm 0, balls 42 v comm 43, conceded 16 v comm 15; Sarwan card 64 balls v comm 65.",
+      "sequence": "9.5 reclassified wide 1 (over 10 then 6 legal + 1 wide; Morton 31 balls unchanged); over 29 has 28.1-28.5 plus wide and no-ball; 28.5 DR Smith 1 run -> Sarwan on strike 28.6; next over 29.1 is DR Smith (over-end swap confirms Sarwan faced 28.6)."
+    },
+    "extract": {
+      "card": "ICC scorecard 4350: West Indies 113/10 in 34.2 overs (206 balls), b 2, lb 7, w 3, nb 7; Bracken 42 balls/16 conceded/wd 1/nb 0; Watson 36 balls/30 conceded/wd 1/nb 3; Sarwan 36(64), Morton 0(31).",
+      "ball": "9.5 (id 875221) commentary RR Sarwan v NW Bracken, legbyes 1, total 1, legal; text \"plays forward, raps him on the pad\". ICC card Bracken wd 1 v comm 0, balls 42 v comm 43, conceded 16 v comm 15; Sarwan card 64 balls v comm 65.",
+      "sequence": "9.5 reclassified wide 1 (over 10 then 6 legal + 1 wide; Morton 31 balls unchanged); over 29 has 28.1-28.5 plus wide and no-ball; 28.5 DR Smith 1 run -> Sarwan on strike 28.6; next over 29.1 is DR Smith (over-end swap confirms Sarwan faced 28.6)."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "2b66ecc15974c29874ce1a71bbb36df38d46cbca96ff1bd0161ec7080d9fc745",
+    "espn_scorecard_snapshot": {
+      "runs": 113,
+      "wickets": 10,
+      "balls": 206,
+      "penalties": 0,
+      "wides": 3,
+      "noballs": 7,
+      "byes": 2,
+      "legbyes": 7,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "392a2655b8a62631200b21279f28d4e3fd8253cca696649f97ad337015b54d29"
+  },
+  "disclosed_residuals": [
+    {
+      "key": "batter.6405.balls",
+      "card": 64,
+      "derived": 66,
+      "reason": "Card per-batter ball column is off by one (Sarwan card 64 v sequence 65; disclosed in H6(b)) and 9.5 is a legal leg-bye in ESPN commentary; app evidence entry reclassifies 9.5 as wide 1, which is not a ball faced."
+    },
+    {
+      "key": "bowler.7445.balls",
+      "card": 42,
+      "derived": 43,
+      "reason": "9.5 is a legal leg-bye in ESPN commentary; ICC scorecard 4350 has Bracken 42 balls v commentary 43 and app evidence entry reclassifies 9.5 as wide 1."
+    },
+    {
+      "key": "bowler.7445.conceded",
+      "card": 16,
+      "derived": 15,
+      "reason": "9.5 leg-bye is not charged to Bracken; ICC scorecard 4350 has Bracken 16 conceded v commentary 15 when 9.5 is reclassified wide 1 by the app evidence entry."
+    },
+    {
+      "key": "bowler.7445.wides",
+      "card": 1,
+      "derived": 0,
+      "reason": "9.5 is a leg-bye in ESPN commentary; ICC scorecard 4350 has Bracken wd 1 and app evidence entry reclassifies 9.5 as wide 1."
+    },
+    {
+      "key": "fow.3.overs",
+      "card": 9.6,
+      "derived": 9.7,
+      "reason": "ESPN commentary labels the wicket 9.7 because 9.5 (reclassified wide by the app evidence entry) was recorded as a legal leg-bye; ICC/ESPN card FOW 3 is at 9.6."
+    },
+    {
+      "key": "innings.balls",
+      "card": 206,
+      "derived": 207,
+      "reason": "9.5 is a legal leg-bye in ESPN commentary; ICC scorecard 4350 has 206 balls and app evidence entry reclassifies 9.5 as wide 1."
+    },
+    {
+      "key": "innings.legbyes",
+      "card": 7,
+      "derived": 8,
+      "reason": "9.5 is a leg-bye in ESPN commentary; ICC scorecard 4350 has legbyes 7 and app evidence entry reclassifies 9.5 as wide 1."
+    },
+    {
+      "key": "innings.wides",
+      "card": 3,
+      "derived": 2,
+      "reason": "9.5 is a leg-bye in ESPN commentary; ICC scorecard 4350 has wides 3 and app evidence entry reclassifies 9.5 as wide 1."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "match_id": "66357",
+  "innings": 1,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:66357:1:1",
+      "overNumber": 50,
+      "ballNumber": 6,
+      "oversActual": 49.6,
+      "oversUnique": 49.06,
+      "batterPlayerId": 10776,
+      "bowlerPlayerId": 1988,
+      "nonStrikerPlayerId": 4178,
+      "batsmanRuns": 1,
+      "totalRuns": 1,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "Mohammad Sami",
+      "source_bowler": "ST Jayasuriya",
+      "source_non_striker": "Abdul Razzaq"
+    }
+  ],
+  "player_map": {
+    "Mohammad Sami": 10776,
+    "ST Jayasuriya": 1988,
+    "Abdul Razzaq": 4178
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/scorecard?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=3936&lang=en",
+    "icc_game_id": 3936,
+    "quoted_text": {
+      "card": "ICC scorecard 3936: Pakistan 199/8 in 50 overs (300 balls), b 2, lb 6, w 5, nb 2; Sami 8* (3b, 1 six), Shoaib Akhtar 5 (5b, 1 four), Jayasuriya 54 balls/51 conceded, Murali 60/38, legbyes 6.",
+      "ball": "Archived Cricinfo commentary (2015-05-27) ends at 49.5 (Sami six); 37.4 reads \"Muralitharan to Shoaib Akhtar, 1 leg bye\" (same publisher as ESPN, same gap).",
+      "sequence": "49.5 Sami six keeps Sami on strike; over 50 was Jayasuriya's over; ICC deltas: Sami +1 run/+1 ball, Jayasuriya +1 ball/+1 conceded; 37.4 legbye -> bat 1: Shoaib Akhtar +1 run, Murali +1 conceded, legbyes -1."
+    },
+    "extract": {
+      "card": "ICC scorecard 3936: Pakistan 199/8 in 50 overs (300 balls), b 2, lb 6, w 5, nb 2; Sami 8* (3b, 1 six), Shoaib Akhtar 5 (5b, 1 four), Jayasuriya 54 balls/51 conceded, Murali 60/38, legbyes 6.",
+      "ball": "Archived Cricinfo commentary (2015-05-27) ends at 49.5 (Sami six); 37.4 reads \"Muralitharan to Shoaib Akhtar, 1 leg bye\" (same publisher as ESPN, same gap).",
+      "sequence": "49.5 Sami six keeps Sami on strike; over 50 was Jayasuriya's over; ICC deltas: Sami +1 run/+1 ball, Jayasuriya +1 ball/+1 conceded; 37.4 legbye -> bat 1: Shoaib Akhtar +1 run, Murali +1 conceded, legbyes -1."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "aadb8f39779c0c11082002599c41cab48b0adbcf308dfccf65b51e815ed47736",
+    "espn_scorecard_snapshot": {
+      "runs": 199,
+      "wickets": 8,
+      "balls": 300,
+      "penalties": 0,
+      "wides": 5,
+      "noballs": 2,
+      "byes": 2,
+      "legbyes": 6,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "364f0e283ed939353c130e19cd16f5d92c06fcf9d5141e85434794d582c7be4a"
+  },
+  "disclosed_residuals": [
+    {
+      "key": "batter.5649.runs",
+      "card": 5,
+      "derived": 4,
+      "reason": "37.4 (id 219575) is recorded as a leg-bye in ESPN commentary; ICC scorecard 3936 credits Shoaib Akhtar with a single (5 v 4). App evidence entry reclassifies 37.4 legbye -> bat 1."
+    },
+    {
+      "key": "bowler.2041.conceded",
+      "card": 38,
+      "derived": 37,
+      "reason": "37.4 is a leg-bye in ESPN commentary and not charged to Muralidaran; ICC scorecard 3936 credits him one more conceded run (38 v 37) when 37.4 is a bat single."
+    },
+    {
+      "key": "innings.legbyes",
+      "card": 6,
+      "derived": 7,
+      "reason": "37.4 is a leg-bye in ESPN commentary; ICC scorecard 3936 has legbyes 6 v 7. App evidence entry reclassifies 37.4."
+    }
+  ]
+}

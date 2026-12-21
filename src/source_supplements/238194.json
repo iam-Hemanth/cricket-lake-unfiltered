@@ -1,0 +1,98 @@
+{
+  "match_id": "238194",
+  "innings": 1,
+  "mode": "fill_missing_deliveries",
+  "deliveries": [
+    {
+      "id": "supp:238194:1:1",
+      "overNumber": 20,
+      "ballNumber": 7,
+      "oversActual": 19.6,
+      "oversUnique": 19.07,
+      "batterPlayerId": 8107,
+      "bowlerPlayerId": 10671,
+      "nonStrikerPlayerId": 2314,
+      "batsmanRuns": 0,
+      "totalRuns": 0,
+      "wides": 0,
+      "noballs": 0,
+      "byes": 0,
+      "legbyes": 0,
+      "penalties": 0,
+      "isFour": false,
+      "isSix": false,
+      "isWicket": false,
+      "dismissalType": null,
+      "outPlayerId": null,
+      "source_batter": "KP Pietersen",
+      "source_bowler": "RR Powar",
+      "source_non_striker": "PD Collingwood"
+    }
+  ],
+  "player_map": {
+    "KP Pietersen": 8107,
+    "RR Powar": 10671,
+    "PD Collingwood": 2314
+  },
+  "evidence": {
+    "source_name": "ICC",
+    "source_url": "https://assets-icc.sportz.io/cricket/v1/game/scorecard?client_id=tPZJbRgIub3Vua93%2FDWtyQ%3D%3D&feed_format=json&game_id=4290&lang=en",
+    "icc_game_id": 4290,
+    "quoted_text": {
+      "card": "ICC scorecard 4290: England 288/10 in 50 overs (300 balls), b 0, lb 4, w 9, nb 8; Powar 54 balls/38 conceded/wd 1/nb 0; Collingwood 64(84), Pietersen 64(56).",
+      "ball": "Archived Cricinfo commentary (2010-11-24): 19.5 Powar to Collingwood \"1 no ball\", 19.5 Powar to Collingwood \"1 run\", then 20.1 RP Singh to Collingwood - still no 19.6.",
+      "sequence": "19.5 first entry reclassified wide 1 (ICC card Powar wd 1/nb 0); 19.4 Pietersen 1 run -> Collingwood on strike 19.5; 19.5 legal Collingwood 1 run -> Pietersen on strike 19.6; next over 20.1 is Collingwood (over-end swap confirms Pietersen faced 19.6)."
+    },
+    "extract": {
+      "card": "ICC scorecard 4290: England 288/10 in 50 overs (300 balls), b 0, lb 4, w 9, nb 8; Powar 54 balls/38 conceded/wd 1/nb 0; Collingwood 64(84), Pietersen 64(56).",
+      "ball": "Archived Cricinfo commentary (2010-11-24): 19.5 Powar to Collingwood \"1 no ball\", 19.5 Powar to Collingwood \"1 run\", then 20.1 RP Singh to Collingwood - still no 19.6.",
+      "sequence": "19.5 first entry reclassified wide 1 (ICC card Powar wd 1/nb 0); 19.4 Pietersen 1 run -> Collingwood on strike 19.5; 19.5 legal Collingwood 1 run -> Pietersen on strike 19.6; next over 20.1 is Collingwood (over-end swap confirms Pietersen faced 19.6)."
+    },
+    "read_date": "2026-12-19",
+    "extract_sha256": "d7d5be707626d896219f75878662943660c51345a067a4fe1c8278d793c63f97",
+    "espn_scorecard_snapshot": {
+      "runs": 288,
+      "wickets": 10,
+      "balls": 300,
+      "penalties": 0,
+      "wides": 9,
+      "noballs": 8,
+      "byes": 0,
+      "legbyes": 4,
+      "timed_out": 0
+    },
+    "espn_scorecard_sha256": "077e515d7b08674afa929ab89a95594a3e8affb9ec692e83f578d3c5ca5b5bdf"
+  },
+  "disclosed_residuals": [
+    {
+      "key": "batter.8107.balls",
+      "card": 56,
+      "derived": 57,
+      "reason": "Card per-batter ball column is off by one (Pietersen card 56 v sequence 57; Collingwood card 84 v sequence 83 after the 19.5 wide reclassification; disclosed in H6(b))."
+    },
+    {
+      "key": "bowler.10671.noballs",
+      "card": 0,
+      "derived": 1,
+      "reason": "19.5 first entry is a no-ball in ESPN commentary; ICC scorecard 4290 has Powar nb 0 and app evidence entry reclassifies 19.5 as wide 1."
+    },
+    {
+      "key": "bowler.10671.wides",
+      "card": 1,
+      "derived": 0,
+      "reason": "19.5 first entry is a no-ball in ESPN commentary; ICC scorecard 4290 has Powar wd 1 and app evidence entry reclassifies 19.5 as wide 1."
+    },
+    {
+      "key": "innings.noballs",
+      "card": 8,
+      "derived": 9,
+      "reason": "19.5 first entry is a no-ball in ESPN commentary; ICC scorecard 4290 has noballs 8 and app evidence entry reclassifies 19.5 as wide 1."
+    },
+    {
+      "key": "innings.wides",
+      "card": 9,
+      "derived": 8,
+      "reason": "19.5 first entry is a no-ball in ESPN commentary; ICC scorecard 4290 has wides 9 and app evidence entry reclassifies 19.5 as wide 1."
+    }
+  ]
+}
