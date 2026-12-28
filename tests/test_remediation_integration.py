@@ -82,10 +82,14 @@ class IngestLifecycleTests(unittest.TestCase):
             "deferred": 1,
             "deferred_ids": ["300"],
             "refresh_attempts": {"100": 0, "101": 0, "102": 0, "200": 2},
+            "series_ids": {"100": "555"},
             "chunks": [{"chunk": 0, "match_ids": ["100", "101", "102", "200"]}],
         }), encoding="utf-8")
 
-    def _fake_fetch(self, client, match_id, raw_dir=None, delay_sec=0.5):
+    def _fake_fetch(self, client, match_id, raw_dir=None, delay_sec=0.5,
+                    series_id=None):
+        self.seen_series = getattr(self, "seen_series", {})
+        self.seen_series[match_id] = series_id
         raw_root = Path(raw_dir)
         if match_id == "200":
             raise FetchBundleError("HTTP 503", kind="transient_fetch")
@@ -127,6 +131,7 @@ class IngestLifecycleTests(unittest.TestCase):
         built = catalog_db.get_match(connection, "100")
         self.assertEqual(built["validation_tier"], "clean")
         self.assertEqual(built["raw_available"], 1)
+        self.assertEqual(self.seen_series["100"], "555")
         self.assertIsNotNone(built["first_published_at"])
         self.assertIsNotNone(built["built_at"])
         self.assertTrue(built["built_archive"].startswith("built_pack_"))

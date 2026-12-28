@@ -17,12 +17,16 @@ BASE_URL = "https://hs-consumer-api.cricinfo.com"
 
 
 def canonical_match_payload(payload: Optional[dict]) -> Optional[dict]:
-    """Normalize the two shapes ESPN serves for a match page.
+    """Normalize the shapes ESPN serves for a match into ``{match, content}``.
 
     Older stats pages put ``match`` and ``content`` at the top of
     ``appPageProps.data``. Newer pages wrap them one level deeper as
     ``{"data": {"match": ..., "content": ...}, "sponsoredFeatures": ...}``.
-    The constructor only understands the flat shape, so unwrap the new one.
+    The authenticated consumer API returns the scorecard fields flat:
+    ``match`` alongside ``scorecard`` (innings), ``matchPlayers``, ``notes``,
+    ``closeOfPlay``, ``matchPlayerAwards`` and ``supportInfo``. The
+    constructor only understands the ``{match, content}`` shape, so unwrap
+    the page wrapper and fold the flat API payload into that shape.
     """
     if not isinstance(payload, dict):
         return payload
@@ -31,6 +35,17 @@ def canonical_match_payload(payload: Optional[dict]) -> Optional[dict]:
     nested = payload.get("data")
     if isinstance(nested, dict) and isinstance(nested.get("content"), dict):
         return nested
+    scorecard = payload.get("scorecard")
+    if isinstance(payload.get("match"), dict) and isinstance(scorecard, dict):
+        content = {
+            key: payload[key]
+            for key in ("matchPlayers", "notes", "closeOfPlay",
+                        "matchPlayerAwards", "supportInfo")
+            if key in payload
+        }
+        content["innings"] = scorecard.get("innings") or []
+        content["superOverInnings"] = scorecard.get("superOverInnings") or []
+        return {"match": payload["match"], "content": content}
     return payload
 
 
@@ -353,6 +368,7 @@ def fetch_match_bundle(
     match_id: str,
     raw_dir: Optional[Path] = None,
     delay_sec: float = 0.5,
+    series_id: Optional[str] = None,
 ) -> Tuple[Optional[dict], Dict[object, List[dict]], dict]:
     """Fetch a match and store every raw payload it produced.
 
@@ -369,6 +385,7 @@ def fetch_match_bundle(
     details, err = fetch_match_details(
         client=client,
         match_id=match_id,
+        series_id=series_id,
         raw_dir=raw_dir,
         delay_sec=delay_sec,
     )
@@ -380,6 +397,7 @@ def fetch_match_bundle(
     series_id = str(
         (match_info.get("series") or {}).get("objectId")
         or (match_info.get("series") or {}).get("id")
+        or series_id
         or ""
     )
 

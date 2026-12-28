@@ -37,6 +37,7 @@ class CricinfoClient:
         if delay_sec > 0:
             time.sleep(delay_sec)
 
+        last_error: Optional[str] = None
         for attempt in range(max_retries):
             try:
                 r = self.session.get(
@@ -48,6 +49,7 @@ class CricinfoClient:
 
                 # Check for rate-limiting or anti-bot blocks
                 if r.status_code in (403, 429):
+                    last_error = f"HTTP {r.status_code}"
                     self.consecutive_blocked += 1
                     if self.consecutive_blocked >= self.breaker_threshold:
                         raise CircuitBreakerTripped(
@@ -68,6 +70,7 @@ class CricinfoClient:
                     return r, None
 
                 if r.status_code in (500, 502, 503, 504):
+                    last_error = f"HTTP {r.status_code}"
                     time.sleep((2 ** attempt) * 1.0)
                     continue
 
@@ -76,8 +79,9 @@ class CricinfoClient:
             except CircuitBreakerTripped:
                 raise
             except Exception as e:
+                last_error = str(e)
                 if attempt == max_retries - 1:
                     return None, str(e)
                 time.sleep((2 ** attempt) * 1.0)
 
-        return None, "Max retries exceeded"
+        return None, last_error or "Max retries exceeded"

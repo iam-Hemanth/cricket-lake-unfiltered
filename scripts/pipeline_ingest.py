@@ -224,9 +224,21 @@ def run_plan(args: argparse.Namespace) -> int:
     )
 
     discovered: List[str] = []
+    discovered_records: Dict[str, Any] = {}
     if args.discover:
-        from scripts.discover_delta import discover_match_ids
-        discovered = discover_match_ids(since=args.since, known_ids=set(catalog_db.all_match_ids(connection)))
+        from scripts.discover_delta import discover_records
+        all_records = discover_records(since=args.since)
+        known = set(catalog_db.all_match_ids(connection))
+        discovered_records = {
+            str(mid): record for mid, record in all_records.items()
+            if str(mid) not in known
+        }
+        discovered = sorted(
+            discovered_records,
+            key=lambda mid: (discovered_records[mid].get("date", ""), str(mid)),
+        )
+    else:
+        all_records = {}
 
     due = catalog_db.select_due_refreshes(connection, limit=args.max_refresh, now_utc=now)
     explicit = [m.strip() for m in (args.match_ids or "").split(",") if m.strip()]
@@ -234,6 +246,28 @@ def run_plan(args: argparse.Namespace) -> int:
     plan = build_plan(
         connection, discovered, due, explicit, args.max_matches, now,
         force_refresh=args.force_refresh,
+    )
+
+    selected_ids = [
+        str(match_id)
+        for chunk in plan.get("chunks") or []
+        for match_id in chunk.get("match_ids") or []
+    ]
+    series_ids: Dict[str, str] = {}
+    for match_id in selected_ids:
+        record = all_records.get(match_id)
+        if record and record.get("series_id"):
+            series_ids[match_id] = str(record["series_id"])
+    if len(series_ids) < len(selected_ids):
+        from scripts.discover_delta import live_series_map
+        live_map = live_series_map()
+        for match_id in selected_ids:
+            if match_id not in series_ids and match_id in live_map:
+                series_ids[match_id] = live_map[match_id]
+    plan["series_ids"] = series_ids
+    logger.info(
+        "Resolved series id for %s/%s planned matches",
+        len(series_ids), len(selected_ids),
     )
 
     plan_path = workdir / "ingest_plan.json"
@@ -284,6 +318,7 @@ def run_worker(args: argparse.Namespace) -> int:
     built_root.mkdir(parents=True, exist_ok=True)
 
     results: List[Dict[str, Any]] = []
+    series_ids = plan.get("series_ids") or {}
     for index, match_id in enumerate(match_ids, 1):
         attempts = int(refresh_attempts.get(match_id, 0) or 0)
         raw_match_dir = raw_root / match_id
@@ -294,6 +329,7 @@ def run_worker(args: argparse.Namespace) -> int:
                 match_id=match_id,
                 raw_dir=raw_root,
                 delay_sec=args.delay,
+                series_id=series_ids.get(str(match_id)),
             )
         except FetchBundleError as exc:
             logger.warning("Fetch failed for %s: %s", match_id, exc)

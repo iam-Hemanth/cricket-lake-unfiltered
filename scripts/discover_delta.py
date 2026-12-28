@@ -200,62 +200,86 @@ def scrape_statsguru(year: int, since: str) -> dict[str, dict]:
     return found
 
 
+def _live_results_matches() -> list[dict]:
+    """Raw match objects from ESPN's live results page, or an empty list."""
+    try:
+        r = requests.get(LIVE_RESULTS, impersonate="chrome124", timeout=30)
+        if r.status_code != 200:
+            return []
+        m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', r.text)
+        if not m:
+            return []
+        data = json.loads(m.group(1))
+        matches = (data.get("props", {}).get("appPageProps", {})
+                   .get("data", {}).get("data", {}).get("content", {}).get("matches", []))
+        return [match for match in matches if isinstance(match, dict)]
+    except Exception as exc:
+        logger.warning("live results scrape failed: %s", exc)
+        return []
+
+
+def live_series_map() -> dict[str, str]:
+    """Map match id to the consumer series objectId from the live results page.
+
+    The consumer match-details endpoint requires ``seriesId`` to be the
+    series *objectId* (not the stats-engine series id). The live results page
+    carries it for every recent match, including matches already in the lake
+    that are due for a refresh.
+    """
+    found: dict[str, str] = {}
+    for match in _live_results_matches():
+        mid = str(match.get("objectId") or "")
+        series_id = (match.get("series") or {}).get("objectId")
+        if mid and series_id:
+            found[mid] = str(series_id)
+    return found
+
+
 def scrape_live(since: str) -> dict[str, dict]:
     """Newest fixtures; also fills in the series name the stats page omits.
 
     A decided tie carries no ``winnerTeamId``; ``tiebreakerTeamId`` and the
     match-level ``isSuperOver`` flag are captured so the schedule feed and the
-    extracted record agree.
+    extracted record agree. The series objectId is kept so the worker can use
+    the authenticated consumer details endpoint.
     """
     found: dict[str, dict] = {}
-    try:
-        r = requests.get(LIVE_RESULTS, impersonate="chrome124", timeout=30)
-        if r.status_code != 200:
-            return found
-        m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', r.text)
-        if not m:
-            return found
-        data = json.loads(m.group(1))
-        matches = (data.get("props", {}).get("appPageProps", {})
-                   .get("data", {}).get("data", {}).get("content", {}).get("matches", []))
-        for match in matches:
-            mid = str(match.get("objectId") or "")
-            start = (match.get("startDate") or "")[:10]
-            status = (match.get("statusText") or "")
-            if not mid or not start or start < since:
-                continue
-            completed = any(w in status.lower() for w in
-                            ("won by", "tied", "drawn", "no result", "abandoned"))
-            if not completed:
-                continue
-            series = (match.get("series") or {}).get("longName")
-            teams = [t.get("team", {}).get("name") for t in (match.get("teams") or [])]
-            entry = found.setdefault(mid, {
-                "match_id": mid,
-                "teams": teams,
-                "format": match.get("format") or "T20",
-                "season": start[:4],
-                "date": start,
-                "winner": None,
-                "result": status,
-                "competition": series,
-                "tiebreaker_team_id": match.get("tiebreakerTeamId"),
-                "is_super_over": bool(match.get("isSuperOver")),
-            })
-            if series:
-                entry["competition"] = series
-    except Exception as exc:
-        logger.warning("live results scrape failed: %s", exc)
+    for match in _live_results_matches():
+        mid = str(match.get("objectId") or "")
+        start = (match.get("startDate") or "")[:10]
+        status = (match.get("statusText") or "")
+        if not mid or not start or start < since:
+            continue
+        completed = any(w in status.lower() for w in
+                        ("won by", "tied", "drawn", "no result", "abandoned"))
+        if not completed:
+            continue
+        series_obj = match.get("series") or {}
+        series = series_obj.get("longName")
+        series_id = series_obj.get("objectId")
+        teams = [t.get("team", {}).get("name") for t in (match.get("teams") or [])]
+        entry = found.setdefault(mid, {
+            "match_id": mid,
+            "teams": teams,
+            "format": match.get("format") or "T20",
+            "season": start[:4],
+            "date": start,
+            "winner": None,
+            "result": status,
+            "competition": series,
+            "series_id": str(series_id) if series_id else None,
+            "tiebreaker_team_id": match.get("tiebreakerTeamId"),
+            "is_super_over": bool(match.get("isSuperOver")),
+        })
+        if series:
+            entry["competition"] = series
+        if series_id:
+            entry["series_id"] = str(series_id)
     return found
 
 
-def discover_match_ids(since: str | None = None, lookback_days: int = 3,
-                       known_ids: set[str] | None = None) -> list[str]:
-    """The ids of matches that are completed but not yet in the lake.
-
-    This is the function the ingest plan uses. It returns only the ids that
-    are not already known, so the plan does not have to filter them again.
-    """
+def discover_records(since: str | None = None, lookback_days: int = 3) -> dict[str, dict]:
+    """All completed matches discovered since the window, keyed by match id."""
     if since:
         earliest = since
     else:
@@ -270,7 +294,17 @@ def discover_match_ids(since: str | None = None, lookback_days: int = 3,
     for year in years:
         discovered.update(scrape_statsguru(year, earliest))
     discovered.update(scrape_live(earliest))
+    return discovered
 
+
+def discover_match_ids(since: str | None = None, lookback_days: int = 3,
+                       known_ids: set[str] | None = None) -> list[str]:
+    """The ids of matches that are completed but not yet in the lake.
+
+    This is the function the ingest plan uses. It returns only the ids that
+    are not already known, so the plan does not have to filter them again.
+    """
+    discovered = discover_records(since=since, lookback_days=lookback_days)
     known = known_ids or set()
     return sorted(
         (mid for mid in discovered if str(mid) not in known),
