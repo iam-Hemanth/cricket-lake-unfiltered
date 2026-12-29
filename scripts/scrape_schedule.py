@@ -26,6 +26,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src import classification, hundred  # noqa: E402
+from src.auth import generate_url_token  # noqa: E402
 from src.stage import derive_series_id, derive_stage  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -33,9 +34,8 @@ logger = logging.getLogger("schedule_scraper")
 
 SCHEDULE_URL = "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"
 LIVE_RESULTS_URL = "https://www.espncricinfo.com/live-cricket-match-results"
-SERIES_FIXTURES_URL = (
-    "https://www.cricinfo.com/series/{slug}-{object_id}/match-schedule-fixtures-and-results"
-)
+CONSUMER_API_BASE = "https://hs-consumer-api.cricinfo.com"
+SERIES_SCHEDULE_PATH = "/v1/pages/series/schedule?seriesId={object_id}"
 
 _NEXT_DATA_RE = re.compile(
     r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
@@ -56,7 +56,17 @@ def extract_next_data(html: str) -> dict:
 
 
 def extract_matches_payload(next_data: dict) -> tuple[list[dict], dict | None]:
-    """Unwrap matches list and optional top-level series object from ``__NEXT_DATA__``."""
+    """Unwrap matches list and optional top-level series object.
+
+    Accepts both a Next.js ``__NEXT_DATA__`` page and the consumer API
+    ``/v1/pages/series/schedule`` payload, which already has ``series`` and
+    ``content`` at the top level.
+    """
+    if isinstance(next_data, dict) and "props" not in next_data and isinstance(next_data.get("content"), dict):
+        series = next_data.get("series") if isinstance(next_data.get("series"), dict) else None
+        matches = next_data["content"].get("matches")
+        return ([m for m in matches if isinstance(m, dict)] if isinstance(matches, list) else []), series
+
     app_data = (
         (next_data or {})
         .get("props", {})
@@ -370,6 +380,38 @@ def _fetch_next_data(url: str, *, retries: int = 2, timeout: int = 20) -> dict:
     return {}
 
 
+def _fetch_series_schedule(object_id: int, *, retries: int = 2, timeout: int = 20) -> dict:
+    """Fetch one series' full fixture list from the authenticated consumer API."""
+    path = SERIES_SCHEDULE_PATH.format(object_id=object_id)
+    url = f"{CONSUMER_API_BASE}{path}"
+    try:
+        token = generate_url_token(path)
+    except Exception as exc:
+        logger.warning("Cannot sign series schedule request for %s: %s", object_id, exc)
+        return {}
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Origin": "https://www.espncricinfo.com",
+        "Referer": "https://www.espncricinfo.com/",
+        "Accept": "application/json",
+        "x-hsci-auth-token": token,
+    }
+    for attempt in range(retries + 1):
+        try:
+            resp = requests.get(url, headers=headers, impersonate="chrome124", timeout=timeout)
+            if resp.status_code == 200:
+                data = resp.json()
+                if isinstance(data, dict):
+                    return data
+            else:
+                logger.warning("GET %s returned HTTP %s", url, resp.status_code)
+        except Exception as exc:
+            logger.warning("GET %s attempt %d failed: %s", url, attempt + 1, exc)
+        if attempt < retries:
+            time.sleep(0.8 * (attempt + 1))
+    return {}
+
+
 def fetch_schedule_windows(
     *,
     days: int = 60,
@@ -457,7 +499,7 @@ def enrich_active_series(
     delay_sec: float = 0.4,
     max_series: int = 40,
     reference_date: date | None = None,
-    fetcher=_fetch_next_data,
+    fetcher=_fetch_series_schedule,
 ) -> tuple[list[dict], int]:
     """Fetch full per-series fixture lists for active series (best-effort)."""
     ref = reference_date or datetime.now(timezone.utc).date()
@@ -465,9 +507,8 @@ def enrich_active_series(
     enriched: list[dict] = []
     ok_series = 0
 
-    for idx, (obj_id, slug) in enumerate(targets):
-        url = SERIES_FIXTURES_URL.format(slug=slug, object_id=obj_id)
-        next_data = fetcher(url)
+    for idx, (obj_id, _slug) in enumerate(targets):
+        next_data = fetcher(obj_id)
         raw_matches, series_obj = extract_matches_payload(next_data)
         if raw_matches:
             ok_series += 1

@@ -180,33 +180,27 @@ class ScheduleScraperTests(unittest.TestCase):
         )
         calls = []
 
-        def fake_fetch(url):
-            calls.append(url)
+        def fake_fetch(object_id):
+            calls.append(object_id)
             return {
-                "props": {
-                    "appPageProps": {
-                        "data": {
-                            "series": {
-                                "id": 18004,
-                                "objectId": 1528677,
-                                "slug": "england-in-australia-2026-27",
-                                "name": "England in Australia",
-                                "season": "2026/27",
-                                "endDate": "2026-12-02T00:00:00.000Z",
-                            },
-                            "content": {
-                                "matches": [
-                                    _espn_match(
-                                        object_id=1528710,
-                                        title="5th T20I",
-                                        start_date="2026-12-02T00:00:00.000Z",
-                                        series=None,
-                                    )
-                                ]
-                            },
-                        }
-                    }
-                }
+                "series": {
+                    "id": 18004,
+                    "objectId": 1528677,
+                    "slug": "england-in-australia-2026-27",
+                    "name": "England in Australia",
+                    "season": "2026/27",
+                    "endDate": "2026-12-02T00:00:00.000Z",
+                },
+                "content": {
+                    "matches": [
+                        _espn_match(
+                            object_id=1528710,
+                            title="5th T20I",
+                            start_date="2026-12-02T00:00:00.000Z",
+                            series=None,
+                        )
+                    ]
+                },
             }
 
         enriched, count = enrich_active_series(
@@ -216,8 +210,7 @@ class ScheduleScraperTests(unittest.TestCase):
             fetcher=fake_fetch,
         )
         self.assertEqual(count, 1)
-        self.assertEqual(len(calls), 1)
-        self.assertIn("england-in-australia-2026-27-1528677", calls[0])
+        self.assertEqual(calls, [1528677])
         self.assertEqual(len(enriched), 1)
         self.assertEqual(enriched[0]["source_series_id"], 18004)
 
