@@ -27,9 +27,11 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import random
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -355,6 +357,7 @@ def run_worker(args: argparse.Namespace) -> int:
             logger.critical("Circuit breaker tripped: %s", exc)
             results.append({"match_id": match_id, "status": "fetch_failed",
                             "failure_kind": "transient_fetch", "error": str(exc),
+                            "breaker_tripped": True,
                             "refresh_attempts": attempts})
             break
 
@@ -595,12 +598,17 @@ def run_commit(args: argparse.Namespace) -> int:
         if has_built_changes:
             release_store.upload_asset(args.repo, release_store.RELEASE_BUILT, workdir / built_pack_name)
 
+    outcomes = summarize_ingest_outcomes(plan, results)
     summary = {
         "has_raw_changes": has_raw_changes,
         "has_built_changes": has_built_changes,
         "raw_changed": len(changed_raw),
         "built_changed": len(changed_built),
         "processed": len(results),
+        "planned": outcomes["planned"],
+        "built": outcomes["built"],
+        "failed": outcomes["failed"],
+        "breaker_trips": outcomes["breaker_trips"],
         "deferred": len(plan.get("deferred_ids") or []),
     }
     catalog_db.record_run(
@@ -621,12 +629,129 @@ def run_commit(args: argparse.Namespace) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# Health
+# ---------------------------------------------------------------------------
+
+def summarize_ingest_outcomes(
+    plan: Dict[str, Any], results: Sequence[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Count what a run planned, built, failed and how often the breaker tripped."""
+    failures = Counter(
+        str(record.get("error") or "(no error message)")
+        for record in results
+        if record.get("status") != "ok"
+    )
+    return {
+        "planned": int(plan.get("total_selected") or 0),
+        "built": sum(1 for r in results if r.get("status") == "ok"),
+        "failed": sum(1 for r in results if r.get("status") != "ok"),
+        "processed": len(results),
+        "breaker_trips": sum(1 for r in results if r.get("breaker_tripped")),
+        "top_failures": failures.most_common(3),
+    }
+
+
+def collect_ingest_outcomes(workdir: Path) -> Dict[str, Any]:
+    """Read the plan and every worker's chunk results from a run directory."""
+    workdir = Path(workdir)
+    plan_path = workdir / "ingest_plan.json"
+    if not plan_path.exists():
+        raise FileNotFoundError(f"Plan not found: {plan_path}")
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    results: List[Dict[str, Any]] = []
+    for path in sorted(workdir.glob("chunk_results_*.json")):
+        results.extend(json.loads(path.read_text(encoding="utf-8")))
+    return summarize_ingest_outcomes(plan, results)
+
+
+def evaluate_ingest_health(outcomes: Dict[str, Any]) -> Dict[str, Any]:
+    """The single ingest failure rule.
+
+    Fail when a run planned work and built nothing, when any worker's circuit
+    breaker tripped, or when at least half of the planned matches failed.
+    Nothing planned, or every planned match built, is a healthy run.
+    """
+    planned = int(outcomes.get("planned") or 0)
+    built = int(outcomes.get("built") or 0)
+    failed = int(outcomes.get("failed") or 0)
+    breaker_trips = int(outcomes.get("breaker_trips") or 0)
+    reasons: List[str] = []
+    if planned > 0 and built == 0:
+        reasons.append(f"planned {planned} matches but built 0")
+    if breaker_trips > 0:
+        reasons.append(f"circuit breaker tripped {breaker_trips} time(s)")
+    if planned > 0 and failed / planned >= 0.5:
+        reasons.append(f"failed/planned = {failed}/{planned} is at least 50%")
+    return {"ok": not reasons, "reasons": reasons}
+
+
+def format_health_summary(outcomes: Dict[str, Any], verdict: Dict[str, Any]) -> str:
+    """Render the run summary table written to $GITHUB_STEP_SUMMARY."""
+    lines = [
+        "## Ingest health",
+        "",
+        "| Metric | Value |",
+        "| --- | --- |",
+        f"| Planned | {outcomes.get('planned', 0)} |",
+        f"| Built | {outcomes.get('built', 0)} |",
+        f"| Failed | {outcomes.get('failed', 0)} |",
+        f"| Processed | {outcomes.get('processed', 0)} |",
+        f"| Breaker trips | {outcomes.get('breaker_trips', 0)} |",
+        "",
+    ]
+    if verdict["ok"]:
+        lines.append("**Verdict: OK**")
+    else:
+        lines.append("**Verdict: FAILED** - " + "; ".join(verdict["reasons"]))
+    top_failures = outcomes.get("top_failures") or []
+    lines.append("")
+    if top_failures:
+        lines.extend([
+            "| Top failure message | Count |",
+            "| --- | --- |",
+        ])
+        for message, count in top_failures:
+            safe = str(message).replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {safe} | {count} |")
+    else:
+        lines.append("No failure messages.")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def run_health(args: argparse.Namespace) -> int:
+    """Evaluate the run's health, write the summary, and fail loudly if needed."""
+    workdir = Path(args.workdir)
+    try:
+        outcomes = collect_ingest_outcomes(workdir)
+    except FileNotFoundError as exc:
+        print(f"Ingest health check failed: {exc}", file=sys.stderr)
+        return 1
+    verdict = evaluate_ingest_health(outcomes)
+    markdown = format_health_summary(outcomes, verdict)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as handle:
+            handle.write(markdown)
+    print(markdown)
+    if not verdict["ok"]:
+        print(
+            "Ingest health check FAILED: " + "; ".join(verdict["reasons"]),
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--plan", action="store_true", help="Work out what to fetch")
     parser.add_argument("--worker", action="store_true", help="Fetch and build one chunk")
     parser.add_argument("--commit", action="store_true", help="Publish what changed")
+    parser.add_argument("--health", action="store_true",
+                        help="Assert the run built what it planned and write the summary")
     parser.add_argument("--chunk", type=int, default=0, help="Chunk index for --worker")
     parser.add_argument("--workdir", default="ingest_work")
     parser.add_argument("--repo", default=release_store.DEFAULT_REPO)
@@ -656,6 +781,8 @@ def main() -> int:
         return run_worker(args)
     if args.commit:
         return run_commit(args)
+    if args.health:
+        return run_health(args)
     parser.print_help()
     return 1
 

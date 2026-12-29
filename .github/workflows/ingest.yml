@@ -174,6 +174,35 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run publish.yml --repo ${{ github.repository }}
 
+  health:
+    name: Assert ingest health
+    needs: [plan, fetch, commit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Download the run's plan and worker results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ingest-*
+          path: ingest_work
+          merge-multiple: true
+        continue-on-error: true
+      - name: Assert ingest health
+        env:
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: |
+          if [ -n "$DRY_RUN" ]; then
+            echo "Dry run: nothing fetched; ingest health check skipped."
+            exit 0
+          fi
+          python scripts/pipeline_ingest.py --health --workdir ingest_work
+
   schedule:
     name: Schedule feed
     runs-on: ubuntu-latest
